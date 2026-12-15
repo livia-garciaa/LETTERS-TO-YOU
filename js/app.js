@@ -187,6 +187,35 @@ function update(){
  experience.style.setProperty("--theme-seal-a",theme.sealA);
  experience.style.setProperty("--theme-pattern",themePatterns[themeKey]||"none");
  experience.style.setProperty("--paper-surface-pattern","none");
+
+ // A apresentação de quem recebe acompanha o mesmo clima escolhido para a carta.
+ const invite=$("recipientInvite");
+ if(invite){
+  invite.dataset.theme=themeKey;
+  invite.style.setProperty("--invite-stage",theme.stage);
+  invite.style.setProperty("--invite-glow",theme.glow);
+  invite.style.setProperty("--invite-paper",selectedPaper);
+  invite.style.setProperty("--invite-ink",theme.ink);
+  invite.style.setProperty("--invite-accent",theme.accent);
+  invite.style.setProperty("--invite-line",theme.line);
+  invite.style.setProperty("--invite-envelope-a",theme.envA);
+  invite.style.setProperty("--invite-envelope-b",theme.envB);
+  invite.style.setProperty("--invite-flap-a",theme.flapA);
+  invite.style.setProperty("--invite-seal-a",theme.sealA);
+  invite.style.setProperty("--invite-pattern",themePatterns[themeKey]||"none");
+  const motifs=$("recipientThemeMotifs");
+  if(motifs){
+   motifs.replaceChildren();
+   (themeMotifs[themeKey]||themeMotifs.garden).slice(0,4).forEach((symbol,index)=>{
+    const item=document.createElement("span");
+    item.textContent=symbol;
+    item.dataset.position=String(index);
+    motifs.append(item);
+   });
+  }
+  const inviteArt=$("recipientEnvelopeThemeArt");
+  if(inviteArt)inviteArt.innerHTML=envelopeArtMarkup(themeKey);
+ }
  // Usa o arquivo SVG como imagem real, em vez de depender apenas de um fundo CSS.
  // Assim o papel aparece também nos links compartilhados e na impressão/PDF.
  const paperAsset=new URL(`assets/papers/${themeKey}-paper.svg`,document.baseURI).href;
@@ -290,19 +319,18 @@ $("fontChoice").addEventListener("change",()=>{state.font=normalizeFont($("fontC
 $("animationChoice").addEventListener("change",()=>{state.animation=$("animationChoice").value;state.decorTouched=true;update();companion("Essa abertura vai ficar encantadora! Você poderá vê-la quando abrir o envelope.")});
 $("openLetter").onclick=()=>{openLetter();lumiReact("success","Olha só! Sua carta está florescendo. ✨");window.LumiVoice?.play("surprise",{target:"helper"})};$("closeLetter").onclick=closeLetter;
 $("secretTap").onclick=()=>{const x=d();if(x.secret){$("secretTap").textContent=`♡ ${x.secret}`;toast("Uma surpresa só para quem recebeu!")}};
-const shareInvitation=(recipient="")=>`💌 Uma cartinha especial${recipient?` para ${recipient}`:""} está esperando por você. Abra o envelope e descubra a surpresa que preparei com carinho. ✨`;
+const shareInvitation=(recipient="")=>`💌 Uma cartinha especial${recipient?` para ${recipient}`:""} está esperando por você. Entre no Universo das Cartas, abra o envelope e descubra a surpresa que preparei com carinho. ✨`;
 async function makeShareUrl(x){
  const shareData={...x,secret:x.showSecret?x.secret:""};
  return location.origin+location.pathname+"#letter="+await encodeShare(shareData);
 }
 function setShareStatus(message,link=""){
- const status=$("shareStatus");if(!status)return;
- status.hidden=false;status.textContent=message;
+ const status=$("shareStatus");if(!status)return;status.hidden=false;status.textContent=message;
  if(link){const anchor=document.createElement("a");anchor.href=link;anchor.target="_blank";anchor.rel="noopener noreferrer";anchor.className="share-status-link";anchor.textContent="Abrir prévia do link";status.append(document.createTextNode(" "),anchor);}
 }
 $("makeLink").onclick=async()=>{
  const x=d();if(!x.message.trim()){toast("Escreva sua mensagem antes de compartilhar.");return;}
- if(location.protocol==="file:"){toast("Abra o Universo pela versão compartilhada para criar um link mágico.");return;}
+ if(location.protocol==="file:"){setShareStatus("O compartilhamento por link funciona quando o Universo das Cartas é acessado por um endereço HTTPS.");toast("O link mágico fica disponível em um endereço HTTPS.");return;}
  let url;
  try{url=await makeShareUrl(x)}catch(error){console.error("Falha ao preparar link mágico",error);toast("Não foi possível preparar o link agora. Tente novamente.");return;}
  if(url.length>7000){setShareStatus("Esta carta ficou grande demais para um link mágico. Use “Mensagem especial” para compartilhar o texto completo ou encurte a mensagem.");toast("O link ficou grande demais. Use Mensagem especial ou encurte a carta.");return;}
@@ -329,7 +357,7 @@ function buildSpecialMessage(x,{url="",linkUnavailable=false}={}){
   "Feita com carinho no Universo das Cartas. 💗"
  ];
  if(url){
-  lines.push("", "✨ Abra o link abaixo para ver o envelope se abrir e descobrir sua cartinha:", url);
+  lines.push("", "✨ Quer ver a cartinha ganhar vida? Entre no link abaixo para abrir o envelope e descobrir a apresentação especial:", url);
  }else if(linkUnavailable){
   lines.push("", "✨ Esta mensagem foi preparada para ser compartilhada em texto. Para enviar a experiência interativa completa, gere o link mágico separadamente.");
  }
@@ -729,30 +757,32 @@ const enterButton=$("enterUniverse");
 let welcomeVoiceTimer=0;
 const recipientInvite=$("recipientInvite");
 $("recipientOpenButton")?.addEventListener("click",async()=>{
- const button=$("recipientOpenButton");if(button.disabled)return;button.disabled=true;
- recipientInvite?.classList.add("is-opening");
- await wait(1050);
- const letterExperience=$("letterExperience");
- const letterShell=$("recipientLetterShell");
- if(!letterExperience||!letterShell){
-  button.disabled=false;
-  recipientInvite?.classList.remove("is-opening");
-  toast("Não foi possível abrir esta cartinha. Tente atualizar a página.");
-  return;
- }
- // A experiência de quem recebe fica isolada: somente o envelope e a carta são exibidos.
- letterShell.appendChild(letterExperience);
- letterExperience.classList.add("recipient-only-letter-experience");
- recipientInvite?.classList.remove("is-visible","is-opening");
+ const button=$("recipientOpenButton");
+ if(button.disabled)return;
+ button.disabled=true;
+ // A tela de convite continua com o envelope fechado; a abertura acontece na página exclusiva da carta.
+ recipientInvite?.classList.add("is-leaving");
+ await wait(680);
+ recipientInvite?.classList.remove("is-visible","is-leaving");
  recipientInvite?.setAttribute("aria-hidden","true");
  document.body.classList.remove("recipient-invite-active");
- document.body.classList.add("recipient-letter-view-active");
- const recipientView=$("recipientLetterView");
- recipientView?.classList.add("is-visible");
- recipientView?.setAttribute("aria-hidden","false");
- openLetter();
- const message=$("previewMessage");
- if(message)message.scrollTop=0;
+ document.body.classList.add("recipient-reader-active");
+ window.scrollTo(0,0);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  openLetter();
+  button.disabled=false;
+ }));
+});
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&document.body.classList.contains("recipient-reader-active")){
+  document.body.classList.remove("recipient-reader-active");
+  document.body.classList.add("recipient-invite-active");
+  recipientInvite?.classList.remove("is-leaving");
+  recipientInvite?.classList.add("is-visible");
+  recipientInvite?.setAttribute("aria-hidden","false");
+  $("envelopeScene")?.classList.remove("open");
+  $("letterCaption").textContent="Um pequeno universo espera dentro deste envelope.";
+ }
 });
 enterButton?.addEventListener("click",()=>{
  document.body.classList.add("universe-entered");
@@ -815,7 +845,7 @@ $("confirmExitUniverse")?.addEventListener("click",async()=>{
  document.body.classList.remove("farewell-active","universe-leaving");
  document.body.classList.remove("universe-entered");
  entryScreen?.setAttribute("aria-hidden","false");
- window.scrollTo({top:0,behavior:"instant"});
+ window.scrollTo(0,0);
  window.setTimeout(()=>{
    if(run!==farewellRun)return;
    farewellScreen?.classList.remove("is-active","is-ending");

@@ -32,9 +32,7 @@ Por padrão, as fontes são carregadas pelo Google Fonts CSS API quando o site e
 
 ## Compartilhamento e privacidade
 
-Ao abrir um link mágico, quem recebe vê uma apresentação de convite e, ao tocar para abrir, é levado a uma tela exclusiva de leitura com apenas o envelope e a carta. A navegação e as ferramentas do universo ficam ocultas nessa experiência.
-
-- **Link mágico:** compacta os campos da carta com GZIP quando o navegador oferece suporte e os coloca na parte `#letter=` da URL. Links antigos sem compactação continuam aceitos. A codificação não é criptografia. Oriente as pessoas a não compartilhar dados sensíveis.
+- **Link mágico:** compacta os campos da carta com GZIP quando o navegador oferece suporte e os coloca na parte `#letter=` da URL. Links antigos sem compactação continuam aceitos. Ao abrir, a pessoa recebe uma apresentação temática baseada no clima escolhido e depois vê somente o envelope e a carta, em uma visualização separada do ateliê. A codificação não é criptografia. Oriente as pessoas a não compartilhar dados sensíveis.
 - **Carta apenas em texto:** nesta versão não há envio de fotos, vídeos ou áudios. O editor aceita destinatário, remetente, título, mensagem e uma surpresa secreta opcional.
 - **Mensagem especial:** prepara o convite e o conteúdo formatado para a API nativa de compartilhamento ou para copiar e colar.
 - **PDF:** gera uma composição A4 de uma página, preservando papel temático, mensagem e assinatura. O ajuste de tipografia é gradual conforme o volume de texto.
