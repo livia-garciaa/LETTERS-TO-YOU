@@ -324,10 +324,16 @@ function openLetter(){
  envelope.classList.add("open");
  const caption=$("letterCaption");
  if(caption)caption.textContent="Uma surpresa preparada especialmente para você. ✨";
- // A explosão começa logo após a primeira parte do movimento da aba.
+ const readerButton=$("recipientReaderOpenButton");
+ if(document.body.classList.contains("recipient-reader-active")&&readerButton){
+  readerButton.disabled=true;
+  readerButton.setAttribute("aria-expanded","true");
+  window.setTimeout(()=>{readerButton.hidden=true},260);
+ }
+ // A explosão respeita a animação e a paleta gravadas no link mágico.
  window.setTimeout(()=>{
   if(envelope.classList.contains("open"))burst();
- },360);
+ },470);
 }
 
 function closeLetter(){
@@ -338,6 +344,8 @@ function closeLetter(){
  if(confetti)confetti.replaceChildren();
  const caption=$("letterCaption");
  if(caption)caption.textContent="Um pequeno universo espera dentro deste envelope.";
+ const readerButton=$("recipientReaderOpenButton");
+ if(readerButton){readerButton.hidden=false;readerButton.disabled=false;readerButton.setAttribute("aria-expanded","false");}
 }
 
 const st=document.createElement("style");
@@ -767,7 +775,7 @@ async function load(){
   state.decorManuallyChosen=x.useThemeDecor!==undefined?!Boolean(x.useThemeDecor):Boolean(x.decorManuallyChosen);
   state.decor=state.decorManuallyChosen?(x.decor||"flowers"):(themeDefaultDecor[state.model]||x.decor||"flowers");
   state.font=normalizeFont(x.font||"dancingScript");
-  state.animation=x.animation||"petals";
+  state.animation=x.animation??"petals";
   $("customPaperColor").value=state.useThemeColor?(modelThemes[state.model]?.paper||"#fff3f8"):state.customColor;
   $("animationChoice").value=state.animation;
   $("fontChoice").value=state.font;
@@ -827,7 +835,7 @@ $("recipientOpenButton")?.addEventListener("click",async()=>{
  const button=$("recipientOpenButton");
  if(button.disabled)return;
  button.disabled=true;
- // A tela de convite continua com o envelope fechado; a abertura acontece na página exclusiva da carta.
+ // "Ver minha carta" leva somente à tela de leitura; o envelope continua fechado.
  recipientInvite?.classList.add("is-leaving");
  await wait(680);
  recipientInvite?.classList.remove("is-visible","is-leaving");
@@ -835,10 +843,20 @@ $("recipientOpenButton")?.addEventListener("click",async()=>{
  document.body.classList.remove("recipient-invite-active");
  document.body.classList.add("recipient-reader-active");
  window.scrollTo(0,0);
- requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  openLetter();
-  button.disabled=false;
- }));
+ const envelope=$("envelopeScene");
+ envelope?.classList.remove("open");
+ $("letterConfetti")?.replaceChildren();
+ const caption=$("letterCaption");
+ if(caption)caption.textContent="Um pequeno universo espera dentro deste envelope.";
+ const readerButton=$("recipientReaderOpenButton");
+ if(readerButton){readerButton.hidden=false;readerButton.disabled=false;readerButton.setAttribute("aria-expanded","false");}
+ button.disabled=false;
+});
+$("recipientReaderOpenButton")?.addEventListener("click",()=>{
+ const envelope=$("envelopeScene");
+ const button=$("recipientReaderOpenButton");
+ if(!envelope||!button||button.disabled||envelope.classList.contains("open"))return;
+ openLetter();
 });
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape"&&document.body.classList.contains("recipient-reader-active")){
@@ -847,8 +865,7 @@ document.addEventListener("keydown",event=>{
   recipientInvite?.classList.remove("is-leaving");
   recipientInvite?.classList.add("is-visible");
   recipientInvite?.setAttribute("aria-hidden","false");
-  $("envelopeScene")?.classList.remove("open");
-  $("letterCaption").textContent="Um pequeno universo espera dentro deste envelope.";
+  closeLetter();
  }
 });
 enterButton?.addEventListener("click",()=>{
