@@ -240,14 +240,21 @@
   // Renderização 3D real com Three.js. O SVG acima permanece como fallback offline.
   async function startThreeMascot(THREE, mount) {
     if (!mount || mount.dataset.threeReady === '1') return;
+    // Em telas pequenas, a mini Lumi usa o SVG vetorial já montado. Evita
+    // criar um segundo contexto WebGL para um elemento decorativo de 62px.
+    if (window.matchMedia('(max-width: 620px)').matches
+      && (mount.dataset.size === 'small' || mount.id === 'farewellLumi')) return;
     try {
       const width = Math.max(48, mount.clientWidth || 280);
       const height = Math.max(48, mount.clientHeight || 280);
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 50);
       camera.position.set(0, 0, 5.8);
-      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const isMobile = window.matchMedia('(max-width: 620px)').matches;
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isMobile, powerPreference: 'low-power' });
+      // Limita a resolução interna do WebGL para reduzir carga de GPU e calor
+      // em celulares de alta densidade sem afetar o tamanho CSS do canvas.
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.2 : 1.6));
       renderer.setSize(width, height, false);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -519,7 +526,8 @@
         const h = Math.max(48, mount.clientHeight || height);
         camera.aspect = w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h,false);
       };
-      const observer = new ResizeObserver(resize); observer.observe(mount);
+      const resizeObserver = new ResizeObserver(() => { resize(); scheduleFrame(); });
+      resizeObserver.observe(mount);
 
       // Detecta a aproximação pela posição projetada da boca no ecrã.
       // Em vez de depender de um raycast exato (que pode falhar por causa das
@@ -619,6 +627,29 @@
       }, { capture: true, signal: interactionController.signal });
 
       let frame = 0, blinkUntil = 0, nextBlink = performance.now()+2600;
+      let pageVisible = !document.hidden;
+      let isOnScreen = true;
+      let lastRenderedAt = 0;
+      const frameInterval = isMobile ? 1000 / 30 : 1000 / 50;
+      const scheduleFrame = () => {
+        if (!frame && pageVisible && isOnScreen) frame = requestAnimationFrame(animate);
+      };
+      const pauseFrame = () => {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+      };
+      const visibilityObserver = 'IntersectionObserver' in window
+        ? new IntersectionObserver((entries) => {
+            isOnScreen = Boolean(entries[0]?.isIntersecting);
+            if (isOnScreen) scheduleFrame(); else pauseFrame();
+          }, { rootMargin: '80px' })
+        : null;
+      visibilityObserver?.observe(mount);
+      const onDocumentVisibility = () => {
+        pageVisible = !document.hidden;
+        if (pageVisible) scheduleFrame(); else pauseFrame();
+      };
+      document.addEventListener('visibilitychange', onDocumentVisibility);
       // Aproximação da comida e alimentação são estados separados:
       // ao chegar perto, a boca apenas fica levemente aberta; a mastigação
       // só começa depois que a comida é efetivamente entregue.
@@ -659,7 +690,10 @@
       };
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function animate(now) {
-        frame = requestAnimationFrame(animate);
+        frame = 0;
+        if (!pageVisible || !isOnScreen) return;
+        if (now - lastRenderedAt < frameInterval) { scheduleFrame(); return; }
+        lastRenderedAt = now;
         const t = now/1000;
         const parent = mount.closest('.lumi-wrap,.lumi-helper');
         const homeParent = mount.closest('.lumi-wrap');
@@ -749,12 +783,14 @@
           eye.position.y = eye.userData.lumiBaseY + gazeY;
         });
         renderer.render(scene,camera);
+        scheduleFrame();
       }
       mount.dataset.threeReady='1';
-      requestAnimationFrame(animate);
+      scheduleFrame();
       mount._lumiThreeCleanup = () => {
-        cancelAnimationFrame(frame); observer.disconnect(); renderer.dispose();
-        interactionController.abort();
+        pauseFrame(); resizeObserver.disconnect(); visibilityObserver?.disconnect();
+        document.removeEventListener('visibilitychange', onDocumentVisibility);
+        renderer.dispose(); interactionController.abort();
       };
     } catch (error) {
       console.warn('Lumi 3D indisponível; mantendo a versão vetorial.', error);
