@@ -4082,13 +4082,16 @@ html.shared-letter-route #recipientInvite.is-visible{display:grid!important;opac
     opacity .52s ease!important;
 }
 .recipient-invite.is-letter-front .recipient-envelope-shell .recipient-letter-context{
-  top:var(--recipient-sheet-end)!important;
+  /* A folha termina totalmente fora do bolso, centralizada e na frente do envelope. */
+  top:var(--recipient-sheet-final-top,var(--recipient-sheet-end))!important;
   opacity:1!important;
   clip-path:inset(0)!important;
   visibility:visible!important;
   pointer-events:auto!important;
-  z-index:8!important;
-  transition:none!important;
+  z-index:24!important;
+  transform:translateX(-50%) scale(1)!important;
+  transition:top .56s cubic-bezier(.2,.78,.22,1),opacity .35s ease!important;
+  box-shadow:0 24px 54px color-mix(in srgb,var(--theme-ink,#594b5d) 28%,transparent)!important;
 }
 .recipient-invite.is-letter-front .recipient-envelope-shell .recipient-envelope-theme-art{z-index:9!important;}
 

@@ -910,10 +910,22 @@ $("recipientOpenButton")?.addEventListener("click",async()=>{
  recipientInvite?.classList.add("is-letter-open");
  await wait(reduceMotion?0:1660);
 
- // Depois de sair completamente, a carta passa à frente do envelope.
+ // Depois de sair completamente, a carta passa à frente do envelope e se acomoda
+ // no centro da tela para que a pessoa consiga ler a folha inteira.
  recipientInvite?.classList.add("is-letter-front");
- paper.style.setProperty("z-index","8","important");
- await wait(reduceMotion?0:280);
+ const shellRect=shell.getBoundingClientRect();
+ const paperRect=paper.getBoundingClientRect();
+ const safeTop=18;
+ const safeBottom=18;
+ const centeredTop=(window.innerHeight-paperRect.height)/2-shellRect.top;
+ const fittedTop=Math.max(
+  safeTop-shellRect.top,
+  Math.min(centeredTop,window.innerHeight-paperRect.height-safeBottom-shellRect.top)
+ );
+ paper.style.setProperty("--recipient-sheet-final-top",`${fittedTop}px`);
+ paper.style.setProperty("z-index","24","important");
+ paper.setAttribute("aria-label","Carta recebida");
+ await wait(reduceMotion?0:560);
 
  // Usa exatamente o efeito escolhido no momento da criação da carta.
  if(recipientInvite?.classList.contains("is-letter-front"))burst();
