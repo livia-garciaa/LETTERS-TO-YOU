@@ -274,47 +274,52 @@ function burst(){
  const box=$("letterConfetti");
  if(!box)return;
  box.replaceChildren();
- const mode=state.animation;
+ const mode=String(state.animation||"petals");
  const effects={
-  petals:["✿","❀","🌸","✿","❀"],
-  stardust:["✧","★","✦","⋆","✧"],
-  butterflies:["🦋","🦋","✧","🦋","✧"],
-  hearts:["♡","♥","♡","💕","♡"],
-  glow:["✧","☼","✧","✦","✧"],
-  confetti:["●","◆","✦","❀","★"],
-  letters:["💌","✉","♡","💌","✉"],
-  tulips:["🌷","🌷","🌷","🌷","🌷"],
-  ribbons:["🎀","୨୧","🎀","♡","୨୧"],
-  moonlight:["☾","✧","☽","⋆","☾"],
-  none:[]
+  petals:{symbols:["🌸","✿","❀","🌷","❀"],name:"ltyPetalBurst",count:28},
+  stardust:{symbols:["✧","★","✦","⋆","✧"],name:"ltyStardustBurst",count:34},
+  butterflies:{symbols:["🦋","🦋","✧","🦋","🦋"],name:"ltyButterflyBurst",count:22},
+  hearts:{symbols:["♡","♥","♡","💕","♡"],name:"ltyHeartBurst",count:26},
+  glow:{symbols:["✧","☼","✧","✦","✧"],name:"ltyGlowBurst",count:24},
+  confetti:{symbols:["●","◆","✦","❀","★"],name:"ltyConfettiBurst",count:34},
+  letters:{symbols:["💌","✉","♡","💌","✉"],name:"ltyLetterBurst",count:20},
+  tulips:{symbols:["🌷","🌷","🌷","🌷","🌷"],name:"ltyTulipBurst",count:24},
+  ribbons:{symbols:["🎀","୨୧","🎀","♡","୨୧"],name:"ltyRibbonBurst",count:22},
+  moonlight:{symbols:["☾","✧","☽","⋆","☾"],name:"ltyMoonBurst",count:28},
+  none:{symbols:[],name:"",count:0}
  };
- const symbols=effects[mode]||effects.petals;
- if(!symbols.length)return;
+ const effect=effects[mode];
+ if(!effect||!effect.symbols.length)return;
  const theme=modelThemes[state.model]||modelThemes.garden;
  const colors=[theme.accent,theme.envA,theme.envB,theme.sealA,theme.ink];
  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
- const count=reduced?12:30;
+ const run=`${Date.now()}-${Math.random().toString(16).slice(2)}`;
+ box.dataset.burstRun=run;
+ const count=reduced?Math.min(12,effect.count):effect.count;
  for(let i=0;i<count;i++){
-  const angle=(Math.PI*2*i/count)+(Math.random()-.5)*.22;
-  const distance=(reduced?48:128)+Math.random()*(reduced?34:118);
+  const angle=(Math.PI*2*i/count)+(Math.random()-.5)*.14;
+  const distance=(reduced?35:112)+Math.random()*(reduced?25:110);
   const el=document.createElement("span");
-  el.className="confetti-piece";
-  el.textContent=symbols[i%symbols.length];
+  el.className=`confetti-piece effect-${mode}`;
+  el.textContent=effect.symbols[i%effect.symbols.length];
+  el.setAttribute("aria-hidden","true");
   el.style.setProperty("--x",`${Math.cos(angle)*distance}px`);
-  el.style.setProperty("--y",`${Math.sin(angle)*distance-22}px`);
-  el.style.setProperty("--spin",`${(Math.random()-.5)*520}deg`);
+  el.style.setProperty("--y",`${Math.sin(angle)*distance-34}px`);
+  el.style.setProperty("--spin",`${(Math.random()-.5)*440}deg`);
   el.style.setProperty("--particle-color",colors[i%colors.length]);
-  el.style.setProperty("--particle-size",`${15+Math.random()*14}px`);
-  el.style.setProperty("--particle-delay",`${Math.random()*90}ms`);
-  el.style.animationDuration=`${1.45+Math.random()*.55}s`;
-  el.style.animationName=reduced?"none":"magicBurst";
+  el.style.setProperty("--particle-size",`${18+Math.random()*13}px`);
+  el.style.animationName=reduced?"none":effect.name;
+  el.style.animationDuration=`${mode==="glow"?1.7:2.05+Math.random()*.6}s`;
+  el.style.animationTimingFunction=mode==="confetti"?"cubic-bezier(.12,.62,.22,1)":"cubic-bezier(.18,.72,.22,1)";
+  el.style.animationDelay=`${Math.random()*180}ms`;
+  el.style.animationFillMode="both";
   if(reduced){
-   el.style.opacity=".82";
-   el.style.transform=`translate(${Math.cos(angle)*distance*.32}px,${Math.sin(angle)*distance*.32}px)`;
+   el.style.opacity=".9";
+   el.style.transform=`translate(${Math.cos(angle)*distance*.25}px,${Math.sin(angle)*distance*.25}px)`;
   }
   box.append(el);
  }
- window.setTimeout(()=>box.replaceChildren(),reduced?900:2400);
+ window.setTimeout(()=>{if(box.dataset.burstRun===run)box.replaceChildren()},reduced?1100:3100);
 }
 
 // Abre o envelope na experiência de recebimento e dispara a decoração escolhida.
@@ -412,7 +417,7 @@ $("fontChoice").addEventListener("change",()=>{state.font=normalizeFont($("fontC
 $("animationChoice").addEventListener("change",()=>{state.animation=$("animationChoice").value;state.decorTouched=true;update();companion("Essa abertura vai ficar encantadora! Você poderá vê-la quando abrir o envelope.")});
 $("openLetter").onclick=()=>{openLetter();lumiReact("success","Olha só! Sua carta está florescendo. ✨");window.LumiVoice?.play("surprise",{target:"helper"})};$("closeLetter").onclick=closeLetter;
 $("secretTap").onclick=()=>{const x=d();if(x.secret){$("secretTap").textContent=`♡ ${x.secret}`;toast("Uma surpresa só para quem recebeu!")}};
-const shareInvitation=(recipient="")=>`💌 Uma cartinha especial${recipient?` para ${recipient}`:""} está esperando por você. Entre no Universo das Cartas, abra o envelope e descubra a surpresa que preparei com carinho. ✨`;
+const shareInvitation=(recipient="")=>`💌 Uma cartinha especial${recipient?` para ${recipient}`:""} está esperando por você. Abra o link, veja o envelope e descubra a surpresa que preparei com carinho. ✨`;
 async function makeShareUrl(x){
  const shareData={...x,secret:x.showSecret?x.secret:""};
  return location.origin+location.pathname+"#letter="+await encodeShare(shareData);
@@ -824,12 +829,18 @@ async function load(){
    // Reaplica as preferências antes de exibir o convite, para que a primeira tela
    // já use o mesmo clima, a mesma paleta e a mesma ilustração da carta recebida.
    update();
+   // O link mágico é um destino independente: nunca exibe a entrada do Universo.
+   document.documentElement.classList.remove("shared-letter-route-pending");
+   document.documentElement.classList.add("shared-letter-route");
    view("atelier");step("delivery",{speak:false,viaSharedLink:true});
    prepareRecipientLetter();
    document.body.classList.add("universe-entered","recipient-invite-active");
    const invite=$("recipientInvite");invite?.classList.add("is-visible");invite?.setAttribute("aria-hidden","false");
    const entry=$("entryScreen");entry?.setAttribute("aria-hidden","true");return;
-  }catch(e){console.warn("Link de carta inválido",e)}
+  }catch(e){
+   document.documentElement.classList.remove("shared-letter-route-pending","shared-letter-route");
+   console.warn("Link de carta inválido",e);
+  }
  }
  try{
   const x=JSON.parse(localStorage.getItem("lettersToYouDraftV4")||"null");
@@ -862,14 +873,17 @@ $("recipientOpenButton")?.addEventListener("click",async()=>{
  if(stage.dataset.ready!=="true"&&!prepareRecipientLetter())return;
  button.disabled=true;
  button.setAttribute("aria-expanded","true");
- // O convite não navega para uma segunda tela. Ele se transforma no próprio
- // momento de abertura, fazendo a folha original sair do envelope da primeira tela.
+ // Primeiro o envelope ganha vida e flutua em destaque; depois o lacre se solta,
+ // a aba abre e, por fim, a folha original desliza para fora.
  recipientInvite?.classList.add("is-opening");
- await wait(520);
+ await wait(420);
+ recipientInvite?.classList.add("is-flap-open");
+ await wait(640);
  recipientInvite?.classList.add("is-letter-open");
- window.setTimeout(()=>{
-  if(recipientInvite?.classList.contains("is-letter-open"))burst();
- },720);
+ stage.setAttribute("aria-hidden","false");
+ await wait(760);
+ // Usa a opção exata salva no link mágico; "none" permanece sem partículas.
+ if(recipientInvite?.classList.contains("is-letter-open"))burst();
 });
 enterButton?.addEventListener("click",()=>{
  document.body.classList.add("universe-entered");
