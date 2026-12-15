@@ -192,6 +192,7 @@ function update(){
  const invite=$("recipientInvite");
  if(invite){
   invite.dataset.theme=themeKey;
+  invite.dataset.model=themeKey;
   invite.style.setProperty("--invite-stage",theme.stage);
   invite.style.setProperty("--invite-glow",theme.glow);
   invite.style.setProperty("--invite-paper",selectedPaper);
@@ -270,17 +271,54 @@ function update(){
  try{localStorage.setItem("lettersToYouDraftV4",JSON.stringify({...x,font:normalizeFont(x.font)}))}catch(e){}
 }
 function burst(){
- const box=$("letterConfetti");box.innerHTML="";
+ const box=$("letterConfetti");
+ if(!box)return;
+ box.replaceChildren();
  const mode=state.animation;
- const sets={petals:["✿","❀","🌸","✿","❀"],stardust:["✧","★","✦","⋆","✧"],butterflies:["🦋","🦋","✧","🦋","✧"],hearts:["♡","♥","♡","💕","♡"],glow:["✧","☼","✧","✦","✧"],confetti:["●","◆","✦","❀","★"],letters:["💌","✉","♡","💌","✉"],tulips:["🌷","🌷","🌷","🌷","🌷"],ribbons:["🎀","୨୧","🎀","♡","୨୧"],moonlight:["☾","✧","☽","⋆","☾"],none:[]};
- const symbols=sets[mode]||sets.petals;
+ const effects={
+  petals:["✿","❀","🌸","✿","❀"],
+  stardust:["✧","★","✦","⋆","✧"],
+  butterflies:["🦋","🦋","✧","🦋","✧"],
+  hearts:["♡","♥","♡","💕","♡"],
+  glow:["✧","☼","✧","✦","✧"],
+  confetti:["●","◆","✦","❀","★"],
+  letters:["💌","✉","♡","💌","✉"],
+  tulips:["🌷","🌷","🌷","🌷","🌷"],
+  ribbons:["🎀","୨୧","🎀","♡","୨୧"],
+  moonlight:["☾","✧","☽","⋆","☾"],
+  none:[]
+ };
+ const symbols=effects[mode]||effects.petals;
  if(!symbols.length)return;
- for(let i=0;i<22;i++){const el=document.createElement("span");el.className="confetti-piece";el.textContent=symbols[i%symbols.length];el.style.cssText=`position:absolute;left:50%;top:50%;z-index:9;color:${["#ffe69b","#ffacd1","#9debf3","#d8b9ff","#b7e8c7"][i%5]};font-size:${13+i%5*4}px;pointer-events:none;animation:magicBurst ${mode==="glow"?"2s":"1.8s"} ease-out forwards;--x:${Math.cos(i*Math.PI/11)* (95+(i%4)*35)}px;--y:${Math.sin(i*Math.PI/11)* (90+(i%3)*40)-30}px;`;box.appendChild(el)}
- setTimeout(()=>box.innerHTML="",2100)
+ const theme=modelThemes[state.model]||modelThemes.garden;
+ const colors=[theme.accent,theme.envA,theme.envB,theme.sealA,theme.ink];
+ const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+ const count=reduced?12:30;
+ for(let i=0;i<count;i++){
+  const angle=(Math.PI*2*i/count)+(Math.random()-.5)*.22;
+  const distance=(reduced?48:128)+Math.random()*(reduced?34:118);
+  const el=document.createElement("span");
+  el.className="confetti-piece";
+  el.textContent=symbols[i%symbols.length];
+  el.style.setProperty("--x",`${Math.cos(angle)*distance}px`);
+  el.style.setProperty("--y",`${Math.sin(angle)*distance-22}px`);
+  el.style.setProperty("--spin",`${(Math.random()-.5)*520}deg`);
+  el.style.setProperty("--particle-color",colors[i%colors.length]);
+  el.style.setProperty("--particle-size",`${15+Math.random()*14}px`);
+  el.style.setProperty("--particle-delay",`${Math.random()*90}ms`);
+  el.style.animationDuration=`${1.45+Math.random()*.55}s`;
+  el.style.animationName=reduced?"none":"magicBurst";
+  if(reduced){
+   el.style.opacity=".82";
+   el.style.transform=`translate(${Math.cos(angle)*distance*.32}px,${Math.sin(angle)*distance*.32}px)`;
+  }
+  box.append(el);
+ }
+ window.setTimeout(()=>box.replaceChildren(),reduced?900:2400);
 }
-const st=document.createElement("style");st.textContent="@keyframes magicBurst{to{transform:translate(var(--x),var(--y)) rotate(220deg) scale(.2);opacity:0}}";document.head.appendChild(st);
-function openLetter(){update();$("envelopeScene").classList.add("open");const message=$("previewMessage");if(message)message.scrollTop=0;$("letterCaption").textContent="Sua mensagem floresceu. Use a rolagem delicada para continuar lendo.";burst()}
-function closeLetter(){$("envelopeScene").classList.remove("open");$("letterCaption").textContent="Um pequeno universo espera dentro deste envelope."}
+const st=document.createElement("style");
+st.textContent="@keyframes magicBurst{0%{opacity:0;transform:translate(0,0) scale(.35) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.45) rotate(var(--spin))}}";
+document.head.appendChild(st);
 function bytesToBase64Url(bytes){let binary="";const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"")}
 function base64UrlToBytes(value){let raw=value.replace(/-/g,"+").replace(/_/g,"/");while(raw.length%4)raw+="=";const binary=atob(raw);const bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return bytes}
 async function encodeShare(obj){
@@ -726,7 +764,12 @@ async function load(){
    if(!allowedAnimations.includes(x.animation))throw new Error("A animação desta cartinha não é válida.");
    if(x.useThemeColor===false&&!/^#[0-9a-f]{6}$/i.test(String(x.customColor||"")))throw new Error("A cor personalizada desta cartinha não é válida.");
    $("recipient").value=x.to||"";$("sender").value=x.from||"";$("letterTitle").value=x.title||"";$("letterMessage").value=x.message||"";$("secretMessage").value=x.secret||"";$("letterKind").value=x.type||$("letterKind").value;
-   applySavedPreferences(x);state.unlocked=4;state.decorTouched=true;view("atelier");step("delivery",{speak:false,viaSharedLink:true});
+   applySavedPreferences(x);
+   state.unlocked=4;state.decorTouched=true;
+   // Reaplica as preferências antes de exibir o convite, para que a primeira tela
+   // já use o mesmo clima, a mesma paleta e a mesma ilustração da carta recebida.
+   update();
+   view("atelier");step("delivery",{speak:false,viaSharedLink:true});
    document.body.classList.add("universe-entered","recipient-invite-active");
    const invite=$("recipientInvite");invite?.classList.add("is-visible");invite?.setAttribute("aria-hidden","false");
    const entry=$("entryScreen");entry?.setAttribute("aria-hidden","true");return;

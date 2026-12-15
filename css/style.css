@@ -2732,3 +2732,113 @@ body.recipient-reader-active #step-delivery .envelope-scene .envelope-theme-art{
     animation:none!important;
   }
 }
+
+
+/* Ajustes finais da experiência de recebimento: convite fechado, clima fiel e leitura em papel-creme. */
+.recipient-invite{
+  background:
+    radial-gradient(ellipse at 50% 12%,color-mix(in srgb,var(--invite-glow,#f6c8df) 74%,transparent),transparent 60%),
+    var(--invite-stage,linear-gradient(135deg,#f6dce9,#d7c2eb))!important;
+  color:var(--invite-ink,#67465a)!important;
+}
+.recipient-invite-card{
+  border-color:color-mix(in srgb,var(--invite-line,#e5bfd0) 75%,white 25%)!important;
+  background:linear-gradient(
+    145deg,
+    color-mix(in srgb,var(--invite-paper,#fff0f6) 94%,white 6%),
+    color-mix(in srgb,var(--invite-paper,#fff0f6) 82%,var(--invite-glow,#f6c8df) 18%)
+  )!important;
+  box-shadow:
+    0 28px 78px color-mix(in srgb,var(--invite-ink,#67465a) 17%,transparent),
+    inset 0 1px #ffffffdf!important;
+}
+.recipient-invite-kicker,
+.recipient-invite-card>small{
+  color:color-mix(in srgb,var(--invite-ink,#67465a) 68%,white 32%)!important;
+}
+.recipient-invite h1{color:var(--invite-ink,#67465a)!important;}
+.recipient-invite h1 em{color:var(--invite-accent,#b96591)!important;}
+.recipient-invite-card>p{color:color-mix(in srgb,var(--invite-ink,#67465a) 84%,white 16%)!important;}
+.recipient-open-button{
+  border-color:color-mix(in srgb,var(--invite-line,#e5bfd0) 70%,white 30%)!important;
+  background:linear-gradient(
+    120deg,
+    color-mix(in srgb,var(--invite-paper,#fff0f6) 92%,white 8%),
+    color-mix(in srgb,var(--invite-glow,#f6c8df) 58%,white 42%)
+  )!important;
+  color:var(--invite-ink,#67465a)!important;
+  box-shadow:0 10px 25px color-mix(in srgb,var(--invite-ink,#67465a) 16%,transparent),inset 0 1px #fff!important;
+}
+/* O primeiro convite nunca abre: o envelope fica selado e apenas flutua suavemente. */
+.recipient-envelope{
+  animation:recipientEnvelopeFloat 4.2s cubic-bezier(.45,0,.55,1) infinite!important;
+}
+.recipient-envelope-letter{transform:translateY(0)!important;}
+.recipient-envelope-flap{transform:rotateX(0)!important;}
+.recipient-envelope-seal{opacity:1!important;transform:none!important;}
+.recipient-invite.is-opening .recipient-envelope{
+  animation:recipientEnvelopeFloat 4.2s cubic-bezier(.45,0,.55,1) infinite!important;
+}
+.recipient-invite.is-opening .recipient-envelope-flap{transform:rotateX(0)!important;}
+.recipient-invite.is-opening .recipient-envelope-letter{transform:translateY(0)!important;}
+.recipient-invite.is-opening .recipient-envelope-seal{opacity:1!important;transform:none!important;}
+
+/* A área exclusiva de leitura usa um fundo creme; a carta e o envelope mantêm o clima escolhido. */
+body.recipient-reader-active{
+  background:#f7f1e6!important;
+}
+body.recipient-reader-active #step-delivery .letter-experience{
+  background:
+    radial-gradient(ellipse at 50% 10%,#fffdf8 0%,transparent 58%),
+    linear-gradient(145deg,#faf6ed 0%,#f4eee2 100%)!important;
+  border-color:#e8dfcf!important;
+}
+body.recipient-reader-active #step-delivery .letter-experience::before{
+  opacity:.075!important;
+  background-image:var(--theme-pattern,none)!important;
+  background-size:180px 180px!important;
+}
+/* Desce o conjunto para deixar toda a ponta superior do envelope visível. */
+body.recipient-reader-active #step-delivery .envelope-scene{
+  margin:clamp(170px,16vh,205px) auto 38px!important;
+}
+@media(max-width:620px){
+  body.recipient-reader-active #step-delivery .letter-experience{
+    background:
+      radial-gradient(ellipse at 50% 8%,#fffdf8 0%,transparent 58%),
+      linear-gradient(145deg,#faf6ed 0%,#f4eee2 100%)!important;
+  }
+  body.recipient-reader-active #step-delivery .envelope-scene{
+    margin:clamp(132px,15vh,172px) auto 30px!important;
+  }
+}
+@media(max-width:390px){
+  body.recipient-reader-active #step-delivery .envelope-scene{
+    margin:128px auto 26px!important;
+  }
+}
+
+/* A explosão usa a animação escolhida na criação e as cores do próprio clima. */
+body.recipient-reader-active #step-delivery .letter-confetti{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:12!important;
+  overflow:visible!important;
+  pointer-events:none!important;
+}
+body.recipient-reader-active #step-delivery .letter-confetti .confetti-piece{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  display:block!important;
+  color:var(--particle-color,var(--theme-accent,#9b79b2))!important;
+  font-size:var(--particle-size,22px)!important;
+  line-height:1!important;
+  pointer-events:none!important;
+  text-shadow:0 2px 8px color-mix(in srgb,var(--particle-color,var(--theme-accent,#9b79b2)) 28%,transparent);
+  animation-timing-function:cubic-bezier(.12,.72,.2,1)!important;
+  animation-fill-mode:forwards!important;
+  animation-delay:var(--particle-delay,0ms)!important;
+  will-change:transform,opacity;
+}
