@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="640" viewBox="0 0 800 640" preserveAspectRatio="none" fill="none">
+<title>Linhas douradas torcidas nas laterais do papel — forest</title>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B5823D"/><stop offset=".32" stop-color="#F4DFA8"/><stop offset=".62" stop-color="#D1A24F"/><stop offset="1" stop-color="#A66F34"/></linearGradient>
+ <filter id="softGold" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="1.1"/></filter>
+</defs>
+<!-- Soft gilded shadow gives the narrow strokes a printed, foil-like finish. -->
+<g transform="translate(0 0)" fill="none" stroke="#9D763F" stroke-width="5.8" opacity=".13" filter="url(#softGold)">
+ <path d="M 15 -28 C 55 30 9 58 31 102 C 49 148 14 185 28 226 C 56 270 9 309 31 351 C 49 394 16 431 29 474 C 55 518 9 557 30 599 C 43 628 20 652 18 668"/><path d="M 43 -28 C 8 29 61 61 39 103 C 21 148 56 187 42 227 C 11 270 61 311 39 352 C 20 394 54 433 41 475 C 13 518 61 559 40 600 C 24 630 48 652 42 668"/>
+ <path d="M 785 -28 C 745 30 791 58 769 102 C 751 148 786 185 772 226 C 744 270 791 309 769 351 C 751 394 784 431 771 474 C 745 518 791 557 770 599 C 757 628 780 652 782 668"/>
+ <path d="M 757 -28 C 792 29 739 61 761 103 C 779 148 744 187 758 227 C 789 270 739 311 761 352 C 780 394 746 433 759 475 C 787 518 739 559 760 600 C 776 630 752 652 758 668"/>
+</g>
+<g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M 15 -28 C 55 30 9 58 31 102 C 49 148 14 185 28 226 C 56 270 9 309 31 351 C 49 394 16 431 29 474 C 55 518 9 557 30 599 C 43 628 20 652 18 668" stroke-width="3.25"/>
+ <path d="M 43 -28 C 8 29 61 61 39 103 C 21 148 56 187 42 227 C 11 270 61 311 39 352 C 20 394 54 433 41 475 C 13 518 61 559 40 600 C 24 630 48 652 42 668" stroke-width="1.65" opacity=".96"/>
+ <path d="M 785 -28 C 745 30 791 58 769 102 C 751 148 786 185 772 226 C 744 270 791 309 769 351 C 751 394 784 431 771 474 C 745 518 791 557 770 599 C 757 628 780 652 782 668" stroke-width="3.25"/>
+ <path d="M 757 -28 C 792 29 739 61 761 103 C 779 148 744 187 758 227 C 789 270 739 311 761 352 C 780 394 746 433 759 475 C 787 518 739 559 760 600 C 776 630 752 652 758 668" stroke-width="1.65" opacity=".96"/>
+</g>
+<!-- Tiny gold accents are attached to the outer braid only; the writing area stays empty. -->
+<g transform="translate(55 140)" fill="none" stroke="url(#gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 11Q-10 -13 15 -14Q14 10 -14 11Z M-13 10Q0 -2 12 -12 M-5 3L-7 -7 M2 -3L11 -4"/></g>
+<g transform="translate(745 140)" fill="none" stroke="url(#gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 11Q-10 -13 15 -14Q14 10 -14 11Z M-13 10Q0 -2 12 -12 M-5 3L-7 -7 M2 -3L11 -4"/></g>
+<g fill="url(#gold)" opacity=".9">
+ <circle cx="22" cy="300" r="2.2"/><circle cx="778" cy="300" r="2.2"/>
+ <path d="M25 555l3 5 5 3-5 3-3 5-3-5-5-3 5-3z M775 555l3 5 5 3-5 3-3 5-3-5-5-3 5-3z"/>
+</g>
+</svg>

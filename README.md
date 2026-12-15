@@ -1,0 +1,76 @@
+# LETTERS TO YOU — Universo das Cartas
+
+Um pequeno universo para criar cartas personalizadas, abrir envelopes animados e compartilhar mensagens especiais.
+
+## Executar localmente
+
+1. Extraia o ZIP mantendo todas as pastas e subpastas.
+2. Abra a pasta do projeto no VS Code.
+3. Inicie `index.html` com Live Server ou outro servidor HTTP local.
+4. Para testar compartilhamento nativo e recursos completos do navegador, publique em um endereço HTTPS.
+
+O projeto é estático e não exige instalação de pacotes nem possui backend.
+
+## Estrutura e recursos
+
+- `index.html`: entrada, universo, ateliê, ajuda, convite compartilhado e despedida.
+- `css/style.css`: layout, animações, responsividade e regras de impressão.
+- `js/app.js`: criação, personalização, validação, compartilhamento e PDF.
+- `js/audio-live.js`, `js/lumi-voice.js`, `js/lumi-mouth-cues.js` e `js/lumi-live.js`: trilha, efeitos, voz e animações da Lumi.
+- `assets/papers/`: 12 papéis SVG, um para cada clima.
+- `assets/envelopes/`: 12 envelopes correspondentes.
+- `assets/audio/lumi/`: falas, mastigação e dados de sincronização da boca.
+- `assets/fonts/`: folha de fontes, instalador e licenças das 13 famílias tipográficas.
+
+## Fontes
+
+O seletor oferece 13 fontes com SIL Open Font License 1.1: Fredoka, Nunito, Comfortaa, Oxanium, Rajdhani, Dancing Script, Great Vibes, Tangerine, UnifrakturMaguntia, Pirata One, Amatic SC, Architects Daughter e Kalam.
+
+Por padrão, as fontes são carregadas pelo Google Fonts CSS API quando o site está online. Para hospedar os arquivos WOFF2 localmente, abra o Windows PowerShell na raiz do projeto e execute `powershell -ExecutionPolicy Bypass -File .\instalar-fontes.ps1`. O instalador baixa as fontes e os `OFL.txt` oficiais de cada família, gera `assets/fonts/font-faces.css` com caminhos locais e remove o link CDN específico dessas 13 famílias. Consulte `FONTES-E-LICENCAS.md` antes de redistribuir fontes: a OFL permite uso e incorporação junto com software, desde que os avisos de copyright e licença acompanhem os arquivos; as fontes não podem ser vendidas isoladamente.
+
+**Nota do pacote inicial:** os binários WOFF2 não estão dentro deste ZIP porque o ambiente de preparação não conseguiu alcançar os servidores de download. A versão online utiliza o CDN; o script de instalação baixa as cópias locais e licenças em um computador com internet.
+
+## Compartilhamento e privacidade
+
+- **Link mágico:** compacta os campos da carta com GZIP quando o navegador oferece suporte e os coloca na parte `#letter=` da URL. Links antigos sem compactação continuam aceitos. A codificação não é criptografia. Oriente as pessoas a não compartilhar dados sensíveis.
+- **Carta apenas em texto:** nesta versão não há envio de fotos, vídeos ou áudios. O editor aceita destinatário, remetente, título, mensagem e uma surpresa secreta opcional.
+- **Mensagem especial:** prepara o convite e o conteúdo formatado para a API nativa de compartilhamento ou para copiar e colar.
+- **PDF:** gera uma composição A4 de uma página, preservando papel temático, mensagem e assinatura. O ajuste de tipografia é gradual conforme o volume de texto.
+- **Rascunho local:** campos de texto e preferências podem ser salvos no `localStorage` do navegador.
+
+Para copiar e compartilhar com os recursos do navegador, use HTTPS. Em `file://` algumas APIs são bloqueadas.
+
+## Serviços externos
+
+O projeto usa Google Fonts para as fontes de interface e, por padrão, para as 13 fontes de carta. A renderização 3D da Lumi tenta carregar Three.js 0.160.0 via jsDelivr; se esse recurso externo ou WebGL não estiver disponível, a mascote mantém a versão vetorial animada. Em hospedagem com CSP, permita `fonts.googleapis.com`, `fonts.gstatic.com` e `cdn.jsdelivr.net` nas diretivas apropriadas. Depois de executar o instalador das 13 fontes, o conjunto tipográfico das cartas é carregado localmente.
+
+## Verificação antes da publicação
+
+- Teste uma carta sem anexos (não há mais opção de anexar arquivos).
+- Teste link mágico em janela anônima/outro dispositivo, Mensagem especial e PDF.
+- Teste uma carta curta, média e longa, incluindo o limite de 5.000 caracteres.
+- Confirme que o host usa HTTPS e que `index.html` está na raiz publicada com todas as pastas `assets`, `css` e `js`.
+- Confirme que Google Fonts e jsDelivr estão permitidos pela CSP ou execute o instalador local.
+
+Consulte `FONTES-E-LICENCAS.md` e `fontes.html` para conhecer as famílias tipográficas, seus créditos e as respectivas licenças.
+
+
+## Limite de escrita
+A mensagem principal aceita até 5.000 caracteres. O link mágico continua sujeito ao limite conservador de 7.000 caracteres de URL; para cartas cujo link fique maior, use a opção Mensagem especial para compartilhar o texto completo.
+
+
+## Publicar no GitHub Pages
+
+Este projeto é estático e pode ser publicado diretamente pelo GitHub Pages, sem etapa de build.
+
+1. Crie um repositório público chamado `letters-to-you`.
+2. Envie **todo o conteúdo desta pasta** para a raiz do repositório (o arquivo `index.html` deve ficar na raiz).
+3. No GitHub, abra **Settings → Pages**.
+4. Em **Build and deployment**, selecione **Deploy from a branch**, escolha `main` e a pasta `/(root)`, e salve.
+5. Aguarde a publicação. O endereço esperado para este repositório é `https://livia-garciaa.github.io/letters-to-you/`.
+
+O endereço acima é o destino planejado; ele só funcionará depois que o repositório for criado e o GitHub Pages estiver ativado.
+
+## Estrutura do repositório
+
+Mantenha as pastas `assets`, `css` e `js` junto com `index.html`. Não envie apenas o HTML: os áudios, imagens, fontes, papéis, envelopes e scripts fazem parte da experiência.
