@@ -316,6 +316,30 @@ function burst(){
  }
  window.setTimeout(()=>box.replaceChildren(),reduced?900:2400);
 }
+
+// Abre o envelope na experiência de recebimento e dispara a decoração escolhida.
+function openLetter(){
+ const envelope=$("envelopeScene");
+ if(!envelope||envelope.classList.contains("open"))return;
+ envelope.classList.add("open");
+ const caption=$("letterCaption");
+ if(caption)caption.textContent="Uma surpresa preparada especialmente para você. ✨";
+ // A explosão começa logo após a primeira parte do movimento da aba.
+ window.setTimeout(()=>{
+  if(envelope.classList.contains("open"))burst();
+ },360);
+}
+
+function closeLetter(){
+ const envelope=$("envelopeScene");
+ if(!envelope)return;
+ envelope.classList.remove("open");
+ const confetti=$("letterConfetti");
+ if(confetti)confetti.replaceChildren();
+ const caption=$("letterCaption");
+ if(caption)caption.textContent="Um pequeno universo espera dentro deste envelope.";
+}
+
 const st=document.createElement("style");
 st.textContent="@keyframes magicBurst{0%{opacity:0;transform:translate(0,0) scale(.35) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.45) rotate(var(--spin))}}";
 document.head.appendChild(st);
