@@ -796,9 +796,19 @@
       console.warn('Lumi 3D indisponível; mantendo a versão vetorial.', error);
     }
   }
-  import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')
-    .then((THREE) => document.querySelectorAll('[data-lumi-3d]').forEach((mount) => startThreeMascot(THREE, mount)))
-    .catch((error) => console.warn('Three.js não carregou; Lumi permanece na versão vetorial animada.', error));
+  // Em celulares, mantém a Lumi vetorial animada e não baixa/inicializa Three.js.
+  // Isso evita criar contexto WebGL, geometrias e texturas em aparelhos com GPU limitada.
+  // A versão vetorial já oferece fala, reações, giro e movimentos de personalidade.
+  const lowPowerMode = window.matchMedia('(max-width: 760px)').matches
+    || Boolean(navigator.connection?.saveData)
+    || (Number(navigator.hardwareConcurrency) > 0 && Number(navigator.hardwareConcurrency) <= 4)
+    || (Number(navigator.deviceMemory) > 0 && Number(navigator.deviceMemory) <= 4);
+
+  if (!lowPowerMode) {
+    import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')
+      .then((THREE) => document.querySelectorAll('[data-lumi-3d]').forEach((mount) => startThreeMascot(THREE, mount)))
+      .catch((error) => console.warn('Three.js não carregou; Lumi permanece na versão vetorial animada.', error));
+  }
 
   // A conversa da Lumi principal é gerida pelo painel próprio em app.js.
   // A mini Lumi do ateliê permanece exclusivamente como assistente de ajuda.

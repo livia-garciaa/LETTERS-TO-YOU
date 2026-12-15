@@ -4199,3 +4199,37 @@ html.shared-letter-route #recipientInvite.is-visible{display:grid!important;opac
 @media (prefers-reduced-motion: reduce) {
   .atelier-step.active { animation:none!important; }
 }
+
+
+/* Desempenho mobile: mantém as animações principais, reduzindo filtros e repaints decorativos. */
+@media (max-width:760px), (pointer:coarse) {
+  .recipient-invite-card,
+  .lumi-helper-bubble,
+  .form-card,
+  .delivery-card,
+  .decorate-card,
+  .mini-preview,
+  .toast,
+  .lumi-dialog,
+  .lumi-help-dialog {
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  .lumi-helper-bubble,
+  .lumi-helper-replies button,
+  .atelier-card,
+  .form-card,
+  .delivery-card,
+  .decorate-card {
+    box-shadow:0 3px 12px rgba(72,45,91,.10)!important;
+  }
+  .lumi-spark,
+  .entry-star,
+  .entry-sparkle,
+  .recipient-invite-stars i {
+    text-shadow:none!important;
+  }
+}
+@media (max-width:420px) {
+  .lumi-helper-bubble { box-shadow:0 2px 8px rgba(72,45,91,.09)!important; }
+}

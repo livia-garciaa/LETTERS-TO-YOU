@@ -860,7 +860,22 @@ document.addEventListener("input",()=>{lastInteraction=Date.now()});
 
 // Pequenos gestos espontâneos: a Lumi não fica imóvel enquanto a pessoa explora.
 const idleMoods=["curious-mood","wiggle-mood","bounce-mood","sparkle-mood","sleepy-mood"];
-function scheduleLumiMood(){clearTimeout(lumiMoodTimer);lumiMoodTimer=setTimeout(()=>{if(!document.hidden){const mood=idleMoods[Math.floor(Math.random()*idleMoods.length)];playLumiMood(mood)}scheduleLumiMood()},6500+Math.random()*6500)}
+const lowPowerDevice=window.matchMedia("(max-width: 760px)").matches
+ || Boolean(navigator.connection?.saveData)
+ || (Number(navigator.hardwareConcurrency)>0&&Number(navigator.hardwareConcurrency)<=4)
+ || (Number(navigator.deviceMemory)>0&&Number(navigator.deviceMemory)<=4);
+function scheduleLumiMood(){
+ clearTimeout(lumiMoodTimer);
+ const delay=lowPowerDevice?15000+Math.random()*9000:6500+Math.random()*6500;
+ lumiMoodTimer=setTimeout(()=>{
+  if(!document.hidden&&(!lowPowerDevice||document.visibilityState==="visible")){
+   const mobileMoods=["curious-mood","wiggle-mood","sleepy-mood"];
+   const choices=lowPowerDevice?mobileMoods:idleMoods;
+   playLumiMood(choices[Math.floor(Math.random()*choices.length)]);
+  }
+  scheduleLumiMood();
+ },delay);
+}
 scheduleLumiMood();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)scheduleLumiMood();else clearTimeout(lumiMoodTimer)});
 
