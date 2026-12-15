@@ -2345,3 +2345,56 @@ body.printing-letter #step-delivery #pdfSecretMessage:not([hidden]){
  font:italic 9pt/1.35 var(--serif)!important; white-space:pre-wrap!important;
  break-inside:avoid!important; page-break-inside:avoid!important;
 }
+
+
+/* Modo de leitura do link mágico: quem recebe vê apenas o envelope e a carta. */
+.recipient-letter-view{
+  position:fixed;inset:0;z-index:12001;display:none;overflow:auto;
+  padding:clamp(14px,3vh,30px) clamp(12px,3vw,30px);
+  background:
+    radial-gradient(ellipse at 50% 14%,rgba(154,116,198,.34),transparent 42%),
+    radial-gradient(ellipse at 50% 100%,rgba(214,153,191,.13),transparent 48%),
+    linear-gradient(145deg,#100d28,#21183c 58%,#17132f);
+}
+.recipient-letter-view.is-visible{display:grid;place-items:center;}
+.recipient-letter-shell{width:min(960px,100%);margin:auto;}
+#recipientLetterView .letter-experience.recipient-only-letter-experience{
+  width:100%;min-height:min(760px,calc(100dvh - 40px));height:auto;
+  margin:0;padding:clamp(18px,4vw,42px);
+  border:1px solid rgba(231,210,255,.24);border-radius:28px;
+  background:radial-gradient(ellipse at 50% 34%,rgba(125,91,165,.28),transparent 60%),rgba(18,15,42,.72);
+  box-shadow:0 24px 80px rgba(5,3,20,.32),inset 0 1px rgba(255,255,255,.06);
+  overflow:visible;
+}
+#recipientLetterView .envelope-scene{
+  width:min(560px,88%);height:clamp(300px,42vh,380px);
+  margin-top:22px;
+}
+#recipientLetterView .letter-caption{
+  margin-top:28px;text-align:center;color:#e0d4ef;font-size:12px;letter-spacing:.02em;
+}
+body.recipient-letter-view-active{overflow:hidden!important;}
+body.recipient-letter-view-active .recipient-invite,
+body.recipient-letter-view-active .ambient,
+body.recipient-letter-view-active .topbar,
+body.recipient-letter-view-active main,
+body.recipient-letter-view-active footer,
+body.recipient-letter-view-active .lumi-helper,
+body.recipient-letter-view-active .lumi-help-dialog,
+body.recipient-letter-view-active .exit-dialog,
+body.recipient-letter-view-active .farewell-screen{
+  display:none!important;
+}
+@media(max-width:620px){
+  .recipient-letter-view{padding:10px;}
+  #recipientLetterView .letter-experience.recipient-only-letter-experience{
+    min-height:max(650px,calc(100dvh - 20px));padding:20px 10px;border-radius:20px;
+  }
+  #recipientLetterView .envelope-scene{width:min(470px,94%);height:310px;margin-top:18px;}
+  #recipientLetterView .letter-caption{font-size:11px;padding:0 12px;}
+}
+@media(prefers-reduced-motion:reduce){
+  #recipientLetterView .envelope-scene,
+  #recipientLetterView .full-letter,
+  #recipientLetterView .envelope-flap{transition:none!important;}
+}
