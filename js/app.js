@@ -873,15 +873,15 @@ $("recipientOpenButton")?.addEventListener("click",async()=>{
  if(stage.dataset.ready!=="true"&&!prepareRecipientLetter())return;
  button.disabled=true;
  button.setAttribute("aria-expanded","true");
- // Primeiro o envelope ganha vida e flutua em destaque; depois o lacre se solta,
- // a aba abre e, por fim, a folha original desliza para fora.
+ // O envelope flutua primeiro, dando tempo para a pessoa perceber a surpresa.
+ // Depois o lacre se solta, a aba abre por completo e a folha original sai de dentro.
  recipientInvite?.classList.add("is-opening");
- await wait(420);
+ await wait(560);
  recipientInvite?.classList.add("is-flap-open");
- await wait(640);
+ await wait(900);
  recipientInvite?.classList.add("is-letter-open");
  stage.setAttribute("aria-hidden","false");
- await wait(760);
+ await wait(900);
  // Usa a opção exata salva no link mágico; "none" permanece sem partículas.
  if(recipientInvite?.classList.contains("is-letter-open"))burst();
 });

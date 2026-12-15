@@ -3817,3 +3817,49 @@ html.shared-letter-route #recipientInvite.is-visible{display:grid!important;opac
   .recipient-invite.is-opening .recipient-envelope-shell .recipient-envelope-flap,
   .recipient-invite.is-opening .recipient-letter-context{transition:none!important;}
 }
+
+/* Ajuste fino: a folha começa dentro do envelope e sobe a partir da abertura. */
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-envelope-flap{
+  transition-duration:1.08s,.98s!important;
+}
+.recipient-invite.is-opening .recipient-letter-context{
+  top:clamp(28px,12%,46px)!important;
+  bottom:auto!important;
+  transform:translate(-50%,22px) scale(.94)!important;
+  transform-origin:50% 100%!important;
+  transition:top 1.28s cubic-bezier(.16,.82,.22,1),transform 1.28s cubic-bezier(.16,.82,.22,1),opacity .62s ease!important;
+  will-change:top,transform,opacity!important;
+}
+.recipient-invite.is-flap-open .recipient-letter-context{
+  top:clamp(28px,12%,46px)!important;
+  bottom:auto!important;
+  opacity:.42!important;
+  transform:translate(-50%,12px) scale(.96)!important;
+  z-index:2!important;
+}
+.recipient-invite.is-letter-open .recipient-letter-context{
+  top:clamp(-258px,-34vh,-190px)!important;
+  bottom:auto!important;
+  transform:translate(-50%,0) scale(1)!important;
+  opacity:1!important;
+  z-index:8!important;
+  pointer-events:auto!important;
+}
+@media(max-width:620px){
+  .recipient-invite.is-opening .recipient-letter-context{
+    top:clamp(24px,10%,36px)!important;
+    height:min(520px,calc(100dvh - 86px))!important;
+  }
+  .recipient-invite.is-letter-open .recipient-letter-context{
+    top:clamp(-220px,-31vh,-170px)!important;
+  }
+}
+@media(max-width:390px){
+  .recipient-invite.is-opening .recipient-letter-context{
+    top:24px!important;
+    height:min(490px,calc(100dvh - 80px))!important;
+  }
+  .recipient-invite.is-letter-open .recipient-letter-context{
+    top:clamp(-205px,-30vh,-160px)!important;
+  }
+}
