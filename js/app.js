@@ -370,9 +370,14 @@ function prepareRecipientLetter(){
  const letter=$("fullLetter");
  const context=$("recipientLetterContext");
  const stage=$("recipientEnvelope");
+ const shell=$("recipientEnvelopeShell");
  const confetti=$("letterConfetti");
- if(!source||!letter||!context||!stage)return false;
- // Reutiliza a própria folha do ateliê: assim papel, moldura, fonte, texto,
+ if(!source||!letter||!context||!stage||!shell)return false;
+ // A folha original passa a fazer parte da pilha interna do envelope.
+ // Assim, a frente do bolso pode escondê-la enquanto ela ainda está guardada.
+ const front=shell.querySelector(".recipient-envelope-front");
+ if(context.parentElement!==shell)shell.insertBefore(context,front||null);
+ // Reutiliza a própria folha do ateliê: papel, moldura, fonte, texto,
  // assinatura e personalizações permanecem exatamente como foram criados.
  const preservedClasses=[...source.classList].filter(name=>
   name.startsWith("paper-")||name.startsWith("font-")||name.startsWith("decor-")||
@@ -869,21 +874,49 @@ const recipientInvite=$("recipientInvite");
 $("recipientOpenButton")?.addEventListener("click",async()=>{
  const button=$("recipientOpenButton");
  const stage=$("recipientEnvelope");
- if(!button||button.disabled||!stage)return;
+ const shell=$("recipientEnvelopeShell");
+ const paper=$("recipientLetterContext");
+ if(!button||button.disabled||!stage||!shell||!paper)return;
  if(stage.dataset.ready!=="true"&&!prepareRecipientLetter())return;
  button.disabled=true;
  button.setAttribute("aria-expanded","true");
- // O envelope flutua primeiro, dando tempo para a pessoa perceber a surpresa.
- // Depois o lacre se solta, a aba abre por completo e a folha original sai de dentro.
- recipientInvite?.classList.add("is-opening");
- await wait(560);
- recipientInvite?.classList.add("is-flap-open");
- await wait(900);
- recipientInvite?.classList.add("is-letter-open");
  stage.setAttribute("aria-hidden","false");
- await wait(900);
- // Usa a opção exata salva no link mágico; "none" permanece sem partículas.
- if(recipientInvite?.classList.contains("is-letter-open"))burst();
+ const reduceMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
+ // Primeiro, o envelope ganha espaço e flutua. A folha continua inteiramente guardada.
+ recipientInvite?.classList.add("is-opening");
+ await wait(reduceMotion?0:760);
+
+ // Calcula o percurso a partir das dimensões reais: a borda inferior visível da folha
+ // permanece alinhada à base do envelope durante toda a retirada, sem escapar por baixo.
+ const shellHeight=shell.clientHeight||parseFloat(getComputedStyle(shell).height)||0;
+ const paperHeight=parseFloat(getComputedStyle(paper).height)||paper.offsetHeight||0;
+ if(shellHeight>0&&paperHeight>0){
+  const startTop=shellHeight*.44;
+  const endTop=shellHeight-paperHeight-3;
+  const visibleHeight=Math.max(1,shellHeight-startTop-3);
+  const startClip=Math.max(0,Math.min(98,(1-visibleHeight/paperHeight)*100));
+  paper.style.setProperty("--recipient-sheet-start",`${startTop}px`);
+  paper.style.setProperty("--recipient-sheet-end",`${endTop}px`);
+  paper.style.setProperty("--recipient-sheet-start-clip",`${startClip}%`);
+ }
+
+ // A aba abre e revela apenas a parte superior da folha dentro da boca do envelope.
+ recipientInvite?.classList.add("is-flap-open");
+ await wait(reduceMotion?0:980);
+
+ // A folha sobe de dentro do bolso. O recorte inferior acompanha o movimento
+ // com a mesma curva e duração, mantendo a base escondida dentro do envelope.
+ recipientInvite?.classList.add("is-letter-open");
+ await wait(reduceMotion?0:1660);
+
+ // Depois de sair completamente, a carta passa à frente do envelope.
+ recipientInvite?.classList.add("is-letter-front");
+ paper.style.setProperty("z-index","8","important");
+ await wait(reduceMotion?0:280);
+
+ // Usa exatamente o efeito escolhido no momento da criação da carta.
+ if(recipientInvite?.classList.contains("is-letter-front"))burst();
 });
 enterButton?.addEventListener("click",()=>{
  document.body.classList.add("universe-entered");

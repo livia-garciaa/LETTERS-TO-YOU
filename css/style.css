@@ -3818,55 +3818,10 @@ html.shared-letter-route #recipientInvite.is-visible{display:grid!important;opac
   .recipient-invite.is-opening .recipient-letter-context{transition:none!important;}
 }
 
-/* Ajuste fino: a folha começa dentro do envelope e sobe a partir da abertura. */
-.recipient-invite.is-opening .recipient-envelope-shell .recipient-envelope-flap{
-  transition-duration:1.08s,.98s!important;
-}
-.recipient-invite.is-opening .recipient-letter-context{
-  top:clamp(28px,12%,46px)!important;
-  bottom:auto!important;
-  transform:translate(-50%,22px) scale(.94)!important;
-  transform-origin:50% 100%!important;
-  transition:top 1.28s cubic-bezier(.16,.82,.22,1),transform 1.28s cubic-bezier(.16,.82,.22,1),opacity .62s ease!important;
-  will-change:top,transform,opacity!important;
-}
-.recipient-invite.is-flap-open .recipient-letter-context{
-  top:clamp(28px,12%,46px)!important;
-  bottom:auto!important;
-  opacity:.42!important;
-  transform:translate(-50%,12px) scale(.96)!important;
-  z-index:2!important;
-}
-.recipient-invite.is-letter-open .recipient-letter-context{
-  top:clamp(-258px,-34vh,-190px)!important;
-  bottom:auto!important;
-  transform:translate(-50%,0) scale(1)!important;
-  opacity:1!important;
-  z-index:8!important;
-  pointer-events:auto!important;
-}
-@media(max-width:620px){
-  .recipient-invite.is-opening .recipient-letter-context{
-    top:clamp(24px,10%,36px)!important;
-    height:min(520px,calc(100dvh - 86px))!important;
-  }
-  .recipient-invite.is-letter-open .recipient-letter-context{
-    top:clamp(-220px,-31vh,-170px)!important;
-  }
-}
-@media(max-width:390px){
-  .recipient-invite.is-opening .recipient-letter-context{
-    top:24px!important;
-    height:min(490px,calc(100dvh - 80px))!important;
-  }
-  .recipient-invite.is-letter-open .recipient-letter-context{
-    top:clamp(-205px,-30vh,-160px)!important;
-  }
-}
-
-/* Ajuste de saída da carta: a folha fica entre o fundo e o bolso do envelope.
-   Assim ela emerge pela abertura superior, sem passar por baixo do envelope inteiro. */
+/* Extração da carta no link mágico: o papel fica dentro do bolso e sobe pela abertura.
+   A pilha é montada no próprio shell do envelope para a frente do bolso mascarar a folha. */
 .recipient-invite.is-opening .recipient-envelope-shell{
+  position:absolute!important;
   left:0!important;
   top:0!important;
   bottom:auto!important;
@@ -3876,62 +3831,291 @@ html.shared-letter-route #recipientInvite.is-visible{display:grid!important;opac
   transform-origin:50% 50%!important;
   perspective:none!important;
   z-index:auto!important;
+  overflow:visible!important;
 }
 .recipient-invite.is-opening .recipient-envelope-shell .recipient-envelope-back{z-index:1!important;}
-.recipient-invite.is-opening .recipient-letter-context{
-  top:clamp(28px,12%,46px)!important;
-  right:auto!important;
-  bottom:auto!important;
-  left:50%!important;
-  z-index:2!important;
-  opacity:0!important;
-  visibility:visible!important;
-  clip-path:inset(0 0 68% 0)!important;
-  transform:translate(-50%,30px) scale(.96)!important;
-  transform-origin:50% 100%!important;
-  transition:
-    top 1.28s cubic-bezier(.16,.82,.22,1),
-    transform 1.28s cubic-bezier(.16,.82,.22,1),
-    clip-path 1.28s cubic-bezier(.16,.82,.22,1),
-    opacity .72s ease!important;
-  will-change:top,transform,clip-path,opacity!important;
-}
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context{z-index:2!important;}
 .recipient-invite.is-opening .recipient-envelope-shell .recipient-envelope-front{z-index:3!important;}
 .recipient-invite.is-opening .recipient-envelope-shell .recipient-envelope-theme-art{z-index:4!important;}
 .recipient-invite.is-opening .recipient-envelope-shell .recipient-envelope-flap{z-index:5!important;}
 .recipient-invite.is-opening .recipient-envelope-shell .recipient-envelope-seal{z-index:6!important;}
-.recipient-invite.is-flap-open .recipient-letter-context{
-  top:clamp(28px,12%,46px)!important;
+
+/* A folha é ancorada pelo fundo: a parte inferior fica dentro do envelope,
+   nunca pendurada para baixo da peça. No início, só uma pequena borda pode aparecer. */
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context{
+  position:absolute!important;
+  left:50%!important;
+  top:-32px!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:min(430px,82vw)!important;
+  height:min(570px,calc(100dvh - 92px))!important;
+  max-height:calc(100dvh - 92px)!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  opacity:0!important;
+  visibility:visible!important;
+  pointer-events:none!important;
+  clip-path:inset(0 0 42% 0)!important;
+  transform:translate(-50%,18px) scale(.96)!important;
+  transform-origin:50% 100%!important;
   z-index:2!important;
-  opacity:.9!important;
-  clip-path:inset(0 0 58% 0)!important;
-  transform:translate(-50%,-8px) scale(.98)!important;
+  transition:
+    top 1.45s cubic-bezier(.18,.78,.2,1),
+    transform .9s cubic-bezier(.18,.78,.2,1),
+    clip-path .82s cubic-bezier(.18,.78,.2,1),
+    opacity .55s ease!important;
+  will-change:top,transform,clip-path,opacity!important;
 }
-.recipient-invite.is-letter-open .recipient-letter-context{
-  top:clamp(-258px,-34vh,-190px)!important;
-  z-index:2!important;
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context>.full-letter{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:7px!important;
+  overflow:hidden!important;
+  transform:none!important;
   opacity:1!important;
   visibility:visible!important;
-  clip-path:inset(0)!important;
-  transform:translate(-50%,0) scale(1)!important;
-  pointer-events:auto!important;
+  box-shadow:0 22px 52px color-mix(in srgb,var(--theme-ink,#594b5d) 26%,transparent)!important;
 }
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context .letter-border{
+  inset:0!important;
+  padding:clamp(18px,3.8vw,30px)!important;
+  overflow:hidden!important;
+}
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context .letter-message{
+  max-height:calc(100% - 180px)!important;
+  overflow:auto!important;
+  overflow-wrap:anywhere!important;
+  white-space:pre-wrap!important;
+}
+
+/* A aba abre primeiro. A folha só mostra a borda superior, ainda guardada no bolso. */
+.recipient-invite.is-flap-open .recipient-envelope-shell .recipient-letter-context{
+  top:-32px!important;
+  opacity:1!important;
+  clip-path:inset(0 0 42% 0)!important;
+  transform:translate(-50%,4px) scale(.98)!important;
+  z-index:2!important;
+}
+
+/* A folha desliza para cima. Enquanto cruza a boca do envelope continua atrás da frente; */
+/* quando chega à altura correta, a próxima classe a revela na frente. */
+.recipient-invite.is-letter-open .recipient-envelope-shell .recipient-letter-context{
+  top:calc(100% - min(570px,calc(100dvh - 92px)) - 22px)!important;
+  opacity:1!important;
+  clip-path:inset(0 0 42% 0)!important;
+  transform:translate(-50%,0) scale(1)!important;
+  z-index:2!important;
+}
+.recipient-invite.is-letter-front .recipient-envelope-shell .recipient-letter-context{
+  top:calc(100% - min(570px,calc(100dvh - 92px)) - 22px)!important;
+  clip-path:inset(0)!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  z-index:8!important;
+  transition:clip-path .76s cubic-bezier(.18,.78,.2,1),opacity .45s ease!important;
+}
+.recipient-invite.is-letter-front .recipient-envelope-shell .recipient-envelope-theme-art{z-index:9!important;}
+
 @media(max-width:620px){
-  .recipient-invite.is-opening .recipient-letter-context{
-    top:clamp(24px,10%,36px)!important;
-    clip-path:inset(0 0 68% 0)!important;
+  .recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context{
+    top:-24px!important;
+    width:min(390px,84vw)!important;
+    height:min(520px,calc(100dvh - 86px))!important;
+    max-height:calc(100dvh - 86px)!important;
+    clip-path:inset(0 0 42% 0)!important;
   }
-  .recipient-invite.is-flap-open .recipient-letter-context{
-    top:clamp(24px,10%,36px)!important;
-    clip-path:inset(0 0 58% 0)!important;
-  }
-  .recipient-invite.is-letter-open .recipient-letter-context{
-    top:clamp(-220px,-31vh,-170px)!important;
-    clip-path:inset(0)!important;
+  .recipient-invite.is-flap-open .recipient-envelope-shell .recipient-letter-context{top:-24px!important;}
+  .recipient-invite.is-letter-open .recipient-envelope-shell .recipient-letter-context,
+  .recipient-invite.is-letter-front .recipient-envelope-shell .recipient-letter-context{
+    top:calc(100% - min(520px,calc(100dvh - 86px)) - 18px)!important;
   }
 }
 @media(max-width:390px){
-  .recipient-invite.is-opening .recipient-letter-context,
-  .recipient-invite.is-flap-open .recipient-letter-context{top:24px!important;}
-  .recipient-invite.is-letter-open .recipient-letter-context{top:clamp(-205px,-30vh,-160px)!important;}
+  .recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context{
+    top:-22px!important;
+    width:82vw!important;
+    height:min(490px,calc(100dvh - 80px))!important;
+    max-height:calc(100dvh - 80px)!important;
+  }
+  .recipient-invite.is-flap-open .recipient-envelope-shell .recipient-letter-context{top:-22px!important;}
+  .recipient-invite.is-letter-open .recipient-envelope-shell .recipient-letter-context,
+  .recipient-invite.is-letter-front .recipient-envelope-shell .recipient-letter-context{
+    top:calc(100% - min(490px,calc(100dvh - 80px)) - 16px)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context,
+  .recipient-invite.is-flap-open .recipient-envelope-shell .recipient-letter-context,
+  .recipient-invite.is-letter-open .recipient-envelope-shell .recipient-letter-context,
+  .recipient-invite.is-letter-front .recipient-envelope-shell .recipient-letter-context{
+    transition:none!important;
+  }
+}
+
+/* LETTERS TO YOU — retirada física da folha pelo bolso do envelope.
+   A base visível da folha fica presa à base do envelope enquanto a página sobe. */
+.recipient-invite.is-opening .recipient-envelope{
+  width:min(500px,88vw)!important;
+  height:auto!important;
+  aspect-ratio:1.55 / 1!important;
+  position:relative!important;
+  top:clamp(90px,20vh,140px)!important;
+  margin:0!important;
+  overflow:visible!important;
+  animation:recipientEnvelopeGrandFloat 4.6s ease-in-out infinite!important;
+}
+.recipient-invite.is-opening .recipient-envelope-shell{
+  position:absolute!important;
+  inset:0!important;
+  left:0!important;
+  top:0!important;
+  bottom:auto!important;
+  width:100%!important;
+  height:100%!important;
+  transform:none!important;
+  perspective:1300px!important;
+  overflow:visible!important;
+  z-index:auto!important;
+}
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-envelope-back{z-index:1!important;}
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context{z-index:2!important;}
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-envelope-front{z-index:3!important;}
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-envelope-theme-art{z-index:4!important;}
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-envelope-flap{z-index:5!important;}
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-envelope-seal{z-index:6!important;}
+
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context{
+  --recipient-sheet-height:min(570px,calc(100dvh - 92px));
+  --recipient-sheet-start:44%;
+  --recipient-sheet-end:calc(100% - var(--recipient-sheet-height) - 3px);
+  --recipient-sheet-start-clip:72%;
+  position:absolute!important;
+  left:50%!important;
+  top:var(--recipient-sheet-start)!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:min(430px,82vw)!important;
+  height:var(--recipient-sheet-height)!important;
+  min-height:0!important;
+  max-height:var(--recipient-sheet-height)!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  opacity:0!important;
+  visibility:visible!important;
+  pointer-events:none!important;
+  clip-path:inset(0 0 var(--recipient-sheet-start-clip) 0)!important;
+  transform:translateX(-50%)!important;
+  transform-origin:50% 50%!important;
+  z-index:2!important;
+  transition:
+    top 1.66s cubic-bezier(.18,.78,.22,1),
+    clip-path 1.66s cubic-bezier(.18,.78,.22,1),
+    opacity .52s ease!important;
+  will-change:top,clip-path,opacity!important;
+}
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context>.full-letter{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:7px!important;
+  overflow:hidden!important;
+  transform:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  box-shadow:0 22px 52px color-mix(in srgb,var(--theme-ink,#594b5d) 26%,transparent)!important;
+}
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context .letter-border{
+  inset:0!important;
+  padding:clamp(18px,3.8vw,30px)!important;
+  overflow:hidden!important;
+}
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context .letter-message{
+  max-height:calc(100% - 180px)!important;
+  overflow:auto!important;
+  overflow-wrap:anywhere!important;
+  white-space:pre-wrap!important;
+}
+
+/* A primeira aparição é só uma pequena parte do papel dentro da abertura em V. */
+.recipient-invite.is-flap-open .recipient-envelope-shell .recipient-letter-context{
+  top:var(--recipient-sheet-start)!important;
+  opacity:1!important;
+  clip-path:inset(0 0 var(--recipient-sheet-start-clip) 0)!important;
+  transform:translateX(-50%)!important;
+  z-index:2!important;
+}
+
+/* top e clip-path usam a mesma duração e curva: a borda inferior visível permanece
+   na base do envelope, enquanto o papel sobe pela abertura em vez de vir por baixo. */
+.recipient-invite.is-letter-open .recipient-envelope-shell .recipient-letter-context{
+  top:var(--recipient-sheet-end)!important;
+  opacity:1!important;
+  clip-path:inset(0)!important;
+  transform:translateX(-50%)!important;
+  z-index:2!important;
+  transition:
+    top 1.66s cubic-bezier(.18,.78,.22,1),
+    clip-path 1.66s cubic-bezier(.18,.78,.22,1),
+    opacity .52s ease!important;
+}
+.recipient-invite.is-letter-front .recipient-envelope-shell .recipient-letter-context{
+  top:var(--recipient-sheet-end)!important;
+  opacity:1!important;
+  clip-path:inset(0)!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  z-index:8!important;
+  transition:none!important;
+}
+.recipient-invite.is-letter-front .recipient-envelope-shell .recipient-envelope-theme-art{z-index:9!important;}
+
+@media(max-width:620px){
+  .recipient-invite.is-opening .recipient-envelope{
+    width:min(430px,92vw)!important;
+    height:auto!important;
+    aspect-ratio:1.55 / 1!important;
+    top:clamp(72px,14vh,112px)!important;
+  }
+  .recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context{
+    --recipient-sheet-height:min(520px,calc(100dvh - 86px));
+    width:min(390px,86vw)!important;
+  }
+}
+@media(max-width:390px){
+  .recipient-invite.is-opening .recipient-envelope{width:88vw!important;}
+  .recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context{
+    --recipient-sheet-height:min(490px,calc(100dvh - 80px));
+    width:84vw!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .recipient-invite.is-opening .recipient-envelope-shell .recipient-letter-context,
+  .recipient-invite.is-flap-open .recipient-envelope-shell .recipient-letter-context,
+  .recipient-invite.is-letter-open .recipient-envelope-shell .recipient-letter-context,
+  .recipient-invite.is-letter-front .recipient-envelope-shell .recipient-letter-context{
+    transition:none!important;
+  }
 }
