@@ -3291,3 +3291,205 @@ body.recipient-reader-active #step-delivery .envelope-scene.open{
 }
 /* Ao sair do envelope, a folha passa à frente da ilustração aplicada na parte externa. */
 body.recipient-reader-active #step-delivery .envelope-scene.open .envelope-theme-art{z-index:4!important;}
+
+/* Link mágico: o convite se transforma no palco de leitura, sem uma segunda tela.
+   A própria folha original do ateliê é reutilizada para preservar integralmente o desenho. */
+.recipient-invite.is-opening{
+  overflow-y:auto!important;
+  align-items:center!important;
+  padding:8px!important;
+}
+.recipient-invite.is-opening .recipient-invite-card{
+  width:min(700px,100%)!important;
+  max-width:none!important;
+  min-height:min(740px,calc(100dvh - 16px))!important;
+  height:min(740px,calc(100dvh - 16px))!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:8px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  overflow:visible!important;
+}
+.recipient-invite.is-opening .recipient-invite-kicker,
+.recipient-invite.is-opening .recipient-invite-card>h1,
+.recipient-invite.is-opening .recipient-invite-card>p,
+.recipient-invite.is-opening .recipient-invite-card>button,
+.recipient-invite.is-opening .recipient-invite-card>small{
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  height:0!important;
+  max-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  transition:opacity .3s ease,visibility .3s ease!important;
+}
+.recipient-envelope{
+  flex:0 0 auto!important;
+  position:relative!important;
+  width:218px!important;
+  height:142px!important;
+  margin:28px 0 23px!important;
+  overflow:visible!important;
+  filter:drop-shadow(0 15px 14px color-mix(in srgb,var(--invite-ink,#67465a) 22%,transparent))!important;
+  animation:recipientEnvelopeFloat 3.4s ease-in-out infinite!important;
+  transition:width .75s cubic-bezier(.2,.78,.22,1),height .75s cubic-bezier(.2,.78,.22,1),margin .5s ease!important;
+}
+.recipient-envelope-shell{
+  position:absolute!important;
+  left:50%!important;
+  bottom:0!important;
+  width:218px!important;
+  height:142px!important;
+  transform:translateX(-50%)!important;
+  transform-origin:50% 100%!important;
+  z-index:4!important;
+  perspective:1000px!important;
+}
+.recipient-envelope-shell .recipient-envelope-back,
+.recipient-envelope-shell .recipient-envelope-front,
+.recipient-envelope-shell .recipient-envelope-flap,
+.recipient-envelope-shell .recipient-envelope-theme-art,
+.recipient-envelope-shell .recipient-envelope-seal{position:absolute!important;}
+.recipient-envelope-shell .recipient-envelope-back{inset:12px 0 0!important;z-index:1!important;}
+.recipient-envelope-shell .recipient-envelope-front{inset:20px 0 0!important;z-index:3!important;}
+.recipient-envelope-shell .recipient-envelope-theme-art{z-index:4!important;}
+.recipient-envelope-shell .recipient-envelope-flap{
+  inset:12px 0 auto!important;
+  height:78%!important;
+  z-index:5!important;
+  transform:rotateX(0deg)!important;
+  transform-origin:50% 0!important;
+  backface-visibility:hidden!important;
+  transition:transform .85s cubic-bezier(.2,.78,.22,1),filter .85s ease!important;
+}
+.recipient-envelope-shell .recipient-envelope-seal{z-index:6!important;}
+.recipient-letter-context{
+  position:absolute!important;
+  left:50%!important;
+  bottom:42px!important;
+  width:min(420px,84vw)!important;
+  height:min(560px,calc(100dvh - 130px))!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  display:block!important;
+  overflow:visible!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transform:translate(-50%,calc(100% - 60px)) scale(.76)!important;
+  transform-origin:50% 100%!important;
+  z-index:2!important;
+  transition:transform 1.05s cubic-bezier(.16,.82,.22,1),opacity .45s ease,visibility .45s ease!important;
+}
+.recipient-letter-context>.full-letter{
+  position:absolute!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:0!important;
+  left:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:6px!important;
+  outline:0!important;
+  transform:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  overflow:hidden!important;
+  box-shadow:0 18px 42px color-mix(in srgb,var(--theme-ink,#594b5d) 24%,transparent)!important;
+}
+.recipient-letter-context .letter-message{
+  max-height:245px!important;
+  overflow-y:auto!important;
+  white-space:pre-wrap!important;
+  overflow-wrap:anywhere!important;
+}
+.recipient-invite.is-opening .recipient-envelope{
+  width:min(470px,90vw)!important;
+  height:min(680px,calc(100dvh - 20px))!important;
+  margin:0!important;
+  filter:none!important;
+  animation:none!important;
+}
+.recipient-invite.is-opening .recipient-envelope-shell .recipient-envelope-flap{
+  transition-delay:.12s!important;
+}
+.recipient-invite.is-letter-open .recipient-envelope-shell .recipient-envelope-flap{
+  transform:rotateX(-180deg)!important;
+  z-index:1!important;
+  filter:brightness(1.07)!important;
+}
+.recipient-invite.is-letter-open .recipient-envelope-shell .recipient-envelope-seal{
+  opacity:0!important;
+  transform:scale(.22) rotate(-24deg)!important;
+  transition:opacity .25s ease,transform .4s cubic-bezier(.2,.8,.2,1)!important;
+}
+.recipient-invite.is-opening .recipient-letter-context{
+  visibility:visible!important;
+  transform:translate(-50%,calc(100% - 60px)) scale(.76)!important;
+}
+.recipient-invite.is-letter-open .recipient-letter-context{
+  z-index:7!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:translate(-50%,0) scale(1)!important;
+  pointer-events:auto!important;
+}
+.recipient-envelope .letter-confetti{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:9!important;
+  overflow:visible!important;
+  pointer-events:none!important;
+}
+.recipient-envelope .letter-confetti .confetti-piece{
+  position:absolute!important;
+  left:50%!important;
+  top:48%!important;
+  display:block!important;
+  z-index:10!important;
+  line-height:1!important;
+  pointer-events:none!important;
+  color:var(--particle-color,var(--theme-accent,#9b79b2))!important;
+  font-size:var(--particle-size,22px)!important;
+  text-shadow:0 2px 8px color-mix(in srgb,var(--particle-color,var(--theme-accent,#9b79b2)) 30%,transparent)!important;
+  will-change:transform,opacity!important;
+}
+@media(max-width:620px){
+  .recipient-invite.is-opening .recipient-invite-card{
+    min-height:calc(100dvh - 12px)!important;
+    height:calc(100dvh - 12px)!important;
+    padding:6px!important;
+  }
+  .recipient-invite.is-opening .recipient-envelope{
+    width:min(430px,94vw)!important;
+    height:min(620px,calc(100dvh - 16px))!important;
+  }
+  .recipient-letter-context{
+    width:min(390px,88vw)!important;
+    height:min(520px,calc(100dvh - 120px))!important;
+    bottom:34px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .recipient-envelope{animation:none!important;}
+  .recipient-envelope,.recipient-envelope-shell .recipient-envelope-flap,
+  .recipient-letter-context{transition:none!important;}
+  .recipient-invite.is-opening .recipient-letter-context,
+  .recipient-invite.is-letter-open .recipient-letter-context{transform:translate(-50%,0) scale(1)!important;}
+}

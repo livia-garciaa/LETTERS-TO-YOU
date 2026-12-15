@@ -360,6 +360,29 @@ async function encodeShare(obj){
  }
  return "j1."+bytesToBase64Url(source);
 }
+function prepareRecipientLetter(){
+ const source=$("letterExperience");
+ const letter=$("fullLetter");
+ const context=$("recipientLetterContext");
+ const stage=$("recipientEnvelope");
+ const confetti=$("letterConfetti");
+ if(!source||!letter||!context||!stage)return false;
+ // Reutiliza a própria folha do ateliê: assim papel, moldura, fonte, texto,
+ // assinatura e personalizações permanecem exatamente como foram criados.
+ const preservedClasses=[...source.classList].filter(name=>
+  name.startsWith("paper-")||name.startsWith("font-")||name.startsWith("decor-")||
+  name.startsWith("animation-")||name.startsWith("theme-")
+ );
+ context.className="recipient-letter-context letter-experience "+preservedClasses.join(" ");
+ for(const name of [...source.style]){
+  if(name.startsWith("--"))context.style.setProperty(name,source.style.getPropertyValue(name));
+ }
+ context.appendChild(letter);
+ if(confetti&&confetti.parentElement!==stage)stage.appendChild(confetti);
+ stage.dataset.ready="true";
+ return true;
+}
+
 async function decodeShare(value){
  const format=value.startsWith("g1.")?"gzip":value.startsWith("j1.")?"json":"legacy";
  const encoded=format==="legacy"?value:value.slice(3);
@@ -802,6 +825,7 @@ async function load(){
    // já use o mesmo clima, a mesma paleta e a mesma ilustração da carta recebida.
    update();
    view("atelier");step("delivery",{speak:false,viaSharedLink:true});
+   prepareRecipientLetter();
    document.body.classList.add("universe-entered","recipient-invite-active");
    const invite=$("recipientInvite");invite?.classList.add("is-visible");invite?.setAttribute("aria-hidden","false");
    const entry=$("entryScreen");entry?.setAttribute("aria-hidden","true");return;
@@ -833,40 +857,19 @@ let welcomeVoiceTimer=0;
 const recipientInvite=$("recipientInvite");
 $("recipientOpenButton")?.addEventListener("click",async()=>{
  const button=$("recipientOpenButton");
- if(button.disabled)return;
+ const stage=$("recipientEnvelope");
+ if(!button||button.disabled||!stage)return;
+ if(stage.dataset.ready!=="true"&&!prepareRecipientLetter())return;
  button.disabled=true;
- // "Ver minha carta" leva somente à tela de leitura; o envelope continua fechado.
- recipientInvite?.classList.add("is-leaving");
- await wait(680);
- recipientInvite?.classList.remove("is-visible","is-leaving");
- recipientInvite?.setAttribute("aria-hidden","true");
- document.body.classList.remove("recipient-invite-active");
- document.body.classList.add("recipient-reader-active");
- window.scrollTo(0,0);
- const envelope=$("envelopeScene");
- envelope?.classList.remove("open");
- $("letterConfetti")?.replaceChildren();
- const caption=$("letterCaption");
- if(caption)caption.textContent="Um pequeno universo espera dentro deste envelope.";
- const readerButton=$("recipientReaderOpenButton");
- if(readerButton){readerButton.hidden=false;readerButton.disabled=false;readerButton.setAttribute("aria-expanded","false");}
- button.disabled=false;
-});
-$("recipientReaderOpenButton")?.addEventListener("click",()=>{
- const envelope=$("envelopeScene");
- const button=$("recipientReaderOpenButton");
- if(!envelope||!button||button.disabled||envelope.classList.contains("open"))return;
- openLetter();
-});
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape"&&document.body.classList.contains("recipient-reader-active")){
-  document.body.classList.remove("recipient-reader-active");
-  document.body.classList.add("recipient-invite-active");
-  recipientInvite?.classList.remove("is-leaving");
-  recipientInvite?.classList.add("is-visible");
-  recipientInvite?.setAttribute("aria-hidden","false");
-  closeLetter();
- }
+ button.setAttribute("aria-expanded","true");
+ // O convite não navega para uma segunda tela. Ele se transforma no próprio
+ // momento de abertura, fazendo a folha original sair do envelope da primeira tela.
+ recipientInvite?.classList.add("is-opening");
+ await wait(520);
+ recipientInvite?.classList.add("is-letter-open");
+ window.setTimeout(()=>{
+  if(recipientInvite?.classList.contains("is-letter-open"))burst();
+ },720);
 });
 enterButton?.addEventListener("click",()=>{
  document.body.classList.add("universe-entered");
