@@ -36,7 +36,9 @@ Por padrão, as fontes são carregadas pelo Google Fonts CSS API quando o site e
 - **Carta apenas em texto:** nesta versão não há envio de fotos, vídeos ou áudios. O editor aceita destinatário, remetente, título, mensagem e uma surpresa secreta opcional.
 - **Mensagem especial:** prepara o convite e o conteúdo formatado para a API nativa de compartilhamento ou para copiar e colar.
 - **PDF:** gera uma composição A4 de uma página, preservando papel temático, mensagem e assinatura. O ajuste de tipografia é gradual conforme o volume de texto.
-- **Rascunho local:** campos de texto e preferências podem ser salvos no `localStorage` do navegador.
+- **Rascunho privado:** durante a criação, o texto e as personalizações são salvos apenas no `localStorage` do navegador atual. O rascunho não é enviado a um servidor nem sincronizado pelo projeto com outros dispositivos. Ao retornar ao ateliê, a pessoa precisa escolher explicitamente entre continuar o rascunho ou descartá-lo; o diálogo não revela o conteúdo. Os rascunhos expiram após 30 dias sem atualização. A primeira abertura desta versão também remove a chave antiga `lettersToYouDraftV4`, pois nela não era possível distinguir com segurança um rascunho do remetente de uma carta recebida; por isso, dados antigos ambíguos não são migrados.
+- **Links recebidos:** o conteúdo de uma carta compartilhada é renderizado em uma cópia isolada para leitura. Ele não preenche o formulário do destinatário e não é salvo como rascunho. O texto da carta continua presente no próprio link compartilhado, que não é criptografado.
+- **Finalização:** o botão “Finalizar e limpar rascunho” apaga o rascunho local, mas mantém a carta na etapa atual para compartilhamento e PDF. Se a pessoa alterar a carta depois, um novo rascunho pode ser criado.
 
 Para copiar e compartilhar com os recursos do navegador, use HTTPS. Em `file://` algumas APIs são bloqueadas.
 
@@ -47,7 +49,9 @@ O projeto usa Google Fonts para as fontes de interface e, por padrão, para as 1
 ## Verificação antes da publicação
 
 - Teste uma carta sem anexos (não há mais opção de anexar arquivos).
-- Teste link mágico em janela anônima/outro dispositivo, Mensagem especial e PDF.
+- Teste link mágico em janela anônima/outro dispositivo e confirme que a carta recebida não aparece nos campos do editor nem é salva como rascunho.
+- Teste o salvamento automático, sair do ateliê e retomar o rascunho; teste também descartar e finalizar.
+- Teste Mensagem especial e PDF.
 - Teste uma carta curta, média e longa, incluindo o limite de 5.000 caracteres.
 - Confirme que o host usa HTTPS e que `index.html` está na raiz publicada com todas as pastas `assets`, `css` e `js`.
 - Confirme que Google Fonts e jsDelivr estão permitidos pela CSP ou execute o instalador local.

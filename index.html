@@ -289,7 +289,7 @@
           </div>
           <div class="delivery-tools">
             <div class="delivery-card"><span class="tool-icon">✉</span><h3>Experimente a abertura</h3><p>Veja a carta surgir do envelope e revele a surpresa escondida.</p><button class="cta compact" id="openLetter">Abrir envelope ✨</button><button class="back-btn center" id="closeLetter">Fechar envelope</button></div>
-            <div class="delivery-card"><span class="tool-icon">↗</span><h3>Envie seu carinho</h3><p>Escolha como suas palavras vão viajar: em uma experiência interativa, em uma mensagem carinhosa pronta para compartilhar ou em uma lembrança para guardar.</p><div class="delivery-invite-copy" id="deliveryInviteCopy">💌 Cada cartinha merece uma entrega especial. Escolha como ela vai chegar e espalhe um pouquinho de carinho pelo mundo. ✨</div><div class="delivery-buttons"><button id="makeLink">Copiar link mágico</button><button id="makePdf">Salvar como PDF</button><button id="makeText">Mensagem especial</button></div><div class="text-share-guide" id="textShareGuide"><span>✧ UMA CARTINHA EM PALAVRAS</span><p id="textShareGuideText">Uma mensagem carinhosa com convite, destinatário, título, texto e assinatura, pronta para copiar ou compartilhar.</p></div><p class="status" id="shareStatus" aria-live="polite" hidden></p></div>
+            <div class="delivery-card"><span class="tool-icon">↗</span><h3>Envie seu carinho</h3><p>Escolha como suas palavras vão viajar: em uma experiência interativa, em uma mensagem carinhosa pronta para compartilhar ou em uma lembrança para guardar.</p><div class="delivery-invite-copy" id="deliveryInviteCopy">💌 Cada cartinha merece uma entrega especial. Escolha como ela vai chegar e espalhe um pouquinho de carinho pelo mundo. ✨</div><div class="delivery-buttons"><button id="makeLink">Copiar link mágico</button><button id="makePdf">Salvar como PDF</button><button id="makeText">Mensagem especial</button><button id="finishLetter" class="finish-letter-button" type="button">Finalizar e limpar rascunho</button></div><div class="text-share-guide" id="textShareGuide"><span>✧ UMA CARTINHA EM PALAVRAS</span><p id="textShareGuideText">Uma mensagem carinhosa com convite, destinatário, título, texto e assinatura, pronta para copiar ou compartilhar.</p></div><p class="status" id="shareStatus" aria-live="polite" hidden></p></div>
           </div>
         </div>
         <div class="step-actions split"><button class="back-btn" data-prev="decorate">← Voltar à personalização</button><button class="cta" data-go="home">Voltar ao jardim <span>✿</span></button></div>
@@ -334,6 +334,25 @@
     <div class="lumi-help-foot"><span>Se ainda tiver dúvida, ouça novamente o tutorial ou consulte as dúvidas frequentes. 💜</span><button class="cta compact" id="lumiHelpDone" type="button">Entendi ✨</button></div>
   </dialog>
   <footer><a class="brand" href="#home" data-view="home"><span class="brand-seal">✿</span><span>letters <em>to</em> you</span></a><div class="footer-actions"><small class="font-credit"><a href="fontes.html">Fontes & créditos ✧</a></small></div></footer>
+  <dialog class="exit-dialog privacy-dialog" id="draftResumeDialog" aria-labelledby="draftResumeTitle">
+    <div class="exit-dialog-stars" aria-hidden="true">✦　✧　♡</div>
+    <h2 id="draftResumeTitle">Encontramos um rascunho</h2>
+    <p>Há uma carta inacabada salva somente neste navegador. Você pode continuar de onde parou ou descartá-la e começar uma nova. O conteúdo não aparece nesta tela.</p>
+    <p class="privacy-dialog-note">Em aparelhos compartilhados, escolha descartar o rascunho antes de outra pessoa usar o navegador.</p>
+    <div class="exit-dialog-actions">
+      <button class="exit-stay" id="discardDraftButton" type="button">Descartar e começar nova</button>
+      <button class="exit-confirm" id="resumeDraftButton" type="button">Continuar rascunho</button>
+    </div>
+  </dialog>
+  <dialog class="exit-dialog privacy-dialog" id="finalizeDraftDialog" aria-labelledby="finalizeDraftTitle">
+    <div class="exit-dialog-stars" aria-hidden="true">✦　✧　♡</div>
+    <h2 id="finalizeDraftTitle">Sua cartinha está pronta?</h2>
+    <p>Ao confirmar, o rascunho temporário será apagado deste navegador. A carta continuará disponível nesta etapa para você copiar o link, compartilhar a mensagem ou salvar o PDF.</p>
+    <div class="exit-dialog-actions">
+      <button class="exit-stay" id="cancelFinalizeDraft" type="button">Ainda não</button>
+      <button class="exit-confirm" id="confirmFinalizeDraft" type="button">Sim, finalizar</button>
+    </div>
+  </dialog>
   <dialog class="exit-dialog" id="exitDialog" aria-labelledby="exitDialogTitle"><div class="exit-dialog-stars" aria-hidden="true">✦　✧　♡</div><h2 id="exitDialogTitle">Já está pensando em partir?</h2><p>Ainda podemos explorar mais um pouquinho. Quer mesmo se despedir?</p><div class="exit-dialog-actions"><button class="exit-stay" id="stayInUniverse" type="button">Ficar mais um pouquinho</button><button class="exit-confirm" id="confirmExitUniverse" type="button">Me despedir <span aria-hidden="true">→</span></button></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="js/audio-live.js"></script>

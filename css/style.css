@@ -4233,3 +4233,15 @@ html.shared-letter-route #recipientInvite.is-visible{display:grid!important;opac
 @media (max-width:420px) {
   .lumi-helper-bubble { box-shadow:0 2px 8px rgba(72,45,91,.09)!important; }
 }
+
+
+/* Privacidade dos rascunhos: confirmação discreta, sem exibir o conteúdo salvo. */
+.privacy-dialog{max-height:min(88vh,620px);overflow:auto}
+.privacy-dialog .privacy-dialog-note{margin-top:-12px;font-size:11px;line-height:1.55;color:#d9c8eb}
+.finish-letter-button{border-color:#e9c9ff!important;background:linear-gradient(115deg,#ffffff18,#d9c4ff24)!important;color:#ffe9f7!important}
+.finish-letter-button:hover{border-color:#ffe8b1!important;background:linear-gradient(115deg,#ffe6f51f,#d9c4ff38)!important}
+@media(max-width:620px){
+ .privacy-dialog{padding:25px 19px}
+ .privacy-dialog .exit-dialog-actions{flex-direction:column}
+ .privacy-dialog .exit-dialog-actions button{width:100%}
+}
