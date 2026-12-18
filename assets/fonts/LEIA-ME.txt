@@ -1,0 +1,12 @@
+FONTES DO LETTERS TO YOU
+
+O projeto oferece 13 famílias tipográficas sob SIL Open Font License 1.1 (OFL).
+Por padrão, elas são carregadas do Google Fonts quando o site está online.
+
+Para manter as fontes localmente no Cloudflare Pages (ou em outra hospedagem), execute no Windows PowerShell, na pasta raiz do projeto:
+
+  powershell -ExecutionPolicy Bypass -File .\instalar-fontes.ps1
+
+O instalador baixa os arquivos WOFF2 e os avisos de licença oficiais, grava as regras locais em assets/fonts/font-faces.css e deixa o projeto pronto para funcionar sem depender do CDN das fontes.
+
+Os arquivos de licença e as atribuições estão em assets/fonts/licenses/ e FONTES-E-LICENCAS.md.
