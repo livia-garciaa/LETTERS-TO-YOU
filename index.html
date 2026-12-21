@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="assets/fonts/font-faces.css">
 </head>
 <body>
+  <!-- Tela de entrada do Universo das Cartas -->
   <section class="entry-screen" id="entryScreen" aria-label="Entrada do Universo das Cartas">
     <div class="entry-sky" aria-hidden="true">
       <span class="entry-star star-a">✦</span><span class="entry-star star-b">✧</span>
@@ -47,6 +48,7 @@
       <small>Há sempre uma cartinha esperando para florescer.</small>
     </div>
   </section>
+  <!-- Tela de despedida da Lumi -->
   <section class="farewell-screen" id="farewellScreen" aria-hidden="true" aria-label="Despedida da Lumi">
     <div class="farewell-fall" aria-hidden="true">
       <span class="farefall is-tulip" style="--x:4%;--delay:-3s;--duration:17s;--drift:42px;--turn:22deg;--size:30px">🌷</span>
@@ -73,6 +75,7 @@
     </div>
   </section>
 
+  <!-- Experiência de recebimento por link mágico -->
   <section class="recipient-invite" id="recipientInvite" aria-hidden="true" aria-label="Uma cartinha especial chegou">
     <div class="recipient-invite-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>·</i><i>✦</i><i>✧</i><i>·</i></div>
     <div class="recipient-theme-motifs" id="recipientThemeMotifs" aria-hidden="true"></div>
@@ -95,6 +98,7 @@
     </div>
   </section>
   <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <!-- Cabeçalho e controles principais -->
   <header class="topbar">
     <a class="brand" href="#home" data-view="home"><span class="brand-seal">✿</span><span>letters <em>to</em> you</span></a>
     <div class="topbar-actions">
@@ -107,6 +111,7 @@
   </header>
 
   <main>
+    <!-- Página inicial -->
     <section class="view active" id="view-home">
       <section class="welcome">
         <div class="welcome-copy">
@@ -177,14 +182,30 @@
         </div>
       </section>
       <section class="little-world">
-        <div><span class="kicker">UM SEGREDO DO JARDIM</span><h2>As cartas mais bonitas<br>começam com um <em>sentimento.</em></h2><p>Lumi está cuidando do Universo das Cartas, onde cada mensagem encontra um lugar especial.</p><button class="text-cta" data-go="atelier">Criar minha carta <span>→</span></button></div>
+        <div>
+          <span class="kicker">UM SEGREDO DO JARDIM</span>
+          <h2>As cartas mais bonitas<br>começam com um <em>sentimento.</em></h2>
+          <p>Lumi está cuidando do Universo das Cartas, onde cada mensagem encontra um lugar especial.</p>
+          <button class="text-cta" data-go="atelier">Criar minha carta <span>→</span></button>
+        </div>
         <div class="garden-deco"><span class="big-flower">✿</span><span class="tiny-creature">૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა</span><span class="garden-star">✧</span></div>
       </section>
     </section>
 
+    <!-- Ateliê: fluxo de criação da carta -->
     <section class="view" id="view-atelier">
       <div class="atelier-return"><button class="atelier-home-back" type="button" data-go="home" aria-label="Voltar para a página inicial"><span aria-hidden="true">←</span> Voltar ao início</button></div>
-      <div class="atelier-header"><div><div class="kicker">✿ THE LITTLE LETTER STUDIO</div><h1>Seu sentimento,<br><em>seu próprio encanto.</em></h1><p>Escolha um encanto, escreva sua história e encha sua carta de pequenos detalhes mágicos.</p></div><div class="atelier-mascot"><span class="atelier-lumi-icon">✉</span><span>Lumi está por aqui para ajudar. Clique nela a qualquer momento!</span></div></div>
+      <div class="atelier-header">
+        <div>
+          <div class="kicker">✿ THE LITTLE LETTER STUDIO</div>
+          <h1>Seu sentimento,<br><em>seu próprio encanto.</em></h1>
+          <p>Escolha um encanto, escreva sua história e encha sua carta de pequenos detalhes mágicos.</p>
+        </div>
+        <div class="atelier-mascot">
+          <span class="atelier-lumi-icon">✉</span>
+          <span>Lumi está por aqui para ajudar. Clique nela a qualquer momento!</span>
+        </div>
+      </div>
       <div class="atelier-tabs" id="atelierTabs" role="tablist">
         <button class="atelier-tab active" data-step="models">01 <span>Modelos</span></button>
         <button class="atelier-tab" data-step="editor">02 <span>Escrever</span></button>
@@ -192,39 +213,184 @@
         <button class="atelier-tab" data-step="delivery">04 <span>Enviar</span></button>
       </div>
 
+      <!-- Etapa 1: escolha do modelo -->
       <section class="atelier-step active" id="step-models">
-        <div class="step-heading"><div><span class="step-kicker">ESCOLHA A PRIMEIRA CAMADA</span><h2>Qual será o clima da sua carta?</h2><p>Selecione um modelo para começar. Você poderá mudar tudo depois.</p></div><span class="step-flower">❀</span></div>
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">ESCOLHA A PRIMEIRA CAMADA</span>
+            <h2>Qual será o clima da sua carta?</h2>
+            <p>Selecione um modelo para começar. Você poderá mudar tudo depois.</p>
+          </div>
+          <span class="step-flower">❀</span>
+        </div>
         <div class="model-grid" aria-label="Escolha entre doze climas para sua carta">
-          <button class="model-card" type="button" data-model="garden" aria-pressed="false"><span class="model-art garden-art"><i>✿</i><b>♡</b></span><strong>Jardim secreto</strong><small>Flores, delicadeza e tons de primavera</small></button>
-          <button class="model-card" type="button" data-model="ocean" aria-pressed="false"><span class="model-art ocean-art"><i>≈</i><b>✧</b></span><strong>Mar de estrelas</strong><small>Azul profundo, conchas e brilho suave</small></button>
-          <button class="model-card" type="button" data-model="sunset" aria-pressed="false"><span class="model-art sunset-art"><i>☼</i><b>✿</b></span><strong>Doce entardecer</strong><small>Pêssego, dourado e calor de abraço</small></button>
-          <button class="model-card" type="button" data-model="fairy" aria-pressed="false"><span class="model-art fairy-art"><i>✧</i><b>❀</b></span><strong>Baile das fadas</strong><small>Lilás, pérolas e magia cintilante</small></button>
-          <button class="model-card" type="button" data-model="forest" aria-pressed="false"><span class="model-art forest-art"><i>🍃</i><b>✧</b></span><strong>Bosque encantado</strong><small>Verde sálvia, musgo e natureza tranquila</small></button>
-          <button class="model-card" type="button" data-model="midnight" aria-pressed="false"><span class="model-art midnight-art"><i>☾</i><b>★</b></span><strong>Noite estrelada</strong><small>Azul noturno, prata e constelações</small></button>
-          <button class="model-card" type="button" data-model="cherry" aria-pressed="false"><span class="model-art cherry-art"><i>🌸</i><b>♡</b></span><strong>Chuva de cerejeiras</strong><small>Rosa suave, pétalas e romance delicado</small></button>
-          <button class="model-card" type="button" data-model="autumn" aria-pressed="false"><span class="model-art autumn-art"><i>🍂</i><b>☼</b></span><strong>Outono dourado</strong><small>Âmbar, terracota e folhas ao vento</small></button>
-          <button class="model-card" type="button" data-model="winter" aria-pressed="false"><span class="model-art winter-art"><i>❄</i><b>✧</b></span><strong>Inverno de cristal</strong><small>Azul-gelo, neve e brilho prateado</small></button>
-          <button class="model-card" type="button" data-model="aurora" aria-pressed="false"><span class="model-art aurora-art"><i>✧</i><b>☾</b></span><strong>Aurora boreal</strong><small>Turquesa, verde-água e violeta luminoso</small></button>
-          <button class="model-card" type="button" data-model="honey" aria-pressed="false"><span class="model-art honey-art"><i>✿</i><b>☼</b></span><strong>Baunilha e mel</strong><small>Creme, dourado e aconchego delicado</small></button>
-          <button class="model-card" type="button" data-model="vintage" aria-pressed="false"><span class="model-art vintage-art"><i>୨୧</i><b>♡</b></span><strong>Romance vintage</strong><small>Rosa antigo, renda e memórias afetivas</small></button>
+          <button class="model-card" type="button" data-model="garden" aria-pressed="false">
+
+            <span class="model-art garden-art"><i>✿</i><b>♡</b></span>
+
+            <strong>Jardim secreto</strong>
+
+            <small>Flores, delicadeza e tons de primavera</small>
+
+          </button>
+          <button class="model-card" type="button" data-model="ocean" aria-pressed="false">
+
+            <span class="model-art ocean-art"><i>≈</i><b>✧</b></span>
+
+            <strong>Mar de estrelas</strong>
+
+            <small>Azul profundo, conchas e brilho suave</small>
+
+          </button>
+          <button class="model-card" type="button" data-model="sunset" aria-pressed="false">
+
+            <span class="model-art sunset-art"><i>☼</i><b>✿</b></span>
+
+            <strong>Doce entardecer</strong>
+
+            <small>Pêssego, dourado e calor de abraço</small>
+
+          </button>
+          <button class="model-card" type="button" data-model="fairy" aria-pressed="false">
+
+            <span class="model-art fairy-art"><i>✧</i><b>❀</b></span>
+
+            <strong>Baile das fadas</strong>
+
+            <small>Lilás, pérolas e magia cintilante</small>
+
+          </button>
+          <button class="model-card" type="button" data-model="forest" aria-pressed="false">
+
+            <span class="model-art forest-art"><i>🍃</i><b>✧</b></span>
+
+            <strong>Bosque encantado</strong>
+
+            <small>Verde sálvia, musgo e natureza tranquila</small>
+
+          </button>
+          <button class="model-card" type="button" data-model="midnight" aria-pressed="false">
+
+            <span class="model-art midnight-art"><i>☾</i><b>★</b></span>
+
+            <strong>Noite estrelada</strong>
+
+            <small>Azul noturno, prata e constelações</small>
+
+          </button>
+          <button class="model-card" type="button" data-model="cherry" aria-pressed="false">
+
+            <span class="model-art cherry-art"><i>🌸</i><b>♡</b></span>
+
+            <strong>Chuva de cerejeiras</strong>
+
+            <small>Rosa suave, pétalas e romance delicado</small>
+
+          </button>
+          <button class="model-card" type="button" data-model="autumn" aria-pressed="false">
+
+            <span class="model-art autumn-art"><i>🍂</i><b>☼</b></span>
+
+            <strong>Outono dourado</strong>
+
+            <small>Âmbar, terracota e folhas ao vento</small>
+
+          </button>
+          <button class="model-card" type="button" data-model="winter" aria-pressed="false">
+
+            <span class="model-art winter-art"><i>❄</i><b>✧</b></span>
+
+            <strong>Inverno de cristal</strong>
+
+            <small>Azul-gelo, neve e brilho prateado</small>
+
+          </button>
+          <button class="model-card" type="button" data-model="aurora" aria-pressed="false">
+
+            <span class="model-art aurora-art"><i>✧</i><b>☾</b></span>
+
+            <strong>Aurora boreal</strong>
+
+            <small>Turquesa, verde-água e violeta luminoso</small>
+
+          </button>
+          <button class="model-card" type="button" data-model="honey" aria-pressed="false">
+
+            <span class="model-art honey-art"><i>✿</i><b>☼</b></span>
+
+            <strong>Baunilha e mel</strong>
+
+            <small>Creme, dourado e aconchego delicado</small>
+
+          </button>
+          <button class="model-card" type="button" data-model="vintage" aria-pressed="false">
+
+            <span class="model-art vintage-art"><i>୨୧</i><b>♡</b></span>
+
+            <strong>Romance vintage</strong>
+
+            <small>Rosa antigo, renda e memórias afetivas</small>
+
+          </button>
         </div>
         <div class="step-actions"><button class="cta" data-next="editor">Continuar <span>→</span></button></div>
       </section>
 
+      <!-- Etapa 2: conteúdo da carta -->
       <section class="atelier-step" id="step-editor">
-        <div class="step-heading editor-step-heading"><div><span class="step-kicker">AS PALAVRAS SÃO SUAS</span><h2 class="editor-heading-title">O que você quer dizer? <svg class="real-pencil" viewBox="0 0 72 72" role="img" aria-label="Lápis rosa para escrever"><defs><linearGradient id="pencilBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".24" stop-color="#ffd3e5"/><stop offset=".65" stop-color="#f18bb9"/><stop offset="1" stop-color="#bd5e91"/></linearGradient><linearGradient id="pencilSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7f8"/><stop offset="1" stop-color="#c76b9b"/></linearGradient><linearGradient id="pencilWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2b6"/><stop offset="1" stop-color="#c78a5e"/></linearGradient></defs><g transform="translate(36 36) rotate(-42) translate(-36 -36)"><rect x="27" y="10" width="18" height="43" rx="5" fill="url(#pencilBody)" stroke="#fff1f7" stroke-width="1.5"/><path d="M27 17h18" stroke="#fff" stroke-width="2.2" opacity=".9"/><path d="M27 48h18v5H27z" fill="url(#pencilSide)"/><path d="M27 53l9 13 9-13z" fill="url(#pencilWood)" stroke="#f8d5b3" stroke-width="1"/><path d="M33.5 62.5L36 66l2.5-3.5z" fill="#494052"/><path d="M27 10q0-5 9-5t9 5v5H27z" fill="#f8b2d0" stroke="#fff1f7" stroke-width="1.2"/><path d="M31 9q5-3 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g><path d="M51 7l2.5 5L59 14l-5.5 2-2.5 5-2-5-5-2 5-2z" fill="#ffe8a4" opacity=".95"/></svg></h2><p>Não tenha pressa. Escreva até 5.000 caracteres. Cada palavra terá seu espaço.</p></div></div>
+        <div class="step-heading editor-step-heading">
+          <div>
+            <span class="step-kicker">AS PALAVRAS SÃO SUAS</span>
+            <h2 class="editor-heading-title">O que você quer dizer? <svg class="real-pencil" viewBox="0 0 72 72" role="img" aria-label="Lápis rosa para escrever"><defs><linearGradient id="pencilBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".24" stop-color="#ffd3e5"/><stop offset=".65" stop-color="#f18bb9"/><stop offset="1" stop-color="#bd5e91"/></linearGradient><linearGradient id="pencilSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7f8"/><stop offset="1" stop-color="#c76b9b"/></linearGradient><linearGradient id="pencilWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2b6"/><stop offset="1" stop-color="#c78a5e"/></linearGradient></defs><g transform="translate(36 36) rotate(-42) translate(-36 -36)"><rect x="27" y="10" width="18" height="43" rx="5" fill="url(#pencilBody)" stroke="#fff1f7" stroke-width="1.5"/><path d="M27 17h18" stroke="#fff" stroke-width="2.2" opacity=".9"/><path d="M27 48h18v5H27z" fill="url(#pencilSide)"/><path d="M27 53l9 13 9-13z" fill="url(#pencilWood)" stroke="#f8d5b3" stroke-width="1"/><path d="M33.5 62.5L36 66l2.5-3.5z" fill="#494052"/><path d="M27 10q0-5 9-5t9 5v5H27z" fill="#f8b2d0" stroke="#fff1f7" stroke-width="1.2"/><path d="M31 9q5-3 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g><path d="M51 7l2.5 5L59 14l-5.5 2-2.5 5-2-5-5-2 5-2z" fill="#ffe8a4" opacity=".95"/></svg></h2>
+            <p>Não tenha pressa. Escreva até 5.000 caracteres. Cada palavra terá seu espaço.</p>
+          </div>
+        </div>
         <div class="form-card">
-          <div class="form-row"><div><label for="recipient">Para quem é essa carta?</label><input id="recipient" maxlength="60" placeholder="Nome de quem vai receber"></div><div><label for="sender">Quem está enviando?</label><input id="sender" maxlength="60" placeholder="Seu nome"></div></div>
+          <div class="form-row">
+            <div>
+              <label for="recipient">Para quem é essa carta?</label>
+              <input id="recipient" maxlength="60" placeholder="Nome de quem vai receber">
+            </div>
+            <div>
+              <label for="sender">Quem está enviando?</label>
+              <input id="sender" maxlength="60" placeholder="Seu nome">
+            </div>
+          </div>
           <label for="letterTitle">Dê um título para esse sentimento</label><input id="letterTitle" maxlength="90" value="Um carinho para você">
           <label for="letterMessage">Sua mensagem</label><textarea id="letterMessage" maxlength="5000" rows="10" placeholder="Escreva aqui tudo aquilo que merece virar lembrança..."></textarea>
           <div class="form-foot"><span>♡ Suas palavras merecem espaço.</span><span><b id="charCount">0</b>/5000</span></div>
-          <div class="form-row"><div><label for="letterKind">Essa carta é...</label><select id="letterKind"><option>Um carinho para alguém especial</option><option>Uma declaração de amor</option><option>Uma carta de amizade</option><option>Uma mensagem de aniversário</option><option>Um agradecimento</option><option>Uma carta para o futuro</option><option>Uma surpresa sem motivo</option></select></div><div><label for="secretMessage">Uma mensagem secreta (opcional)</label><input id="secretMessage" maxlength="240" placeholder="Uma surpresa escondida..."></div></div>
+          <div class="form-row">
+            <div>
+              <label for="letterKind">Essa carta é...</label>
+              <select id="letterKind">
+                <option>Um carinho para alguém especial</option>
+                <option>Uma declaração de amor</option>
+                <option>Uma carta de amizade</option>
+                <option>Uma mensagem de aniversário</option>
+                <option>Um agradecimento</option>
+                <option>Uma carta para o futuro</option>
+                <option>Uma surpresa sem motivo</option>
+              </select>
+            </div>
+            <div>
+              <label for="secretMessage">Uma mensagem secreta (opcional)</label>
+              <input id="secretMessage" maxlength="240" placeholder="Uma surpresa escondida...">
+            </div>
+          </div>
         </div>
         <div class="step-actions split"><button class="back-btn" data-prev="models">← Voltar aos modelos</button><button class="cta" data-next="decorate">Escolher detalhes <span>→</span></button></div>
       </section>
 
+      <!-- Etapa 3: papel, caligrafia e decoração -->
       <section class="atelier-step" id="step-decorate">
-        <div class="step-heading"><div><span class="step-kicker">CADA DETALHE CONTA</span><h2>Vista sua carta de encanto.</h2><p>Escolha o papel, a caligrafia e os pequenos enfeites.</p></div><span class="step-flower">✧</span></div>
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">CADA DETALHE CONTA</span>
+            <h2>Vista sua carta de encanto.</h2>
+            <p>Escolha o papel, a caligrafia e os pequenos enfeites.</p>
+          </div>
+          <span class="step-flower">✧</span>
+        </div>
         <div class="decorate-layout">
           <div class="decorate-card"><label>Estilo do papel</label><div class="palette-toolbar">
             <span>85 tons organizados por família de cor</span>
@@ -261,25 +427,64 @@
           <label class="theme-default-toggle"><input type="checkbox" id="useThemeDecor" checked><span><strong>Deixar enfeites do clima</strong><small>Usar os motivos e ornamentos do universo escolhido.</small></span></label>
           <div class="decor-options decor-library" id="decorOptions"></div>
           <label for="animationChoice">Animação da abertura</label><select id="animationChoice">
-            <option value="petals">Chuva de pétalas</option><option value="stardust">Poeira de estrelas</option><option value="butterflies">Borboletas dançantes</option><option value="hearts">Corações flutuantes</option><option value="glow">Brilho mágico</option><option value="confetti">Confetes coloridos</option><option value="letters">Cartinhas dançantes</option><option value="tulips">Tulipas flutuantes</option><option value="ribbons">Laços ao vento</option><option value="moonlight">Poeira lunar</option><option value="none">Abertura suave, sem partículas</option>
+            <option value="petals">Chuva de pétalas</option>
+            <option value="stardust">Poeira de estrelas</option>
+            <option value="butterflies">Borboletas dançantes</option>
+            <option value="hearts">Corações flutuantes</option>
+            <option value="glow">Brilho mágico</option>
+            <option value="confetti">Confetes coloridos</option>
+            <option value="letters">Cartinhas dançantes</option>
+            <option value="tulips">Tulipas flutuantes</option>
+            <option value="ribbons">Laços ao vento</option>
+            <option value="moonlight">Poeira lunar</option>
+            <option value="none">Abertura suave, sem partículas</option>
           </select>
           <label class="check-line"><input type="checkbox" id="showSecret" checked> Incluir a mensagem secreta</label></div>
-          <div class="mini-preview"><div class="mini-label">UMA PRÉVIA DO SEU PAPEL</div><div class="mini-paper" id="miniPaper"><img class="paper-frame-art" id="miniPaperFrame" src="assets/papers/garden-paper.svg" alt="" aria-hidden="true" decoding="async"><span id="miniDecor">✿ ✧ ✿</span><b id="miniTitle">Um carinho para você</b><p class="mini-message" id="miniMessage">Sua mensagem aparecerá aqui na caligrafia escolhida.</p><small>uma carta escrita com carinho</small></div><p>Você poderá conferir a carta inteira antes de enviar.</p></div>
+          <div class="mini-preview">
+            <div class="mini-label">UMA PRÉVIA DO SEU PAPEL</div>
+            <div class="mini-paper" id="miniPaper">
+              <img class="paper-frame-art" id="miniPaperFrame" src="assets/papers/garden-paper.svg" alt="" aria-hidden="true" decoding="async">
+              <span id="miniDecor">✿ ✧ ✿</span>
+              <b id="miniTitle">Um carinho para você</b>
+              <p class="mini-message" id="miniMessage">Sua mensagem aparecerá aqui na caligrafia escolhida.</p>
+              <small>uma carta escrita com carinho</small>
+            </div>
+            <p>Você poderá conferir a carta inteira antes de enviar.</p>
+          </div>
         </div>
         <div class="step-actions split"><button class="back-btn" data-prev="editor">← Voltar ao texto</button><button class="cta" data-next="delivery">Ver minha carta <span>→</span></button></div>
       </section>
 
+      <!-- Etapa 4: envelope e compartilhamento -->
       <section class="atelier-step" id="step-delivery">
-        <div class="step-heading"><div><span class="step-kicker">O MOMENTO DA REVELAÇÃO</span><h2>Uma carta feita para ser aberta.</h2><p>Veja a experiência de quem vai receber sua mensagem.</p></div><span class="step-flower">♡</span></div>
+        <div class="step-heading">
+          <div>
+            <span class="step-kicker">O MOMENTO DA REVELAÇÃO</span>
+            <h2>Uma carta feita para ser aberta.</h2>
+            <p>Veja a experiência de quem vai receber sua mensagem.</p>
+          </div>
+          <span class="step-flower">♡</span>
+        </div>
         <div class="delivery-layout">
           <div class="letter-experience" id="letterExperience">
             <div class="print-invite-message" id="pdfInviteMessage" aria-hidden="true">Uma cartinha especial está esperando por você. Abra com carinho e descubra cada palavra preparada especialmente para o seu coração. 💌</div>
             <div class="envelope-scene" id="envelopeScene">
               <div class="envelope-back"></div>
               <article class="full-letter" id="fullLetter">
-                <div class="letter-border"><img class="paper-frame-art" id="letterPaperFrame" src="assets/papers/garden-paper.svg" alt="" aria-hidden="true" decoding="async"><div class="letter-theme-motif" id="letterThemeMotif" aria-hidden="true">✿ ❀ ✿</div><div class="letter-ornament" id="letterOrnament">✿ ✧ ✿</div><small class="letter-recipient" id="previewRecipient">Para alguém especial,</small><h3 id="previewTitle">Um carinho para você</h3><div class="letter-message" id="previewMessage">Sua mensagem aparecerá aqui.</div><button class="secret-tap" id="secretTap" type="button">✧ Tocar para revelar uma surpresa</button><div class="pdf-secret-message" id="pdfSecretMessage" hidden></div><div class="letter-signature">Com carinho,<br><strong id="previewSender">alguém especial</strong></div></div>
+                <div class="letter-border">
+                  <img class="paper-frame-art" id="letterPaperFrame" src="assets/papers/garden-paper.svg" alt="" aria-hidden="true" decoding="async">
+                  <div class="letter-theme-motif" id="letterThemeMotif" aria-hidden="true">✿ ❀ ✿</div>
+                  <div class="letter-ornament" id="letterOrnament">✿ ✧ ✿</div>
+                  <small class="letter-recipient" id="previewRecipient">Para alguém especial,</small>
+                  <h3 id="previewTitle">Um carinho para você</h3>
+                  <div class="letter-message" id="previewMessage">Sua mensagem aparecerá aqui.</div>
+                  <button class="secret-tap" id="secretTap" type="button">✧ Tocar para revelar uma surpresa</button>
+                  <div class="pdf-secret-message" id="pdfSecretMessage" hidden></div>
+                  <div class="letter-signature">Com carinho,<br><strong id="previewSender">alguém especial</strong></div>
+                </div>
               </article>
-              <div class="envelope-flap"></div><div class="envelope-pocket"></div>
+              <div class="envelope-flap"></div>
+              <div class="envelope-pocket"></div>
               <div class="envelope-theme-art" id="envelopeThemeArt" aria-hidden="true"></div>
               <div class="envelope-seal">♡</div>
               <div class="letter-confetti" id="letterConfetti"></div>
@@ -288,8 +493,30 @@
             <button class="recipient-reader-open-button" id="recipientReaderOpenButton" type="button" aria-expanded="false">Abrir cartinha <span aria-hidden="true">✧</span></button>
           </div>
           <div class="delivery-tools">
-            <div class="delivery-card"><span class="tool-icon">✉</span><h3>Experimente a abertura</h3><p>Veja a carta surgir do envelope e revele a surpresa escondida.</p><button class="cta compact" id="openLetter">Abrir envelope ✨</button><button class="back-btn center" id="closeLetter">Fechar envelope</button></div>
-            <div class="delivery-card"><span class="tool-icon">↗</span><h3>Envie seu carinho</h3><p>Escolha como suas palavras vão viajar: em uma experiência interativa, em uma mensagem carinhosa pronta para compartilhar ou em uma lembrança para guardar.</p><div class="delivery-invite-copy" id="deliveryInviteCopy">💌 Cada cartinha merece uma entrega especial. Escolha como ela vai chegar e espalhe um pouquinho de carinho pelo mundo. ✨</div><div class="delivery-buttons"><button id="makeLink">Copiar link mágico</button><button id="makePdf">Salvar como PDF</button><button id="makeText">Mensagem especial</button><button id="finishLetter" class="finish-letter-button" type="button">Finalizar e limpar rascunho</button></div><div class="text-share-guide" id="textShareGuide"><span>✧ UMA CARTINHA EM PALAVRAS</span><p id="textShareGuideText">Uma mensagem carinhosa com convite, destinatário, título, texto e assinatura, pronta para copiar ou compartilhar.</p></div><p class="status" id="shareStatus" aria-live="polite" hidden></p></div>
+            <div class="delivery-card">
+              <span class="tool-icon">✉</span>
+              <h3>Experimente a abertura</h3>
+              <p>Veja a carta surgir do envelope e revele a surpresa escondida.</p>
+              <button class="cta compact" id="openLetter">Abrir envelope ✨</button>
+              <button class="back-btn center" id="closeLetter">Fechar envelope</button>
+            </div>
+            <div class="delivery-card">
+              <span class="tool-icon">↗</span>
+              <h3>Envie seu carinho</h3>
+              <p>Escolha como suas palavras vão viajar: em uma experiência interativa, em uma mensagem carinhosa pronta para compartilhar ou em uma lembrança para guardar.</p>
+              <div class="delivery-invite-copy" id="deliveryInviteCopy">💌 Cada cartinha merece uma entrega especial. Escolha como ela vai chegar e espalhe um pouquinho de carinho pelo mundo. ✨</div>
+              <div class="delivery-buttons">
+                <button id="makeLink">Copiar link mágico</button>
+                <button id="makePdf">Salvar como PDF</button>
+                <button id="makeText">Mensagem especial</button>
+                <button id="finishLetter" class="finish-letter-button" type="button">Finalizar e limpar rascunho</button>
+              </div>
+              <div class="text-share-guide" id="textShareGuide">
+                <span>✧ UMA CARTINHA EM PALAVRAS</span>
+                <p id="textShareGuideText">Uma mensagem carinhosa com convite, destinatário, título, texto e assinatura, pronta para copiar ou compartilhar.</p>
+              </div>
+              <p class="status" id="shareStatus" aria-live="polite" hidden></p>
+            </div>
           </div>
         </div>
         <div class="step-actions split"><button class="back-btn" data-prev="decorate">← Voltar à personalização</button><button class="cta" data-go="home">Voltar ao jardim <span>✿</span></button></div>
@@ -304,36 +531,92 @@
     <button class="lumi-help-launch" type="button" data-open-help>Ajuda da Lumi <span aria-hidden="true">✧</span></button>
     <span class="sr-only" id="lumiSpokenStatus" role="status" aria-live="polite"></span>
   </aside>
+  <!-- Central de ajuda e tutoriais da Lumi -->
   <dialog class="lumi-help-dialog" id="lumiHelpDialog" aria-labelledby="lumiHelpTitle">
     <div class="lumi-help-head">
       <div><span class="kicker">✧ UM GUIA DO JARDIM ✧</span><h2 id="lumiHelpTitle">A Lumi te ajuda!</h2><p>Um passo a passo curtinho e respostas para as dúvidas mais comuns.</p></div>
       <button class="lumi-help-close" id="lumiHelpClose" type="button" aria-label="Fechar ajuda">×</button>
     </div>
     <section class="lumi-help-tutorial">
-      <div class="help-tutorial-title"><div><h3>Como criar sua carta</h3><p>Ouça o tutorial completo ou escolha uma etapa para escutar novamente.</p></div><button class="help-play-all" id="playFullHelpTutorial" type="button">▶ Ouvir tutorial completo</button></div>
+      <div class="help-tutorial-title">
+        <div>
+          <h3>Como criar sua carta</h3>
+          <p>Ouça o tutorial completo ou escolha uma etapa para escutar novamente.</p>
+        </div>
+        <button class="help-play-all" id="playFullHelpTutorial" type="button">▶ Ouvir tutorial completo</button>
+      </div>
       <ol>
-        <li><div><b>Escolha um clima:</b> selecione um dos 12 universos. Cada um muda as cores, o papel, o envelope e os detalhes visuais.</div><button type="button" class="help-audio-button" data-help-audio="tutorialModels">▶ Ouvir etapa</button></li>
-        <li><div><b>Escreva:</b> informe destinatário e remetente, dê um título e escreva sua mensagem. A carta é feita com palavras; a mensagem secreta é opcional.</div><button type="button" class="help-audio-button" data-help-audio="tutorialEditor">▶ Ouvir etapa</button></li>
-        <li><div><b>Personalize:</b> experimente cores, fontes, enfeites e animações. A prévia ao lado ajuda a conferir o resultado.</div><button type="button" class="help-audio-button" data-help-audio="tutorialDecorate">▶ Ouvir etapa</button></li>
-        <li><div><b>Envie:</b> abra o envelope para revisar e depois escolha copiar o link mágico, preparar uma mensagem especial ou salvar a carta em PDF.</div><button type="button" class="help-audio-button" data-help-audio="tutorialDelivery">▶ Ouvir etapa</button></li>
+        <li>
+          <div><b>Escolha um clima:</b> selecione um dos 12 universos. Cada um muda as cores, o papel, o envelope e os detalhes visuais.</div>
+          <button type="button" class="help-audio-button" data-help-audio="tutorialModels">▶ Ouvir etapa</button>
+        </li>
+        <li>
+          <div><b>Escreva:</b> informe destinatário e remetente, dê um título e escreva sua mensagem. A carta é feita com palavras; a mensagem secreta é opcional.</div>
+          <button type="button" class="help-audio-button" data-help-audio="tutorialEditor">▶ Ouvir etapa</button>
+        </li>
+        <li>
+          <div><b>Personalize:</b> experimente cores, fontes, enfeites e animações. A prévia ao lado ajuda a conferir o resultado.</div>
+          <button type="button" class="help-audio-button" data-help-audio="tutorialDecorate">▶ Ouvir etapa</button>
+        </li>
+        <li>
+          <div><b>Envie:</b> abra o envelope para revisar e depois escolha copiar o link mágico, preparar uma mensagem especial ou salvar a carta em PDF.</div>
+          <button type="button" class="help-audio-button" data-help-audio="tutorialDelivery">▶ Ouvir etapa</button>
+        </li>
       </ol>
       <p class="help-audio-status" id="lumiHelpVoiceStatus" role="status" aria-live="polite">Aperte o botão para ouvir a Lumi explicar.</p>
     </section>
     <section class="lumi-help-faq">
       <h3>Dúvidas frequentes</h3>
-      <details><summary>Por que não consigo continuar para a próxima etapa?</summary><p>Algumas etapas são liberadas depois que você conclui a anterior. Escolha um clima primeiro; depois preencha destinatário, remetente e mensagem. Na personalização, escolha pelo menos um detalhe antes de avançar.</p></details>
-      <details><summary>Posso mudar o clima depois?</summary><p>Sim. Volte à etapa “Modelos” e escolha outro. Cada clima tem paleta, textura, ornamentos e cores próprias para o papel e o envelope.</p></details>
-      <details><summary>Como vejo se uma fonte combina com minha carta?</summary><p>Abra “Caligrafia” e escolha uma fonte. O título e um trecho da sua mensagem aparecem na prévia ao lado. As fontes personalizadas precisam estar instaladas na pasta de fontes do projeto para aparecerem exatamente como foram desenhadas.</p></details>
-      <details><summary>Posso adicionar fotos, vídeos ou músicas?</summary><p>Por enquanto, o Universo das Cartas é dedicado às palavras. Você pode personalizar o papel, as cores, a caligrafia, os enfeites e a mensagem secreta, mas não há envio de arquivos nesta versão.</p></details>
-      <details><summary>Qual é a diferença entre link, mensagem especial e PDF?</summary><p>O link abre a experiência interativa da carta, com envelope animado. A Mensagem especial prepara o texto com convite, destinatário, título e assinatura, pronto para copiar ou compartilhar. O PDF cria uma lembrança de uma página para guardar ou imprimir. O link usa dados codificados na URL, não criptografia: evite incluir informações sensíveis.</p></details>
-      <details><summary>Como faço a Lumi girar ou receber comida?</summary><p>Na página inicial, clique em “Girar” para ela dar uma volta. Para alimentá-la, arraste uma guloseima até a boquinha ou toque em um alimento. Você também pode fazer carinho para ver os corações.</p></details>
-      <details><summary>Como desligo os sons ou a música?</summary><p>Use “Sons” para silenciar efeitos dos botões, da escrita e da Lumi. Use “Música” para desligar somente a trilha de fundo. Você pode desligar os dois. Por segurança do navegador, o áudio começa depois do primeiro clique ou toque na página.</p></details>
-      <details><summary>Como volto para a página inicial?</summary><p>Use a setinha “Voltar ao início” no alto do ateliê. Seus rascunhos continuam guardados neste navegador.</p></details>
-      <details><summary>Posso usar a Lumi no celular?</summary><p>Sim. Os botões e alimentos respondem ao toque. Para girar a mascote, toque nela e arraste o dedo para o lado ou para cima e para baixo.</p></details>
+      <details>
+        <summary>Por que não consigo continuar para a próxima etapa?</summary>
+        <p>Algumas etapas são liberadas depois que você conclui a anterior. Escolha um clima primeiro; depois preencha destinatário, remetente e mensagem. Na personalização, escolha pelo menos um detalhe antes de avançar.</p>
+      </details>
+      <details>
+        <summary>Posso mudar o clima depois?</summary>
+        <p>Sim. Volte à etapa “Modelos” e escolha outro. Cada clima tem paleta, textura, ornamentos e cores próprias para o papel e o envelope.</p>
+      </details>
+      <details>
+        <summary>Como vejo se uma fonte combina com minha carta?</summary>
+        <p>Abra “Caligrafia” e escolha uma fonte. O título e um trecho da sua mensagem aparecem na prévia ao lado. As fontes personalizadas precisam estar instaladas na pasta de fontes do projeto para aparecerem exatamente como foram desenhadas.</p>
+      </details>
+      <details>
+        <summary>Posso adicionar fotos, vídeos ou músicas?</summary>
+        <p>Por enquanto, o Universo das Cartas é dedicado às palavras. Você pode personalizar o papel, as cores, a caligrafia, os enfeites e a mensagem secreta, mas não há envio de arquivos nesta versão.</p>
+      </details>
+      <details>
+        <summary>Qual é a diferença entre link, mensagem especial e PDF?</summary>
+        <p>O link abre a experiência interativa da carta, com envelope animado. A Mensagem especial prepara o texto com convite, destinatário, título e assinatura, pronto para copiar ou compartilhar. O PDF cria uma lembrança de uma página para guardar ou imprimir. O link usa dados codificados na URL, não criptografia: evite incluir informações sensíveis.</p>
+      </details>
+      <details>
+        <summary>Como faço a Lumi girar ou receber comida?</summary>
+        <p>Na página inicial, clique em “Girar” para ela dar uma volta. Para alimentá-la, arraste uma guloseima até a boquinha ou toque em um alimento. Você também pode fazer carinho para ver os corações.</p>
+      </details>
+      <details>
+        <summary>Como desligo os sons ou a música?</summary>
+        <p>Use “Sons” para silenciar efeitos dos botões, da escrita e da Lumi. Use “Música” para desligar somente a trilha de fundo. Você pode desligar os dois. Por segurança do navegador, o áudio começa depois do primeiro clique ou toque na página.</p>
+      </details>
+      <details>
+        <summary>Como volto para a página inicial?</summary>
+        <p>Use a setinha “Voltar ao início” no alto do ateliê. Seus rascunhos continuam guardados neste navegador.</p>
+      </details>
+      <details>
+        <summary>Posso usar a Lumi no celular?</summary>
+        <p>Sim. Os botões e alimentos respondem ao toque. Para girar a mascote, toque nela e arraste o dedo para o lado ou para cima e para baixo.</p>
+      </details>
     </section>
     <div class="lumi-help-foot"><span>Se ainda tiver dúvida, ouça novamente o tutorial ou consulte as dúvidas frequentes. 💜</span><button class="cta compact" id="lumiHelpDone" type="button">Entendi ✨</button></div>
   </dialog>
-  <footer><a class="brand" href="#home" data-view="home"><span class="brand-seal">✿</span><span>letters <em>to</em> you</span></a><div class="footer-actions"><small class="font-credit"><a href="fontes.html">Fontes & créditos ✧</a></small></div></footer>
+  <!-- Rodapé do projeto -->
+  <footer>
+    <a class="brand" href="#home" data-view="home">
+      <span class="brand-seal">✿</span>
+      <span>letters <em>to</em> you</span>
+    </a>
+    <div class="footer-actions">
+      <small class="font-credit"><a href="fontes.html">Fontes & créditos ✧</a></small>
+    </div>
+  </footer>
+  <!-- Diálogo para retomar ou descartar um rascunho -->
   <dialog class="exit-dialog privacy-dialog" id="draftResumeDialog" aria-labelledby="draftResumeTitle">
     <div class="exit-dialog-stars" aria-hidden="true">✦　✧　♡</div>
     <h2 id="draftResumeTitle">Encontramos um rascunho</h2>
@@ -344,6 +627,7 @@
       <button class="exit-confirm" id="resumeDraftButton" type="button">Continuar rascunho</button>
     </div>
   </dialog>
+  <!-- Confirmação de finalização da carta -->
   <dialog class="exit-dialog privacy-dialog" id="finalizeDraftDialog" aria-labelledby="finalizeDraftTitle">
     <div class="exit-dialog-stars" aria-hidden="true">✦　✧　♡</div>
     <h2 id="finalizeDraftTitle">Sua cartinha está pronta?</h2>
@@ -353,7 +637,15 @@
       <button class="exit-confirm" id="confirmFinalizeDraft" type="button">Sim, finalizar</button>
     </div>
   </dialog>
-  <dialog class="exit-dialog" id="exitDialog" aria-labelledby="exitDialogTitle"><div class="exit-dialog-stars" aria-hidden="true">✦　✧　♡</div><h2 id="exitDialogTitle">Já está pensando em partir?</h2><p>Ainda podemos explorar mais um pouquinho. Quer mesmo se despedir?</p><div class="exit-dialog-actions"><button class="exit-stay" id="stayInUniverse" type="button">Ficar mais um pouquinho</button><button class="exit-confirm" id="confirmExitUniverse" type="button">Me despedir <span aria-hidden="true">→</span></button></div></dialog>
+  <dialog class="exit-dialog" id="exitDialog" aria-labelledby="exitDialogTitle">
+    <div class="exit-dialog-stars" aria-hidden="true">✦　✧　♡</div>
+    <h2 id="exitDialogTitle">Já está pensando em partir?</h2>
+    <p>Ainda podemos explorar mais um pouquinho. Quer mesmo se despedir?</p>
+    <div class="exit-dialog-actions">
+      <button class="exit-stay" id="stayInUniverse" type="button">Ficar mais um pouquinho</button>
+      <button class="exit-confirm" id="confirmExitUniverse" type="button">Me despedir <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="js/audio-live.js"></script>
   <script src="js/lumi-mouth-cues.js"></script>

@@ -78,3 +78,9 @@ O endereço acima é o destino planejado; ele só funcionará depois que o repos
 ## Estrutura do repositório
 
 Mantenha as pastas `assets`, `css` e `js` junto com `index.html`. Não envie apenas o HTML: os áudios, imagens, fontes, papéis, envelopes e scripts fazem parte da experiência.
+
+## Código e edição no VS Code
+
+O projeto inclui `.editorconfig` e configurações de workspace em `.vscode/` para manter a indentação consistente. Os arquivos JavaScript e CSS usam quatro espaços; o HTML usa dois. O `js/app.js` e o `css/style.css` estão organizados com espaçamento e divisões por responsabilidade para facilitar a leitura e a manutenção.
+
+Consulte `PADRAO-DE-CODIGO.md` antes de fazer alterações. O arquivo `js/lumi-mouth-cues.js` é gerado a partir dos áudios e, por isso, não deve ser editado manualmente.
