@@ -6,8 +6,12 @@ Este documento reúne as convenções usadas para manter o projeto legível e si
 
 - `index.html`: estrutura das telas e dos componentes da experiência.
 - `fontes.html`: créditos e informações sobre as famílias tipográficas.
-- `css/style.css`: identidade visual, componentes, animações e adaptação para telas menores.
-- `js/app.js`: navegação, etapas do ateliê, dados da carta, rascunhos, links mágicos, compartilhamento, PDF e interações principais.
+- `css/`: folhas de estilo numeradas na ordem da cascata. `style.css` é a base. As seguintes cobrem identidade, mascote, ateliê, entrada, cartas, leitura e ajustes móveis. Não altere a ordem no HTML.
+- `js/app.js`: navegação, etapas do ateliê, dados da carta, rascunhos e compartilhamento.
+- `js/config.js`: paletas, tipografia e decoração.
+- `js/links.js`: compactação, leitura de links e composição de mensagens.
+- `js/pdf.js`: preparação da impressão.
+- `js/lumi-interacoes.js`: interações, conversas e ajuda da Lumi.
 - `js/audio-live.js`: música de fundo e efeitos sonoros.
 - `js/lumi-voice.js`: manifesto de áudios e controle da voz da Lumi.
 - `js/lumi-live.js`: ilustração e animações da Lumi.

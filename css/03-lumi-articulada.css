@@ -1,0 +1,1572 @@
+/*LUMI — personagem viva construída por elementos próprios (sem sprite/imagem externa).*/
+.lumi-3d-mount {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    isolation: isolate;
+}
+.lumi-doll {
+    --skin: #f7e7ff;
+    --shade: #c6a0ed;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 230px;
+    height: 310px;
+    transform: translate(-50%,-48%);
+    transform-origin: 50% 80%;
+    filter: drop-shadow(0 12px 15px #39205b55);
+    animation: doll-hover 3.6s ease-in-out infinite;
+}
+.lumi-doll * {
+    box-sizing: border-box;
+}
+.lumi-head {
+    position: absolute;
+    z-index: 6;
+    left: 37px;
+    top: 75px;
+    width: 156px;
+    height: 132px;
+    border-radius: 48% 48% 45% 45%;
+    background: radial-gradient(ellipse at 32% 20%,#fff 0 7%,#fff2ff 20%,#ead4ff 52%,#b88ce8 100%);
+    border: 2px solid #fff4ff;
+    box-shadow: inset -10px -12px 17px #8c5cb955,inset 5px 6px 13px #fff,0 0 22px #e6baff99;
+}
+.hair {
+    position: absolute;
+    left: 35px;
+    top: -18px;
+    width: 88px;
+    height: 42px;
+    border-radius: 60% 55% 40% 35%;
+    background: linear-gradient(140deg,#fff0ff,#bd8aef 70%);
+    box-shadow: inset 4px 5px 8px #fff9,0 4px 8px #8150b455;
+    transform: rotate(-8deg);
+}
+.hair:after {
+    content: '';
+    position: absolute;
+    left: 26px;
+    top: 12px;
+    width: 42px;
+    height: 27px;
+    border-radius: 70% 30% 60% 40%;
+    background: linear-gradient(140deg,#f9eaff,#a66ddd);
+    transform: rotate(20deg);
+}
+.ear {
+    position: absolute;
+    top: 51px;
+    width: 24px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(140deg,#fff,#cda6ee);
+    border: 1px solid #fff;
+}
+.ear-a {
+    left: -13px;
+}
+.ear-b {
+    right: -13px;
+}
+.eye {
+    position: absolute;
+    top: 47px;
+    width: 39px;
+    height: 51px;
+    border-radius: 50%;
+    background: linear-gradient(145deg,#36206d,#170f45);
+    border: 4px solid #fff2ff;
+    box-shadow: 0 0 0 2px #a77ad5, inset 0 -5px 8px #07062c;
+    transform-origin: center 55%;
+    overflow: hidden;
+    animation: doll-blink 5.1s infinite;
+}
+.eye-a {
+    left: 34px;
+}
+.eye-b {
+    right: 34px;
+    animation-delay: .13s;
+}
+.eye i {
+    position: absolute;
+    left: 8px;
+    top: 7px;
+    width: 14px;
+    height: 17px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%,#fff 0 20%,#86eaff 40%,#9b63ff 75%);
+    box-shadow: 0 0 10px #8beaff;
+}
+.eye b {
+    position: absolute;
+    right: 6px;
+    bottom: 8px;
+    width: 6px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 6px white;
+}
+.blush {
+    position: absolute;
+    top: 91px;
+    width: 24px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ff91c4;
+    filter: blur(1px);
+    opacity: .8;
+}
+.blush-a {
+    left: 16px;
+}
+.blush-b {
+    right: 16px;
+}
+.nose {
+    position: absolute;
+    left: 75px;
+    top: 93px;
+    width: 7px;
+    height: 5px;
+    border-radius: 50%;
+    background: #e58dbb;
+}
+.mouth {
+    position: absolute;
+    left: 69px;
+    top: 103px;
+    width: 19px;
+    height: 10px;
+    border-bottom: 3px solid #8c4b8c;
+    border-radius: 0 0 50% 50%;
+}
+.brow {
+    position: absolute;
+    top: 36px;
+    width: 30px;
+    height: 9px;
+    border-top: 3px solid #a56bce;
+    border-radius: 50%;
+}
+.brow-a {
+    left: 35px;
+    transform: rotate(-8deg);
+}
+.brow-b {
+    right: 35px;
+    transform: rotate(8deg);
+}
+.forehead-star {
+    position: absolute;
+    top: 16px;
+    left: 73px;
+    color: #ffdc82;
+    text-shadow: 0 0 9px #fff1a8;
+    font-size: 16px;
+}
+.lumi-neck {
+    position: absolute;
+    z-index: 4;
+    left: 101px;
+    top: 194px;
+    width: 28px;
+    height: 23px;
+    border-radius: 0 0 13px 13px;
+    background: linear-gradient(90deg,#d4b1f0,#fff0ff,#bd8fe6);
+}
+.lumi-body {
+    position: absolute;
+    z-index: 5;
+    left: 64px;
+    top: 204px;
+    width: 102px;
+    height: 91px;
+    border-radius: 46% 46% 42% 42%;
+    background: radial-gradient(ellipse at 30% 18%,#fff,#f4e2ff 38%,#c4a0eb 78%,#9764cb);
+    border: 2px solid #fff5ff;
+    box-shadow: inset -8px -9px 13px #8759b455,inset 5px 5px 10px #fff;
+    transform-origin: 50% 20%;
+    animation: doll-breathe 3.1s ease-in-out infinite;
+}
+.belly {
+    position: absolute;
+    left: 21px;
+    top: 24px;
+    width: 58px;
+    height: 57px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%,#fff,#fff0fa 55%,#e6c8fa);
+    box-shadow: inset 0 -5px 9px #c69be955;
+}
+.heart {
+    position: absolute;
+    left: 42px;
+    top: 10px;
+    color: #ff8bd1;
+    font-size: 21px;
+    text-shadow: 0 0 8px #ffb5e9;
+    animation: heart-beat 1.5s infinite;
+}
+.body-star {
+    position: absolute;
+    color: #ffe69a;
+    text-shadow: 0 0 7px #fff1a8;
+}
+.s-a {
+    left: 17px;
+    top: 15px;
+}
+.s-b {
+    right: 14px;
+    bottom: 13px;
+}
+.lumi-wings {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    top: 104px;
+    width: 100%;
+    height: 130px;
+}
+.wing {
+    position: absolute;
+    width: 78px;
+    height: 108px;
+    border: 2px solid #fff8ff;
+    border-radius: 78% 22% 76% 24%;
+    background: linear-gradient(145deg,#fff1ffdd,#ffb8e8cc 35%,#9deaffdd 72%,#b99affdd);
+    box-shadow: inset 0 0 17px #fff,0 0 15px #b9eaff99;
+    transform-origin: 90% 80%;
+    backdrop-filter: blur(1px);
+}
+.wing:before,.wing:after {
+    content: '';
+    position: absolute;
+    inset: 13px 12px 15px;
+    border: 1px solid #ffffffaa;
+    border-radius: inherit;
+    transform: rotate(20deg);
+}
+.wing:after {
+    inset: 28px 25px 25px;
+    opacity: .8;
+}
+.wing-a {
+    left: 0;
+    transform: rotate(-23deg);
+    animation: wing-flap-a .72s ease-in-out infinite alternate;
+}
+.wing-b {
+    right: 0;
+    transform: scaleX(-1) rotate(-23deg);
+    animation: wing-flap-b .72s ease-in-out infinite alternate;
+}
+.wing-c {
+    left: 18px;
+    top: 55px;
+    width: 58px;
+    height: 79px;
+    opacity: .9;
+    transform: rotate(-40deg);
+    animation: wing-flap-c .66s ease-in-out infinite alternate;
+}
+.wing-d {
+    right: 18px;
+    top: 55px;
+    width: 58px;
+    height: 79px;
+    opacity: .9;
+    transform: scaleX(-1) rotate(-40deg);
+    animation: wing-flap-d .66s ease-in-out infinite alternate;
+}
+.lumi-antennae {
+    position: absolute;
+    z-index: 7;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 105px;
+}
+.antenna {
+    position: absolute;
+    top: 18px;
+    width: 38px;
+    height: 68px;
+    border: 5px solid #b77be8;
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 0 4px #edc8ff);
+}
+.antenna:after {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 10px;
+    width: 16px;
+    height: 17px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%,#fff,#ff9cdb 55%,#a66be2);
+    box-shadow: 0 0 12px #ffc5f2;
+}
+.antenna-a {
+    left: 74px;
+    transform: rotate(-24deg);
+    animation: antenna-sway-a 2.4s ease-in-out infinite;
+}
+.antenna-b {
+    left: 124px;
+    transform: rotate(24deg);
+    animation: antenna-sway-b 2.7s ease-in-out infinite;
+}
+.arm {
+    position: absolute;
+    z-index: 4;
+    top: 218px;
+    width: 29px;
+    height: 66px;
+    border-radius: 22px;
+    background: linear-gradient(90deg,#c59ae8,#fff0ff,#c29ae6);
+    border: 1px solid #fff8;
+    transform-origin: 50% 12%;
+}
+.arm:after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: -3px;
+    width: 35px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(145deg,#fff,#e8d2fa);
+    border: 1px solid #fff;
+}
+.arm-a {
+    left: 48px;
+    transform: rotate(24deg);
+    animation: arm-idle-a 2.8s ease-in-out infinite;
+}
+.arm-b {
+    right: 48px;
+    transform: rotate(-24deg);
+    animation: arm-idle-b 2.8s ease-in-out infinite;
+}
+.leg {
+    position: absolute;
+    z-index: 3;
+    top: 276px;
+    width: 31px;
+    height: 40px;
+    border-radius: 16px;
+    background: linear-gradient(90deg,#b88be4,#f7e7ff,#b88be4);
+    transform-origin: 50% 5%;
+}
+.leg:after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: -5px;
+    width: 42px;
+    height: 24px;
+    border-radius: 50% 50% 45% 45%;
+    background: linear-gradient(145deg,#fff0bd,#e3a8e8 75%);
+    border: 1px solid #fff7;
+    box-shadow: 0 3px 8px #6b438855;
+}
+.leg-a {
+    left: 77px;
+}
+.leg-b {
+    right: 77px;
+}
+.lumi-spark {
+    position: absolute;
+    color: #ffeaa5;
+    text-shadow: 0 0 9px #fff;
+    font-size: 17px;
+    animation: spark-drift 2.4s ease-in-out infinite;
+}
+.spark-a {
+    left: 5px;
+    top: 130px;
+}
+.spark-b {
+    right: 0;
+    top: 175px;
+    animation-delay: .7s;
+}
+.spark-c {
+    right: 22px;
+    top: 60px;
+    animation-delay: 1.2s;
+}
+@keyframes doll-hover {
+    0%,100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -7px;
+    }
+}
+@keyframes doll-breathe {
+    0%,100% {
+        scale: 1 1;
+    }
+    50% {
+        scale: 1.025 1.035;
+    }
+}
+@keyframes doll-blink {
+    0%,44%,47%,100% {
+        scale: 1 1;
+    }
+    45.5%,46.5% {
+        scale: 1 .08;
+    }
+}
+@keyframes wing-flap-a {
+    from {
+        rotate: -8deg;
+    }
+    to {
+        rotate: 20deg;
+    }
+}
+@keyframes wing-flap-b {
+    from {
+        rotate: 8deg;
+    }
+    to {
+        rotate: -20deg;
+    }
+}
+@keyframes wing-flap-c {
+    from {
+        rotate: -5deg;
+    }
+    to {
+        rotate: 17deg;
+    }
+}
+@keyframes wing-flap-d {
+    from {
+        rotate: 5deg;
+    }
+    to {
+        rotate: -17deg;
+    }
+}
+@keyframes antenna-sway-a {
+    0%,100% {
+        rotate: -4deg;
+    }
+    50% {
+        rotate: 9deg;
+    }
+}
+@keyframes antenna-sway-b {
+    0%,100% {
+        rotate: 4deg;
+    }
+    50% {
+        rotate: -9deg;
+    }
+}
+@keyframes arm-idle-a {
+    0%,100% {
+        rotate: -3deg;
+    }
+    50% {
+        rotate: 7deg;
+    }
+}
+@keyframes arm-idle-b {
+    0%,100% {
+        rotate: 3deg;
+    }
+    50% {
+        rotate: -7deg;
+    }
+}
+@keyframes heart-beat {
+    0%,100% {
+        scale: 1;
+    }
+    50% {
+        scale: 1.16;
+    }
+}
+@keyframes spark-drift {
+    0%,100% {
+        translate: 0 0;
+        opacity: .7;
+    }
+    50% {
+        translate: 0 -10px;
+        opacity: 1;
+    }
+}
+.lumi-doll.is-happy .arm-a {
+    animation: wave-arm .35s ease-in-out 4;
+}
+.lumi-doll.is-happy .arm-b {
+    animation: wave-arm2 .35s ease-in-out 4;
+}
+.lumi-doll.is-happy .wing {
+    animation-duration: .32s;
+}
+.lumi-doll.is-happy .heart {
+    scale: 1.25;
+}
+.lumi-doll.is-curious .lumi-head {
+    rotate: -7deg;
+}
+.lumi-doll.is-curious .antenna {
+    animation-duration: .42s;
+}
+.lumi-doll.is-sleepy .eye {
+    animation: none;
+    scale: 1 .12;
+}
+.lumi-doll.is-sleepy {
+    animation: doll-doze 2s ease-in-out infinite;
+}
+.lumi-doll.is-walking .leg-a {
+    animation: walk-leg .28s ease-in-out 5 alternate;
+}
+.lumi-doll.is-walking .leg-b {
+    animation: walk-leg .28s ease-in-out 5 alternate-reverse;
+}
+.lumi-doll.is-walking .lumi-body {
+    animation: walk-bob .28s ease-in-out 5;
+}
+.lumi-doll.is-excited {
+    animation: doll-hop .48s ease-in-out 3;
+}
+.lumi-doll.is-excited .wing {
+    animation-duration: .25s;
+}
+@keyframes wave-arm {
+    to {
+        rotate: -50deg;
+    }
+}
+@keyframes wave-arm2 {
+    to {
+        rotate: 50deg;
+    }
+}
+@keyframes walk-leg {
+    to {
+        rotate: 25deg;
+    }
+}
+@keyframes walk-bob {
+    50% {
+        translate: 0 -8px;
+    }
+}
+@keyframes doll-hop {
+    0%,100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -18px;
+    }
+}
+@keyframes doll-doze {
+    50% {
+        translate: 0 5px;
+        rotate: 3deg;
+    }
+}
+.lumi-wrap .lumi-doll {
+    scale: 1.12;
+}
+.lumi-helper-character .lumi-doll {
+    scale: .48;
+    top: 45%;
+}
+.lumi-helper-character .lumi-3d-mount {
+    width: 142px;
+    height: 164px;
+}
+.lumi-helper-character .lumi-doll {
+    transform: translate(-50%,-48%) scale(.48);
+    transform-origin: center;
+}
+@media (max-width:620px) {
+    .lumi-wrap .lumi-doll {
+        scale: .9;
+    }
+    .lumi-helper-character .lumi-doll {
+        scale: .42;
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    .lumi-doll,.lumi-doll * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/*v1.4 — refinamento de proporções, encaixe das asas e acabamento da Lumi*/
+.lumi-doll {
+    width: 250px;
+    height: 326px;
+    filter: drop-shadow(0 14px 18px #39205b44) saturate(1.12);
+}
+/*Cabeça um pouco menor e mais orgânica em relação ao corpo.*/
+.lumi-head {
+    left: 48px;
+    top: 82px;
+    width: 154px;
+    height: 128px;
+    border-radius: 48% 48% 46% 46%;
+    background: radial-gradient(ellipse at 32% 18%,#fff 0 5%,#fff5ff 17%,#f0d9ff 48%,#c69beF 78%,#a779d6 100%);
+    box-shadow: inset -9px -11px 17px #8052b344,inset 5px 6px 13px #fff,0 0 24px #e6baffaa;
+}
+.hair {
+    left: 35px;
+    top: -16px;
+    width: 88px;
+    height: 40px;
+    background: linear-gradient(140deg,#fff3ff,#d2a6ff 65%,#a875df);
+}
+.ear {
+    top: 53px;
+    width: 23px;
+    height: 32px;
+    background: linear-gradient(140deg,#fff,#e3c5fa);
+}
+.eye {
+    top: 47px;
+    width: 36px;
+    height: 48px;
+    border-width: 3px;
+    box-shadow: 0 0 0 2px #a77ad5,inset 0 -5px 8px #07062c,0 2px 6px #6b438833;
+}
+.eye-a {
+    left: 36px;
+}
+.eye-b {
+    right: 36px;
+}
+.blush {
+    top: 91px;
+    width: 21px;
+    height: 9px;
+    filter: blur(.8px);
+}
+.blush-a {
+    left: 18px;
+}
+.blush-b {
+    right: 18px;
+}
+.nose {
+    left: 74px;
+    top: 93px;
+}
+.mouth {
+    left: 68px;
+    top: 104px;
+    width: 18px;
+    height: 9px;
+}
+/*Corpo mais presente, com ligação visual clara entre cabeça e tronco.*/
+.lumi-neck {
+    left: 108px;
+    top: 199px;
+    width: 30px;
+    height: 22px;
+    z-index: 5;
+}
+.lumi-body {
+    left: 68px;
+    top: 207px;
+    width: 114px;
+    height: 101px;
+    z-index: 5;
+    border-radius: 47% 47% 43% 43%;
+    background: radial-gradient(ellipse at 30% 15%,#fff 0%,#f8eaff 30%,#d8b8f5 68%,#a879d7 100%);
+    box-shadow: inset -9px -10px 14px #8759b444,inset 6px 6px 12px #fff,0 3px 10px #8e5fbd22;
+}
+.belly {
+    left: 24px;
+    top: 27px;
+    width: 66px;
+    height: 64px;
+    background: radial-gradient(circle at 35% 25%,#fff,#fff4fc 54%,#e8cafa);
+}
+.heart {
+    left: 48px;
+    top: 10px;
+    font-size: 19px;
+}
+/*Asas arredondadas, largas e sobrepostas ao ponto de encaixe das costas.*/
+.lumi-wings {
+    z-index: 2;
+    left: 0;
+    top: 145px;
+    width: 100%;
+    height: 150px;
+}
+.wing {
+    width: 82px;
+    height: 108px;
+    border: 2px solid #fff9;
+    border-radius: 66% 44% 64% 42%;
+    background: radial-gradient(ellipse at 34% 28%,#fff8 0 8%,transparent 34%),linear-gradient(145deg,#ffe4ffed 0%,#ffb9e5e8 30%,#a9eaffeb 67%,#b99affed 100%);
+    box-shadow: inset 0 0 13px #fff,inset 0 -7px 14px #9b79d633,0 0 16px #b9eaff88;
+    transform-origin: 88% 76%;
+    backdrop-filter: blur(1px);
+}
+.wing:before {
+    inset: 10px 10px 12px;
+    border: 1px solid #ffffffc9;
+    border-radius: inherit;
+    transform: rotate(10deg);
+    box-shadow: inset 0 0 9px #fff8;
+}
+.wing:after {
+    inset: 25px 21px 23px;
+    border: 1px solid #ffffffa8;
+    border-radius: inherit;
+    opacity: .9;
+    transform: rotate(10deg);
+}
+.wing-a {
+    left: 7px;
+    top: -2px;
+    width: 86px;
+    height: 106px;
+    transform: rotate(-28deg);
+}
+.wing-b {
+    right: 7px;
+    top: -2px;
+    width: 86px;
+    height: 106px;
+    transform: scaleX(-1) rotate(-28deg);
+}
+.wing-c {
+    left: 25px;
+    top: 57px;
+    width: 64px;
+    height: 82px;
+    transform: rotate(-33deg);
+    opacity: .96;
+}
+.wing-d {
+    right: 25px;
+    top: 57px;
+    width: 64px;
+    height: 82px;
+    transform: scaleX(-1) rotate(-33deg);
+    opacity: .96;
+}
+/*Raízes luminosas dão a impressão de que as asas nascem das costas.*/
+.lumi-wings:before,.lumi-wings:after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 53px;
+    width: 24px;
+    height: 37px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%,#fff,#d9b7ff 58%,#a7eaff);
+    box-shadow: 0 0 13px #eacaffaa;
+}
+.lumi-wings:before {
+    left: 59px;
+    transform: rotate(-25deg);
+}
+.lumi-wings:after {
+    right: 59px;
+    transform: rotate(25deg);
+}
+/*Antenas menores, com hastes mais delicadas e bases próximas ao topo da cabeça.*/
+.lumi-antennae {
+    z-index: 7;
+    left: 0;
+    top: 23px;
+    height: 76px;
+}
+.antenna {
+    top: 5px;
+    width: 33px;
+    height: 57px;
+    border-width: 4px;
+    border-color: #ad78e7;
+    border-radius: 55% 55% 0 0;
+}
+.antenna:after {
+    top: -8px;
+    left: 8px;
+    width: 15px;
+    height: 16px;
+    background: radial-gradient(circle at 30% 25%,#fff,#ff9cdb 53%,#a66be2);
+}
+.antenna-a {
+    left: 88px;
+    transform: rotate(-23deg);
+}
+.antenna-b {
+    left: 133px;
+    transform: rotate(23deg);
+}
+/*Braços saem do tronco, mãos menores e pés com acabamento de botinha.*/
+.arm {
+    z-index: 4;
+    top: 224px;
+    width: 27px;
+    height: 59px;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#b98be3,#fff2ff,#c59be9);
+}
+.arm-a {
+    left: 49px;
+}
+.arm-b {
+    right: 49px;
+}
+.arm:after {
+    bottom: -4px;
+    left: -3px;
+    width: 32px;
+    height: 29px;
+    background: linear-gradient(145deg,#fff,#e9d3fa);
+}
+.leg {
+    top: 292px;
+    width: 30px;
+    height: 34px;
+    background: linear-gradient(90deg,#b78be3,#f8eaff,#b78be3);
+}
+.leg-a {
+    left: 86px;
+}
+.leg-b {
+    right: 86px;
+}
+.leg:after {
+    bottom: -5px;
+    left: -7px;
+    width: 44px;
+    height: 25px;
+    border-radius: 48% 48% 42% 42%;
+    background: linear-gradient(145deg,#ffe7bf,#e9b2e9 76%);
+    box-shadow: inset 0 2px 4px #fff,0 3px 8px #6b438844;
+}
+/*Expressões e animações preservadas com transições mais suaves.*/
+.lumi-doll.is-curious .lumi-head {
+    rotate: -4deg;
+}
+.lumi-doll.is-happy .lumi-body {
+    filter: brightness(1.05);
+}
+.lumi-doll.is-happy .wing {
+    animation-duration: .48s;
+}
+.lumi-doll.is-excited .wing {
+    animation-duration: .36s;
+}
+.lumi-wrap .lumi-doll {
+    scale: 1.08;
+}
+.lumi-helper-character .lumi-doll {
+    transform: translate(-50%,-48%) scale(.46);
+}
+@media (max-width:620px) {
+    .lumi-wrap .lumi-doll {
+        scale: .88;
+    }
+    .lumi-helper-character .lumi-doll {
+        transform: translate(-50%,-48%) scale(.40);
+    }
+}
+/*===== PIPPA — nova mascote original, montada em elementos DOM articulados =====*/
+.lumi-wrap {
+    width: 310px;
+    height: 350px;
+    display: block;
+    filter: none;
+    animation: none;
+    z-index: 4;
+}
+.lumi-3d-mount {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+.lumi-wrap .lumi-bubble {
+    z-index: 15;
+    right: -38px;
+    top: 5px;
+    width: 150px;
+}
+.lumi-helper-character {
+    width: 104px;
+    height: 130px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    animation: none;
+    overflow: visible;
+}
+.lumi-helper-character:hover {
+    filter: none;
+    transform: translateY(-3px);
+}
+.helper-3d {
+    inset: 0;
+}
+.lumi-helper .pippa {
+    transform: scale(.42);
+    transform-origin: bottom center;
+    left: 50%;
+    top: auto;
+    bottom: -5px;
+    margin-left: -110px;
+}
+.atelier-pippa-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    height: 48px;
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(145deg,#ffb8d2,#b78be9);
+    box-shadow: 0 0 18px #e8a9e877;
+    font-size: 24px;
+}
+/*The doll uses one consistent coordinate system; every limb and facial feature animates separately.*/
+.pippa {
+    --skin: #fff0e9;
+    --skinShade: #e8c8d7;
+    --hair: #9c6bc9;
+    --hairLight: #d4a5ee;
+    --dress: #c28ce2;
+    --dressLight: #f4c4e9;
+    --gold: #ffe5a1;
+    position: absolute;
+    width: 260px;
+    height: 320px;
+    left: 50%;
+    top: 10px;
+    margin-left: -130px;
+    transform-origin: 50% 88%;
+    filter: drop-shadow(0 12px 14px #5c347744);
+    animation: pippaIdle 4.2s ease-in-out infinite;
+}
+.pippa * {
+    box-sizing: border-box;
+    position: absolute;
+}
+.pippa-shadow {
+    left: 57px;
+    bottom: 0;
+    width: 146px;
+    height: 20px;
+    border-radius: 50%;
+    background: #533a7a35;
+    filter: blur(8px);
+    animation: pippaShadow 4.2s ease-in-out infinite;
+}
+.pippa-wings {
+    inset: 0;
+    z-index: 1;
+}
+.pippa-wing {
+    top: 83px;
+    width: 84px;
+    height: 112px;
+    border: 2px solid #fff2ff;
+    border-radius: 78% 22% 76% 24%;
+    background: radial-gradient(ellipse at 35% 30%,#fff9 0 7%,transparent 9%),linear-gradient(135deg,#fff0ff 0%,#e9b9f6 34%,#a8dff3 72%,#f6b6d7 100%);
+    box-shadow: inset 0 0 16px #fff,0 0 15px #e8c4ff99;
+    transform-origin: 92% 82%;
+    overflow: hidden;
+}
+.pippa-wing:before,.pippa-wing:after {
+    content: "";
+    inset: 10px 12px;
+    border: 1px solid #fff9;
+    border-radius: inherit;
+    transform: rotate(24deg);
+}
+.pippa-wing:after {
+    inset: 23px 25px;
+    opacity: .7;
+}
+.pippa-wing b {
+    width: 1px;
+    height: 82px;
+    left: 50%;
+    top: 12px;
+    background: linear-gradient(transparent,#fff,#fff9,transparent);
+    transform: rotate(28deg);
+}
+.wing-left {
+    left: 14px;
+    transform: rotate(-24deg);
+}
+.wing-right {
+    right: 14px;
+    transform: scaleX(-1) rotate(-24deg);
+}
+.pippa-hair-back {
+    z-index: 2;
+    left: 65px;
+    top: 34px;
+    width: 130px;
+    height: 130px;
+    border-radius: 48% 48% 42% 44%;
+    background: linear-gradient(145deg,#e3b8f4 0%,#a876d1 58%,#7952ad 100%);
+    box-shadow: inset -8px -10px 15px #69408c55,inset 7px 6px 12px #fff9;
+}
+.pippa-antenna {
+    z-index: 3;
+    top: 4px;
+    width: 34px;
+    height: 68px;
+    border: 6px solid transparent;
+    border-top-color: #a77bd4;
+    border-left-color: #a77bd4;
+    border-radius: 80% 0 0 0;
+    filter: drop-shadow(0 2px 2px #6b438866);
+    transform-origin: bottom center;
+}
+.pippa-antenna i {
+    position: absolute;
+    top: -10px;
+    left: -9px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 28%,#fff,#ffb8dd 35%,#b66bd4 82%);
+    box-shadow: 0 0 12px #f4b6ff;
+}
+.antenna-left {
+    left: 91px;
+    transform: rotate(-17deg);
+}
+.antenna-right {
+    right: 91px;
+    transform: scaleX(-1) rotate(-17deg);
+}
+.pippa-head {
+    z-index: 5;
+    left: 43px;
+    top: 57px;
+    width: 174px;
+    height: 150px;
+    border-radius: 48% 48% 46% 46%;
+    background: radial-gradient(ellipse at 33% 22%,#fff 0 5%,#fff8f3 25%,#f8dce9 70%,#dcaedc 100%);
+    box-shadow: inset -8px -9px 16px #a66f9c30,inset 7px 8px 13px #fff,0 5px 10px #714c8640;
+}
+.pippa-ear {
+    top: 57px;
+    width: 29px;
+    height: 42px;
+    border-radius: 55% 45% 52% 48%;
+    background: linear-gradient(145deg,#fff4ef,#e6b8d8);
+    z-index: -1;
+}
+.ear-left {
+    left: -15px;
+    transform: rotate(-16deg);
+}
+.ear-right {
+    right: -15px;
+    transform: rotate(16deg);
+}
+.pippa-ear i {
+    inset: 8px;
+    border-radius: 50%;
+    background: #efb7d2;
+}
+.pippa-hair-cap {
+    left: 10px;
+    top: -10px;
+    width: 154px;
+    height: 63px;
+    border-radius: 55% 48% 45% 38%;
+    background: linear-gradient(145deg,#e2baf7,#b17bd9 60%,#895dbb);
+    box-shadow: inset 7px 7px 10px #fff9,inset -7px -7px 10px #72439455;
+}
+.pippa-bang {
+    top: 22px;
+    width: 55px;
+    height: 50px;
+    background: linear-gradient(145deg,#e9c8fa,#a979d0);
+    border-radius: 55% 30% 60% 30%;
+    box-shadow: inset 4px 4px 8px #fff9;
+}
+.bang-left {
+    left: 54px;
+    transform: rotate(18deg);
+}
+.bang-right {
+    left: 88px;
+    top: 14px;
+    transform: rotate(-20deg);
+}
+.pippa-brow {
+    top: 55px;
+    width: 34px;
+    height: 10px;
+    border-top: 2px solid #9b69b7;
+    border-radius: 50%;
+}
+.brow-left {
+    left: 35px;
+    transform: rotate(-8deg);
+}
+.brow-right {
+    right: 35px;
+    transform: rotate(8deg);
+}
+.pippa-eye {
+    top: 70px;
+    width: 35px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 36% 25%,#fff 0 8%,#d6eaff 10%,#8b76d9 28%,#382a70 72%);
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px #a879bd, inset 0 -4px 8px #17123d66;
+    overflow: hidden;
+}
+.eye-left {
+    left: 37px;
+}
+.eye-right {
+    right: 37px;
+}
+.pippa-eye .iris {
+    left: 8px;
+    top: 10px;
+    width: 17px;
+    height: 23px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%,#fff 0 9%,#9cf2ff 15%,#5a9edc 45%,#4a367e 80%);
+}
+.pippa-eye .eye-shine {
+    left: 8px;
+    top: 7px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 7px #fff;
+}
+.pippa-eye em {
+    right: 6px;
+    bottom: 8px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff;
+}
+.pippa-blush {
+    top: 113px;
+    width: 22px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f59bbb99;
+    filter: blur(1px);
+}
+.blush-left {
+    left: 18px;
+}
+.blush-right {
+    right: 18px;
+}
+.pippa-nose {
+    top: 119px;
+    left: 84px;
+    width: 7px;
+    height: 5px;
+    border-radius: 50%;
+    background: #e99ab7;
+}
+.pippa-mouth {
+    top: 127px;
+    left: 77px;
+    width: 20px;
+    height: 9px;
+    border-bottom: 2px solid #985a83;
+    border-radius: 0 0 50% 50%;
+}
+.pippa-star {
+    top: 42px;
+    left: 83px;
+    color: #ffe79d;
+    text-shadow: 0 0 8px #fff;
+    font-size: 15px;
+}
+.pippa-neck {
+    z-index: 4;
+    top: 195px;
+    left: 119px;
+    width: 22px;
+    height: 20px;
+    border-radius: 40%;
+    background: linear-gradient(90deg,#e4b7d4,#fff1e9,#d8a9d3);
+}
+.pippa-body {
+    z-index: 6;
+    left: 78px;
+    top: 202px;
+    width: 104px;
+    height: 91px;
+    border-radius: 44% 44% 38% 38%;
+    background: radial-gradient(ellipse at 30% 20%,#fff 0 4%,#f8d9ec 30%,#d5a1e5 78%,#9a68c5 100%);
+    box-shadow: inset -7px -8px 13px #72428b44,inset 6px 6px 12px #fff9,0 5px 10px #6a478744;
+}
+.pippa-collar {
+    top: -3px;
+    left: 21px;
+    width: 62px;
+    height: 18px;
+    border-bottom: 4px solid #fff0c8;
+    border-radius: 0 0 50% 50%;
+}
+.pippa-dress-panel {
+    left: 22px;
+    top: 21px;
+    width: 60px;
+    height: 57px;
+    border-radius: 50% 50% 42% 42%;
+    background: radial-gradient(ellipse at 35% 25%,#fff9,#f3c4e8 65%,#d59bdd);
+    box-shadow: inset 0 0 8px #fff9;
+}
+.pippa-bow {
+    left: 45px;
+    top: 4px;
+    width: 14px;
+    height: 9px;
+    background: #f7a9ce;
+    border-radius: 50%;
+    box-shadow: -7px 0 0 -1px #f7a9ce,7px 0 0 -1px #f7a9ce;
+}
+.pippa-envelope {
+    left: 41px;
+    top: 31px;
+    width: 23px;
+    height: 18px;
+    border: 1.5px solid #fff3d5;
+    border-radius: 4px;
+    background: linear-gradient(145deg,#f7c9df,#d18bd2);
+    box-shadow: 0 0 7px #fff9;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 10px;
+}
+.pippa-body-star {
+    right: 15px;
+    bottom: 12px;
+    color: #fff0a7;
+    text-shadow: 0 0 7px #fff;
+    font-size: 12px;
+}
+.pippa-arm {
+    z-index: 5;
+    top: 216px;
+    width: 28px;
+    height: 57px;
+    border-radius: 18px;
+    background: linear-gradient(90deg,#b985d0,#fff0ed 48%,#d4a0df);
+    transform-origin: 50% 12%;
+    box-shadow: inset 3px 2px 5px #fff9;
+}
+.arm-left {
+    left: 62px;
+    transform: rotate(18deg);
+}
+.arm-right {
+    right: 62px;
+    transform: rotate(-18deg);
+}
+.pippa-hand {
+    left: -3px;
+    bottom: -5px;
+    width: 34px;
+    height: 31px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%,#fff,#f8dce9 70%,#d8a5d2);
+    box-shadow: inset -3px -3px 5px #b27ca955;
+}
+.pippa-leg {
+    z-index: 4;
+    top: 278px;
+    width: 30px;
+    height: 29px;
+    border-radius: 40%;
+    background: linear-gradient(90deg,#c28ad9,#fff0e9,#d3a1dc);
+    transform-origin: 50% 0;
+}
+.leg-left {
+    left: 99px;
+}
+.leg-right {
+    right: 99px;
+}
+.pippa-boot {
+    left: -5px;
+    bottom: -3px;
+    width: 40px;
+    height: 22px;
+    border-radius: 45% 45% 40% 40%;
+    background: linear-gradient(145deg,#f9cce5,#bd83db);
+    box-shadow: inset 0 3px 5px #fff9,0 2px 5px #6d478955;
+}
+.pippa-spark {
+    z-index: 9;
+    color: #fff1a8;
+    text-shadow: 0 0 9px white;
+    font-size: 19px;
+    animation: pippaSpark 2.4s ease-in-out infinite;
+}
+.spark-left {
+    left: 18px;
+    top: 130px;
+}
+.spark-right {
+    right: 13px;
+    top: 190px;
+    animation-delay: 1.2s;
+}
+/*Natural idle + independent articulation*/
+@keyframes pippaIdle {
+    0%,100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -7px;
+    }
+}
+@keyframes pippaShadow {
+    0%,100% {
+        transform: scale(1);
+        opacity: .65;
+    }
+    50% {
+        transform: scale(.86);
+        opacity: .4;
+    }
+}
+@keyframes pippaWingLeft {
+    0%,100% {
+        transform: rotate(-24deg) scaleX(1);
+    }
+    50% {
+        transform: rotate(-45deg) scaleX(.76);
+    }
+}
+@keyframes pippaWingRight {
+    0%,100% {
+        transform: scaleX(-1) rotate(-24deg);
+    }
+    50% {
+        transform: scaleX(-1) rotate(-45deg) scaleX(.76);
+    }
+}
+.pippa-wing.wing-left {
+    animation: pippaWingLeft 1.15s ease-in-out infinite;
+}
+.pippa-wing.wing-right {
+    animation: pippaWingRight 1.15s ease-in-out infinite;
+}
+@keyframes pippaAntennaL {
+    0%,100% {
+        transform: rotate(-17deg);
+    }
+    50% {
+        transform: rotate(-28deg);
+    }
+}
+@keyframes pippaAntennaR {
+    0%,100% {
+        transform: scaleX(-1) rotate(-17deg);
+    }
+    50% {
+        transform: scaleX(-1) rotate(-8deg);
+    }
+}
+.antenna-left {
+    animation: pippaAntennaL 3.2s ease-in-out infinite;
+}
+.antenna-right {
+    animation: pippaAntennaR 3.5s ease-in-out infinite;
+}
+@keyframes pippaBlink {
+    0%,43%,47%,100% {
+        transform: scaleY(1);
+    }
+    45% {
+        transform: scaleY(.08);
+    }
+}
+.pippa-eye {
+    transform-origin: center;
+    animation: pippaBlink 4.8s infinite;
+}
+.eye-right {
+    animation-delay: .04s;
+}
+@keyframes pippaBreath {
+    0%,100% {
+        transform: scale(1,1);
+    }
+    50% {
+        transform: scale(1.035,.98);
+    }
+}
+.pippa-body {
+    animation: pippaBreath 3.4s ease-in-out infinite;
+}
+@keyframes pippaArmIdle {
+    0%,100% {
+        rotate: 0deg;
+    }
+    50% {
+        rotate: 4deg;
+    }
+}
+.arm-left {
+    animation: pippaArmIdle 3s ease-in-out infinite;
+}
+.arm-right {
+    animation: pippaArmIdle 3s ease-in-out infinite reverse;
+}
+@keyframes pippaLegIdle {
+    0%,100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 2px;
+    }
+}
+.pippa-leg {
+    animation: pippaLegIdle 3.4s ease-in-out infinite;
+}
+@keyframes pippaSpark {
+    0%,100% {
+        opacity: .55;
+        scale: .8;
+        rotate: 0deg;
+    }
+    50% {
+        opacity: 1;
+        scale: 1.18;
+        rotate: 18deg;
+    }
+}
+.pippa.mood-happy .pippa-arm.arm-left {
+    animation: pippaWave .45s ease-in-out 3;
+}
+.pippa.mood-happy .pippa-arm.arm-right {
+    animation: pippaWave .45s ease-in-out 3 reverse;
+}
+.pippa.mood-happy {
+    animation: pippaHappy .55s ease-in-out 2;
+}
+@keyframes pippaWave {
+    0%,100% {
+        transform: rotate(18deg);
+    }
+    50% {
+        transform: rotate(-55deg);
+    }
+}
+@keyframes pippaHappy {
+    50% {
+        translate: 0 -18px;
+        rotate: 4deg;
+    }
+}
+.pippa.mood-curious .pippa-head {
+    animation: pippaTilt .7s ease-in-out 1;
+}
+.pippa.mood-curious .antenna-left {
+    animation-duration: .45s;
+}
+.pippa.mood-curious .antenna-right {
+    animation-duration: .5s;
+}
+@keyframes pippaTilt {
+    50% {
+        rotate: 9deg;
+        translate: 4px 0;
+    }
+}
+.pippa.mood-sleepy .pippa-eye {
+    animation: pippaSleep 2s ease-in-out infinite;
+}
+.pippa.mood-sleepy .pippa {
+    filter: brightness(.96);
+}
+@keyframes pippaSleep {
+    0%,100% {
+        transform: scaleY(1);
+    }
+    50% {
+        transform: scaleY(.12);
+    }
+}
+.pippa.mood-walk {
+    animation: pippaWalk .28s ease-in-out 4 alternate;
+}
+.pippa.mood-walk .pippa-leg.leg-left {
+    animation: pippaStep .28s ease-in-out 4 alternate;
+}
+.pippa.mood-walk .pippa-leg.leg-right {
+    animation: pippaStep .28s ease-in-out 4 alternate-reverse;
+}
+@keyframes pippaWalk {
+    to {
+        translate: 0 -3px;
+    }
+}
+@keyframes pippaStep {
+    to {
+        rotate: 18deg;
+    }
+}
+.pippa.mood-excited .pippa-wings {
+    filter: brightness(1.2);
+}
+.pippa.mood-excited .pippa-antenna {
+    animation-duration: .55s;
+}
+.motion-reduced,.motion-reduced * {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+}
+@media (max-width:620px) {
+    .lumi-wrap {
+        width: 270px;
+        height: 320px;
+        scale: .92;
+    }
+    .lumi-helper-character {
+        width: 82px;
+        height: 105px;
+    }
+    .lumi-helper .pippa {
+        transform: scale(.34);
+        margin-left: -88px;
+    }
+}

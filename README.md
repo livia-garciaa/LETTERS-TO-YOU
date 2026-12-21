@@ -40,8 +40,12 @@ O projeto é estático e não exige instalação de pacotes nem possui backend.
 ## ✧ Estrutura e recursos
 
 - `index.html`: entrada, universo, ateliê, ajuda, convite compartilhado e despedida.
-- `css/style.css`: layout, animações, responsividade e regras de impressão.
-- `js/app.js`: criação, personalização, validação, compartilhamento e PDF.
+- `css/`: nove folhas de estilo em ordem de carregamento; base, identidade, Lumi, ateliê, entrada, cartas, leitura e ajustes móveis.
+- `js/app.js`: navegação, estado, edição, rascunhos e fluxo de compartilhamento.
+- `js/config.js`: paletas, papéis, tipografia e enfeites.
+- `js/links.js`: codificação de links mágicos e composição da mensagem compartilhada.
+- `js/pdf.js`: preparação e impressão da carta.
+- `js/lumi-interacoes.js`: carinho, alimentação, conversas, magia e ajuda da Lumi.
 - `js/recipient-route.js`: fluxo de abertura de cartas recebidas.
 - `js/pippa-live.js`: composição vetorial e animações da Lumi.
 - `docs/apresentacao/`: imagens e vídeo demonstrativo, separados da aplicação.
@@ -102,6 +106,14 @@ Mantenha as pastas `assets`, `css` e `js` junto com `index.html`. Não envie ape
 
 ## Código e edição no VS Code
 
-O projeto inclui `.editorconfig` e configurações de workspace em `.vscode/` para manter a indentação consistente. Os arquivos JavaScript e CSS usam quatro espaços; o HTML usa dois. O `js/app.js` e o `css/style.css` estão organizados com espaçamento e divisões por responsabilidade para facilitar a leitura e a manutenção.
+O projeto inclui `.editorconfig` e configurações de workspace em `.vscode/` para manter a indentação consistente. Os arquivos JavaScript e CSS usam quatro espaços; o HTML usa dois. O JavaScript está dividido por responsabilidade. As folhas de estilo são carregadas na ordem indicada no HTML, preservando a cascata e o acabamento visual.
 
 Consulte `PADRAO-DE-CODIGO.md` antes de fazer alterações. O arquivo `js/lumi-mouth-cues.js` é gerado a partir dos áudios e, por isso, não deve ser editado manualmente.
+
+## Licença
+
+O código e os materiais originais seguem a [licença de uso pessoal e estudo](LICENSE). Os componentes de terceiros continuam sujeitos às respectivas licenças, incluindo as fontes e a biblioteca Three.js. Consulte [FONTES-E-LICENCAS.md](FONTES-E-LICENCAS.md).
+
+## Testes
+
+Execute `node --test testes/modulos.cjs` na raiz para conferir os dados dos climas e fontes, a compatibilidade dos links mágicos, a inclusão opcional da surpresa e a ordem de carregamento dos módulos.
