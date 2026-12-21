@@ -10,21 +10,7 @@ Um universo para criar cartas personalizadas, abrir envelopes animados e compart
 
 [**✧ Acessar o projeto**](https://livia-garciaa.github.io/LETTERS-TO-YOU/) &nbsp;·&nbsp; [**Ver código-fonte**](https://github.com/livia-garciaa/LETTERS-TO-YOU/tree/main) &nbsp;·&nbsp; [**Baixar ZIP**](https://github.com/livia-garciaa/LETTERS-TO-YOU/archive/refs/heads/main.zip)
 
-<a href="https://livia-garciaa.github.io/LETTERS-TO-YOU/docs/apresentacao/demonstracao.mp4"><img src="docs/apresentacao/preview.jpg" width="850" alt="Universo das cartas"></a>
-
-[▶ Assistir à demonstração (8 s)](https://livia-garciaa.github.io/LETTERS-TO-YOU/docs/apresentacao/demonstracao.mp4) · [Arquivo MP4](docs/apresentacao/demonstracao.mp4)
-
-<sub>Captura do projeto em execução · Demonstração sem áudio</sub>
-
 </div>
-
-<details>
-<summary>✧ Mais imagens do projeto</summary>
-<br>
-<table align="center">
-<tr><td align="center"><img src="docs/apresentacao/entrada.jpg" alt="Entrada" width="420"><br><sub>Entrada</sub></td><td align="center"><img src="docs/apresentacao/atelie.jpg" alt="Ateliê de cartas" width="420"><br><sub>Ateliê de cartas</sub></td></tr>
-</table>
-</details>
 
 ---
 
@@ -48,7 +34,6 @@ O projeto é estático e não exige instalação de pacotes nem possui backend.
 - `js/lumi-interacoes.js`: carinho, alimentação, conversas, magia e ajuda da Lumi.
 - `js/recipient-route.js`: fluxo de abertura de cartas recebidas.
 - `js/pippa-live.js`: composição vetorial e animações da Lumi.
-- `docs/apresentacao/`: imagens e vídeo demonstrativo, separados da aplicação.
 - `js/audio-live.js`, `js/lumi-voice.js`, `js/lumi-mouth-cues.js` e `js/lumi-live.js`: trilha, efeitos, voz e animações da Lumi.
 - `assets/papers/`: 12 papéis SVG, um para cada clima.
 - `assets/envelopes/`: 12 envelopes correspondentes.
