@@ -1,6 +1,32 @@
-# LETTERS TO YOU — Universo das Cartas
+<div align="center">
 
-Um pequeno universo para criar cartas personalizadas, abrir envelopes animados e compartilhar mensagens especiais.
+<a href="https://github.com/livia-garciaa"><img src="https://raw.githubusercontent.com/livia-garciaa/livia-garciaa/main/limen-banner.png" width="560" alt="LIMEN · Lab Criativo"></a>
+
+# ✦ LETTERS TO YOU ✦
+
+Um universo para criar cartas personalizadas, abrir envelopes animados e compartilhar mensagens especiais.
+
+**LIMEN · Lab Criativo** &nbsp;·&nbsp; Experiência interativa &nbsp;·&nbsp; 2026
+
+[**✧ Acessar o projeto**](https://livia-garciaa.github.io/LETTERS-TO-YOU/) &nbsp;·&nbsp; [**Ver código-fonte**](https://github.com/livia-garciaa/LETTERS-TO-YOU/tree/main) &nbsp;·&nbsp; [**Baixar ZIP**](https://github.com/livia-garciaa/LETTERS-TO-YOU/archive/refs/heads/main.zip)
+
+<a href="https://livia-garciaa.github.io/LETTERS-TO-YOU/docs/apresentacao/demonstracao.mp4"><img src="docs/apresentacao/preview.jpg" width="850" alt="Universo das cartas"></a>
+
+[▶ Assistir à demonstração (8 s)](https://livia-garciaa.github.io/LETTERS-TO-YOU/docs/apresentacao/demonstracao.mp4) · [Arquivo MP4](docs/apresentacao/demonstracao.mp4)
+
+<sub>Captura do projeto em execução · Demonstração sem áudio</sub>
+
+</div>
+
+<details>
+<summary>✧ Mais imagens do projeto</summary>
+<br>
+<table align="center">
+<tr><td align="center"><img src="docs/apresentacao/entrada.jpg" alt="Entrada" width="420"><br><sub>Entrada</sub></td><td align="center"><img src="docs/apresentacao/atelie.jpg" alt="Ateliê de cartas" width="420"><br><sub>Ateliê de cartas</sub></td></tr>
+</table>
+</details>
+
+---
 
 ## Executar localmente
 
@@ -11,11 +37,14 @@ Um pequeno universo para criar cartas personalizadas, abrir envelopes animados e
 
 O projeto é estático e não exige instalação de pacotes nem possui backend.
 
-## Estrutura e recursos
+## ✧ Estrutura e recursos
 
 - `index.html`: entrada, universo, ateliê, ajuda, convite compartilhado e despedida.
 - `css/style.css`: layout, animações, responsividade e regras de impressão.
 - `js/app.js`: criação, personalização, validação, compartilhamento e PDF.
+- `js/recipient-route.js`: fluxo de abertura de cartas recebidas.
+- `js/pippa-live.js`: composição vetorial e animações da Lumi.
+- `docs/apresentacao/`: imagens e vídeo demonstrativo, separados da aplicação.
 - `js/audio-live.js`, `js/lumi-voice.js`, `js/lumi-mouth-cues.js` e `js/lumi-live.js`: trilha, efeitos, voz e animações da Lumi.
 - `assets/papers/`: 12 papéis SVG, um para cada clima.
 - `assets/envelopes/`: 12 envelopes correspondentes.
@@ -28,7 +57,7 @@ O seletor oferece 13 fontes com SIL Open Font License 1.1: Fredoka, Nunito, Comf
 
 Por padrão, as fontes são carregadas pelo Google Fonts CSS API quando o site está online. Para hospedar os arquivos WOFF2 localmente, abra o Windows PowerShell na raiz do projeto e execute `powershell -ExecutionPolicy Bypass -File .\instalar-fontes.ps1`. O instalador baixa as fontes e os `OFL.txt` oficiais de cada família, gera `assets/fonts/font-faces.css` com caminhos locais e remove o link CDN específico dessas 13 famílias. Consulte `FONTES-E-LICENCAS.md` antes de redistribuir fontes: a OFL permite uso e incorporação junto com software, desde que os avisos de copyright e licença acompanhem os arquivos; as fontes não podem ser vendidas isoladamente.
 
-**Nota do pacote inicial:** os binários WOFF2 não estão dentro deste ZIP porque o ambiente de preparação não conseguiu alcançar os servidores de download. A versão online utiliza o CDN; o script de instalação baixa as cópias locais e licenças em um computador com internet.
+**Fontes locais:** os binários WOFF2 não estão incluídos no repositório. A versão online utiliza o CDN; o instalador permite baixar as cópias locais e as licenças.
 
 ## Compartilhamento e privacidade
 
@@ -63,17 +92,9 @@ Consulte `FONTES-E-LICENCAS.md` e `fontes.html` para conhecer as famílias tipog
 A mensagem principal aceita até 5.000 caracteres. O link mágico continua sujeito ao limite conservador de 7.000 caracteres de URL; para cartas cujo link fique maior, use a opção Mensagem especial para compartilhar o texto completo.
 
 
-## Publicar no GitHub Pages
+## GitHub Pages
 
-Este projeto é estático e pode ser publicado diretamente pelo GitHub Pages, sem etapa de build.
-
-1. Crie um repositório público chamado `letters-to-you`.
-2. Envie **todo o conteúdo desta pasta** para a raiz do repositório (o arquivo `index.html` deve ficar na raiz).
-3. No GitHub, abra **Settings → Pages**.
-4. Em **Build and deployment**, selecione **Deploy from a branch**, escolha `main` e a pasta `/(root)`, e salve.
-5. Aguarde a publicação. O endereço esperado para este repositório é `https://livia-garciaa.github.io/letters-to-you/`.
-
-O endereço acima é o destino planejado; ele só funcionará depois que o repositório for criado e o GitHub Pages estiver ativado.
+O projeto está publicado em [https://livia-garciaa.github.io/LETTERS-TO-YOU/](https://livia-garciaa.github.io/LETTERS-TO-YOU/). A publicação usa a branch `main` e a pasta raiz, sem etapa de build. Para atualizá-lo, mantenha o `index.html` na raiz com todas as pastas de recursos.
 
 ## Estrutura do repositório
 
