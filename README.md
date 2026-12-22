@@ -102,3 +102,5 @@ O código e os materiais originais seguem a [licença de uso pessoal e estudo](L
 ## Testes
 
 Execute `node --test testes/modulos.cjs` na raiz para conferir os dados dos climas e fontes, a compatibilidade dos links mágicos, a inclusão opcional da surpresa e a ordem de carregamento dos módulos.
+
+Os testes também são executados automaticamente pelo [GitHub Actions](https://github.com/livia-garciaa/LETTERS-TO-YOU/actions/workflows/testes.yml) a cada atualização da branch principal.
