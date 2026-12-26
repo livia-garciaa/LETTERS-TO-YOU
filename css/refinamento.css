@@ -119,9 +119,12 @@ select:focus-visible, summary:focus-visible {
     #lumi-rooms :is(.room-canvas,.sala-pintura),
     .lumi-three-canvas { image-rendering:auto; }
 
-    /* Estes avisos têm fundo claro: não devem herdar o texto branco dos cartões. */
-    body:not(.printing-letter,.recipient-reader-active,.recipient-invite-active)
-    #view-atelier :is(#step-delivery,#step-editor) :is(.share-privacy-note,.draft-privacy-control p) {
+}
+
+/* Os avisos têm fundo claro em todas as telas; não herdam o texto branco dos cartões. */
+@media screen {
+    body:not(.printing-letter,.recipient-reader-active,.recipient-invite-active,.farewell-active):has(#view-atelier.active)
+    #view-atelier :is(#step-delivery,#step-editor) :is(.share-privacy-note,.draft-privacy-control p,.draft-privacy-control label) {
         color:#50395a!important;
         text-shadow:none!important;
     }

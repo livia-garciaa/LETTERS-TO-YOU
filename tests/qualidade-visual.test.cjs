@@ -77,3 +77,11 @@ test('Navegação de retorno e carregamento visual permanecem integrados',()=>{
     assert(loader.indexOf("'qualidade-visual.js'")<loader.indexOf("'lumi-live.js'"));
     assert(loader.indexOf("'qualidade-visual.js'")<loader.indexOf("'sala-lumi.js'"));
 });
+
+test('Avisos de privacidade permanecem legíveis em todas as telas',()=>{
+    const css=read('css/refinamento.css');
+    const globalRule=css.match(/@media screen\s*\{\s*body[^{}]+:is\(\.share-privacy-note,\.draft-privacy-control p,\.draft-privacy-control label\)\s*\{([^{}]+)\}\s*\}/);
+    assert(globalRule,'Avisos com regra exclusiva de telas, sem limite de largura');
+    assert.match(globalRule[1],/color:\s*#50395a\s*!important/);
+    assert.match(globalRule[1],/text-shadow:\s*none\s*!important/);
+});
