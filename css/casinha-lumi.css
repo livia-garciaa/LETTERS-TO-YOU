@@ -1,0 +1,232 @@
+/* Palco e enquadramento das seis aquarelas. */
+@media screen {
+  body.universe-entered:not(.recipient-reader-active,.recipient-invite-active,.farewell-active,.printing-letter) {
+    background:#ac90c0!important;
+  }
+  body.universe-entered:not(.recipient-reader-active,.recipient-invite-active,.farewell-active,.printing-letter)>#sky.illustrated-sky {
+    display:none!important;
+  }
+  #lumi-rooms {
+    position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+    isolation:isolate; background:#ac90c0;
+    opacity:0; visibility:hidden; transition:opacity .5s ease,visibility 0s .5s;
+  }
+  body.universe-entered:not(.recipient-reader-active,.recipient-invite-active,.farewell-active,.printing-letter)>#lumi-rooms {
+    opacity:1; visibility:visible; transition:opacity .6s ease,visibility 0s;
+  }
+  #lumi-rooms .room-scene {
+    position:absolute; inset:0; opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .55s ease,visibility 0s .55s;
+  }
+  #lumi-rooms .room-scene.is-current {
+    opacity:1; visibility:visible; transition:opacity .55s ease,visibility 0s;
+  }
+  #lumi-rooms .room-scene:not(.is-current) * {
+    animation-play-state:paused!important;
+  }
+  #lumi-rooms .room-canvas {
+    position:absolute; top:50%; left:50%;
+    /* As luzes seguem as coordenadas da ilustração, sem distorcer o desenho. */
+    width:max(100vw,177.683vh); height:max(100vh,56.28vw);
+    width:max(100vw,177.683dvh); height:max(100dvh,56.28vw);
+    transform:translate(-50%,-50%);
+    background:var(--room-art) center/100% 100% no-repeat;
+  }
+  #lumi-rooms [data-room=home]{--room-art:url(../assets/backgrounds/rooms/home.webp)}
+  #lumi-rooms [data-room=models]{--room-art:url(../assets/backgrounds/rooms/models.webp)}
+  #lumi-rooms [data-room=editor]{--room-art:url(../assets/backgrounds/rooms/editor.webp)}
+  #lumi-rooms [data-room=decorate]{--room-art:url(../assets/backgrounds/rooms/decorate.webp)}
+  #lumi-rooms [data-room=delivery]{--room-art:url(../assets/backgrounds/rooms/delivery.webp)}
+  #lumi-rooms .courier-owl {
+    position:absolute; left:2.57%; top:60.04%; width:10.3%;
+    clip-path:polygon(0 0,100% 0,100% 53%,68% 55%,62% 60.5%,39% 61.5%,32% 67%,24% 77%,0 79%);
+    aspect-ratio:389/604; transform-origin:center bottom;
+    filter:drop-shadow(0 5px 5px #67497525);
+  }
+  /* A sombra fica na ilustração, não nos menus; mantém a leitura sobre arcos e flores. */
+  body.universe-entered:has(#view-atelier.active) #lumi-rooms::after {
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(to bottom,rgba(65,44,93,.64),rgba(80,53,113,.45) 12%,transparent 28%);
+    pointer-events:none;
+  }
+  body.universe-entered #view-atelier.active :is(.step-heading h2,.step-heading p,.climate-brand,#atelierTabs .atelier-tab span,#atelierTabs .atelier-tab::before) {
+    text-shadow:0 1px 4px #4f3369cc!important;
+  }
+  body.universe-entered:has(#view-home.active) #lumi-rooms::after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 27% 35%,rgba(106,74,141,.39),rgba(116,83,155,.20) 27%,transparent 50%);
+  }
+  body.universe-entered #view-home.active .welcome-copy>p {
+    color:#fff8fa!important;text-shadow:0 1px 4px #4f336a,0 0 9px #5c3f75;
+  }
+  body.universe-entered #view-home.active :is(.welcome h1,.welcome-foot,.welcome .kicker,.how-title,.how-grid h3,.how-grid p,.little-world h2,.little-world p) {
+    text-shadow:0 1px 4px #563667b3;
+  }
+  body.universe-entered #view-home.active .how-section {
+    background:linear-gradient(90deg,transparent,rgba(109,82,151,.83) 12%,rgba(109,82,151,.83) 88%,transparent);
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #lumi-rooms,#lumi-rooms .room-scene{transition:none!important}
+    #lumi-rooms *{animation:none!important}
+  }
+}
+@media print{#lumi-rooms{display:none!important}}
+
+@media screen and (max-width:760px) and (orientation:portrait) {
+  body.universe-entered:has(#view-home.active) #lumi-rooms::after {
+    background:radial-gradient(ellipse 75% 34% at 49% 31%,#52386870,#67497940 62%,transparent);
+  }
+}
+@media screen {
+  #view-home .welcome-copy h1 {text-shadow:0 2px 6px #4d285bb8!important}
+}
+@media (prefers-reduced-motion:reduce) {
+  #view-home .wonder-scene *, #view-home .welcome-copy * {
+    animation:none!important; transition:none!important;
+  }
+  #lumi-rooms [data-room=home] .sala-pintura {display:none}
+}
+@media screen and (max-width:760px) and (orientation:portrait) {
+  /* Em tablets quase quadrados, a borda direita nunca entra na tela. */
+  #lumi-rooms [data-room=home] .room-canvas {
+    left:max(calc(50vw - 61dvh),calc(100vw - 88.8415dvh));
+  }
+}
+@media screen {
+  body:has(#view-home.active) #exitUniverse span,
+  #view-home .welcome-copy .cta span {
+    font-family:"Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif;
+  }
+}
+
+/* Apenas as seis aquarelas usam o palco compartilhado. */
+@media screen {
+  .entry-sky[data-room] .room-canvas {
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;
+    width:max(100vw,177.683dvh);height:max(100dvh,56.28vw);
+    background:url(../assets/backgrounds/illustrated/sky.webp) center/100% 100% no-repeat;
+  }
+  #lumi-rooms .room-scene .room-canvas {animation:none!important}
+  #lumi-rooms .room-scene .sala-pintura,.entry-sky[data-room] .sala-pintura {
+    display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden;
+  }
+  #lumi-rooms .room-scene.is-current.painted .sala-pintura,
+  body:not(.universe-entered) .entry-sky.painted .sala-pintura {visibility:visible}
+  #lumi-rooms .room-scene.painted .room-canvas,.entry-sky.painted .room-canvas {visibility:hidden}
+}
+@media screen and (max-width:760px) and (orientation:portrait) {
+  #lumi-rooms [data-room=models] .room-canvas,#lumi-rooms [data-room=editor] .room-canvas {
+    left:max(calc(50vw - 62dvh),calc(100vw - 88.8415dvh));
+  }
+  #lumi-rooms [data-room=decorate] .room-canvas {left:max(calc(50vw - 58dvh),calc(100vw - 88.8415dvh))}
+  #lumi-rooms [data-room=delivery] .room-canvas {left:min(calc(50vw + 60dvh),88.8415dvh)}
+  .entry-sky[data-room] .room-canvas {left:min(calc(50vw + 54dvh),88.8415dvh)}
+  .entry-sky[data-room]::after {content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 49% 48%,#60467795,transparent 74%)}
+}
+@media screen and (max-width:760px) and (orientation:portrait) {
+  .entry-sky[data-room]::after {
+    background:radial-gradient(ellipse 79% 36% at 50% 49%,#4c305dba 0%,#5539708f 48%,transparent 100%);
+  }
+  #entryScreen .entry-content :is(.entry-presenter,p,small) {
+    color:#fff8ef!important;text-shadow:0 1px 4px #452957,0 0 7px #583665!important;
+  }
+}
+
+/* A moldura da interface é independente da paleta aplicada à carta.
+   A página de leitura de quem recebe a carta e a impressão usam o tema. */
+@media screen {
+  #entryScreen {transform:none!important}
+  body:not(.printing-letter,.recipient-reader-active,.recipient-invite-active) #view-atelier {
+    --vidro-violeta:linear-gradient(145deg,rgba(71,46,113,.72),rgba(101,68,147,.61) 70%,rgba(118,82,157,.64));
+  }
+  body:not(.printing-letter,.recipient-reader-active,.recipient-invite-active)
+  #view-atelier :is(#step-decorate,#step-delivery) :is(.decorate-card,.mini-preview,.delivery-card,#letterExperience) {
+    background:var(--vidro-violeta)!important;
+    border:1px solid #fff9ff63!important;
+    box-shadow:inset 0 1px #fff1fb21,0 7px 22px #3d254f1a!important;
+    -webkit-backdrop-filter:blur(3px)!important;
+    backdrop-filter:blur(3px)!important;
+    color:white;
+  }
+  body:not(.printing-letter,.recipient-reader-active,.recipient-invite-active)
+  #view-atelier :is(#step-delivery,#step-decorate) :is(.letter-caption,.mini-label,.delivery-card p,.delivery-card h3,.decorate-card>label) {
+    color:#fffbff!important;text-shadow:0 1px 3px #41285b99!important
+  }
+}
+/* Mantém o correio alado à vista, à esquerda do envelope grande. */
+@media screen and (min-width:1060px) {
+  body:not(.printing-letter,.recipient-reader-active,.recipient-invite-active)
+  #view-atelier.active:has(#step-delivery.active) #step-delivery.atelier-step.active {
+    --margem-correio:min(28vw, max(46dvh,26vw));
+    width:min(1180px,calc(100vw - var(--edge) - var(--margem-correio)))!important;
+    margin:0 0 24px auto!important;
+    margin-right:max(0px,calc((100vw - 1180px) / 2 - var(--edge) - 8vw))!important;
+  }
+}
+@media screen and (max-aspect-ratio:16/9) {
+  #lumi-rooms [data-room=delivery] .room-canvas { left:88.8415dvh }
+}
+@media screen and (max-width:760px) and (orientation:portrait) {
+  #lumi-rooms [data-room=delivery] .room-canvas {left:min(calc(50vw + 63dvh),88.8415dvh)}
+}
+@media screen and (max-width:760px) {
+  body:not(.printing-letter,.recipient-reader-active,.recipient-invite-active)
+  #view-atelier :is(#step-decorate,#step-delivery) :is(.decorate-card,.mini-preview,.delivery-card,#letterExperience) {
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+}
+/* Reserva espaço para a ajuda sem sobrepor os comandos de envio. */
+@media screen and (min-width:1060px) and (max-width:1799px) {
+  body:has(#view-atelier.active #step-delivery.active) #lumiHelper.side-right {
+    left:calc(20vw - 78px)!important;right:auto!important;
+  }
+}
+/* No telefone, um intervalo entre as duas superfícies deixa a coruja à vista. */
+@media screen and (max-width:760px) and (orientation:portrait) {
+  body:not(.printing-letter,.recipient-reader-active,.recipient-invite-active) #step-delivery.active {
+    & .delivery-layout {row-gap:clamp(124px,22dvh,232px)!important}
+    & #letterExperience {padding:12px 12px 14px!important}
+    & #envelopeScene:not(.open) {
+      width:min(100%,max(224px,33dvh))!important;
+      height:clamp(168px,24.5dvh,290px)!important;
+      margin:12px auto 0!important;
+    }
+    & #envelopeScene:not(.open) #fullLetter {height:calc(100% - 24px)!important}
+    & .delivery-layout:has(#envelopeScene.open) {row-gap:18px!important}
+    & #envelopeScene.open {
+      margin:12px auto 0!important;
+      height:min(430px,108vw)!important;
+    }
+    & #letterCaption {margin-top:12px!important;font-size:12px!important}
+  }
+}
+@media screen and (max-width:760px) and (orientation:portrait) and (max-height:794px) {
+  body:not(.printing-letter,.recipient-reader-active,.recipient-invite-active):has(#view-atelier.active) #step-delivery.active {
+    & .step-heading {margin:10px 0!important}
+    & .step-heading p {font-size:11.75px!important;line-height:1.3!important;margin:6px 0 0!important}
+    & #letterExperience {padding-block:8px!important}
+    & #letterCaption {margin-top:8px!important}
+  }
+}
+/* Depois da abertura, a folha permanece sozinha sobre o vidro violeta. */
+@media screen {
+  body:not(.printing-letter,.recipient-reader-active,.recipient-invite-active)
+  #view-atelier #step-delivery.active #letterExperience {
+    overflow:clip!important;
+    & #envelopeScene.open :is(.envelope-back,.envelope-pocket,.envelope-flap,.envelope-theme-art) {
+      opacity:0!important;
+      pointer-events:none;
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      & #envelopeScene.open :is(.envelope-back,.envelope-pocket,.envelope-theme-art) {
+        transition:opacity .36s ease .26s;
+      }
+      & #envelopeScene.open .envelope-flap {
+        transition:transform .74s ease,opacity .28s ease .13s;
+      }
+    }
+    @media (min-width:761px) {
+      & #envelopeScene.open {margin-bottom:150px!important}
+    }
+  }
+}

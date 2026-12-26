@@ -1,0 +1,1318 @@
+/*v1.20 — prévias de papel, convite de abertura, exportação elegante e navegação guiada*/
+/*Identidade do logotipo coerente entre o topo e o rodapé.*/
+.topbar>.brand, footer .brand {
+    color: #754e70 !important;
+    font-family: var(--serif) !important;
+    font-size: 24px !important;
+    font-weight: 500 !important;
+    letter-spacing: -.5px !important;
+    text-shadow: 0 1px 8px rgba(255,255,255,.34) !important;
+}
+.topbar>.brand em, footer .brand em {
+    color: #a66c98 !important;
+    font-weight: 400 !important;
+}
+.topbar>.brand .brand-seal, footer .brand .brand-seal {
+    color: #c58b72 !important;
+}
+/*Tela de entrada: autoria visível e hierarquia tipográfica com mais contraste.*/
+.entry-presenter {
+    display: block;
+    margin: 0 0 2px;
+    color: #794d70;
+    font: 700 clamp(12px,1.4vw,15px)/1.4 var(--sans);
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 rgba(255,255,255,.85),0 3px 12px rgba(255,255,255,.45);
+}
+.entry-eyebrow {
+    color: #754b70 !important;
+    font-weight: 800 !important;
+    text-shadow: 0 1px 0 #fff9,0 2px 12px #fff8 !important;
+}
+.entry-content h1 {
+    color: #fffafd !important;
+    text-shadow: 0 2px 0 rgba(110,58,104,.26),0 4px 18px rgba(101,51,94,.26),0 0 28px #fff7 !important;
+}
+.entry-content h1 span {
+    color: #fff2fb !important;
+    text-shadow: 0 2px 0 rgba(110,58,104,.22),0 4px 16px rgba(101,51,94,.22) !important;
+}
+.entry-content>p {
+    color: #714966 !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 0 rgba(255,255,255,.92),0 2px 10px rgba(255,255,255,.65) !important;
+}
+.entry-content>small {
+    color: #714b68 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 0 #fff9 !important;
+}
+@media (max-width:620px) {
+    .entry-presenter {
+        font-size: 10px;
+        letter-spacing: .1em;
+    }
+    .entry-eyebrow {
+        font-size: 8px !important;
+    }
+}
+/*As seis cartinhas ficam dentro da área livre da Lumi, acima da bandeja de interações.*/
+.letter-orbit {
+    inset: 1% 0 23% !important;
+    z-index: 3 !important;
+}
+.letter-three {
+    left: 6% !important;
+    bottom: 34% !important;
+}
+.letter-four {
+    right: 6% !important;
+    bottom: 33% !important;
+}
+.letter-five {
+    left: 0;
+    top: 53%;
+    scale: .68;
+    rotate: 9deg;
+    animation-delay: -2.8s;
+}
+.letter-six {
+    right: 0;
+    top: 49%;
+    scale: .72;
+    rotate: -9deg;
+    animation-delay: -4.1s;
+}
+@media (max-width:620px) {
+    .letter-orbit {
+        inset: 2% -2% 24% !important;
+    }
+    .letter-five {
+        left: 1%;
+        top: 51%;
+        scale: .56;
+    }
+    .letter-six {
+        right: 1%;
+        top: 48%;
+        scale: .58;
+    }
+    .letter-three {
+        bottom: 32% !important;
+    }
+    .letter-four {
+        bottom: 31% !important;
+    }
+}
+/*Indicadores de etapa são visuais, sem salto de etapa. Somente Voltar/Continuar navegam.*/
+.atelier-tab:disabled {
+    opacity: .92 !important;
+    filter: none !important;
+    cursor: default !important;
+    pointer-events: none !important;
+}
+.atelier-tab:disabled::after {
+    content: none !important;
+    display: none !important;
+}
+.atelier-tab:focus {
+    outline: none !important;
+}
+/*Chuva temática: a ação de tulipas usa somente tulipas, sem pétalas ou outras flores.*/
+.home-magic-overlay .home-magic-tulip {
+    font-size: clamp(22px,3vw,34px);
+    filter: drop-shadow(0 4px 5px rgba(113,66,119,.2));
+}
+/*Convite personalizado ao abrir um link de carta — mini abertura pensada para compartilhamento.*/
+.recipient-invite {
+    position: fixed;
+    inset: 0;
+    z-index: 12000;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 26px 18px;
+    background: radial-gradient(ellipse at 50% 25%,#fff3fb 0%,#f5d5ea 43%,#e8c4e8 76%,#d5c5ee 100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(1.015);
+    transition: opacity .65s ease,visibility .65s ease,transform .65s ease;
+}
+.recipient-invite.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+}
+.recipient-invite::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .42;
+    background-image: radial-gradient(1.5px 1.5px at 13% 22%,#fff 55%,transparent 65%),radial-gradient(2px 2px at 78% 29%,#fff5c9 55%,transparent 65%),radial-gradient(1.5px 1.5px at 44% 78%,#fff 55%,transparent 65%);
+    background-size: 190px 170px,230px 210px,260px 240px;
+}
+.recipient-invite-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: #fff9d9;
+    text-shadow: 0 0 12px #fff;
+}
+.recipient-invite-stars i {
+    position: absolute;
+    font-style: normal;
+    animation: recipientStar 3.4s ease-in-out infinite;
+}
+.recipient-invite-stars i:nth-child(1) {
+    left: 13%;
+    top: 19%;
+    font-size: 25px;
+}
+.recipient-invite-stars i:nth-child(2) {
+    right: 17%;
+    top: 17%;
+    font-size: 21px;
+    animation-delay: -1.2s;
+}
+.recipient-invite-stars i:nth-child(3) {
+    left: 23%;
+    bottom: 22%;
+    font-size: 30px;
+    animation-delay: -.7s;
+}
+.recipient-invite-stars i:nth-child(4) {
+    right: 24%;
+    bottom: 18%;
+    font-size: 25px;
+    animation-delay: -1.8s;
+}
+.recipient-invite-stars i:nth-child(5) {
+    left: 8%;
+    top: 52%;
+    font-size: 19px;
+    animation-delay: -2.2s;
+}
+.recipient-invite-stars i:nth-child(6) {
+    right: 8%;
+    top: 54%;
+    font-size: 24px;
+    animation-delay: -.5s;
+}
+.recipient-invite-card {
+    position: relative;
+    z-index: 2;
+    width: min(610px,100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: clamp(25px,5vw,48px);
+    border: 1px solid #fff9;
+    border-radius: 32px;
+    background: linear-gradient(145deg,rgba(255,250,253,.72),rgba(255,240,250,.48));
+    box-shadow: 0 24px 70px rgba(131,78,127,.16),inset 0 1px #fff;
+    backdrop-filter: blur(8px);
+}
+.recipient-invite-kicker {
+    color: #9a658b;
+    font: 800 10px/1.4 var(--sans);
+    letter-spacing: .22em;
+}
+.recipient-envelope {
+    position: relative;
+    width: 218px;
+    height: 142px;
+    margin: 28px 0 23px;
+    filter: drop-shadow(0 15px 14px rgba(129,79,130,.2));
+    animation: recipientEnvelopeFloat 3.4s ease-in-out infinite;
+}
+.recipient-envelope-back {
+    position: absolute;
+    inset: 12px 0 0;
+    border-radius: 9px;
+    background: linear-gradient(140deg,#f8e5f2,#d9b9e7 60%,#c6b9ea);
+    border: 1px solid #fff;
+}
+.recipient-envelope-letter {
+    position: absolute;
+    z-index: 2;
+    left: 15%;
+    bottom: 15px;
+    width: 70%;
+    height: 112px;
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    background: linear-gradient(160deg,#fffdf7,#fff1f7);
+    color: #bd7da9;
+    font: 28px var(--serif);
+    box-shadow: 0 2px 10px #9e6b9333;
+    transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.recipient-envelope-front {
+    position: absolute;
+    z-index: 3;
+    inset: 20px 0 0;
+    background: linear-gradient(140deg,#f5d5e8,#c79fd1);
+    clip-path: polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);
+    border-radius: 0 0 9px 9px;
+}
+.recipient-envelope-flap {
+    position: absolute;
+    z-index: 4;
+    inset: 12px 0 auto;
+    height: 78%;
+    background: linear-gradient(145deg,#fff3fa,#d9b3df);
+    clip-path: polygon(0 0,100% 0,50% 78%);
+    transform-origin: top;
+    transition: transform .75s cubic-bezier(.2,.8,.2,1);
+    backface-visibility: hidden;
+}
+.recipient-envelope-seal {
+    position: absolute;
+    z-index: 5;
+    left: calc(50% - 18px);
+    top: 58px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg,#fff2bf,#e7a6c8);
+    color: #fff;
+    font-size: 15px;
+    box-shadow: 0 3px 10px #9c618633;
+    transition: opacity .25s,transform .35s;
+}
+.recipient-invite h1 {
+    margin: 0;
+    color: #704a70;
+    font: 500 clamp(32px,5vw,48px)/1.08 var(--serif);
+    text-shadow: 0 1px 0 #fff;
+}
+.recipient-invite h1 em {
+    color: #b174a1;
+    font-weight: 400;
+}
+.recipient-invite-card>p {
+    max-width: 445px;
+    margin: 15px 0 0;
+    color: #765371;
+    font: 500 14px/1.75 var(--sans);
+}
+.recipient-open-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 25px 0 12px;
+    padding: 16px 24px;
+    min-height: 54px;
+    border: 1px solid #fff;
+    border-radius: 999px;
+    background: linear-gradient(120deg,#fffafd,#f8e5f2 55%,#e9ddf7);
+    color: #704a70;
+    font: 700 12px/1.2 var(--sans);
+    box-shadow: 0 10px 24px rgba(130,78,126,.18),inset 0 1px #fff;
+    transition: transform .2s,filter .2s;
+}
+.recipient-open-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+}
+.recipient-open-button:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+.recipient-open-button span {
+    font-size: 20px;
+}
+.recipient-invite-card>small {
+    color: #9b7496;
+    font: 500 10px/1.5 var(--sans);
+    letter-spacing: .04em;
+}
+.recipient-invite.is-opening .recipient-envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+.recipient-invite.is-opening .recipient-envelope-letter {
+    transform: translateY(-50px);
+}
+.recipient-invite.is-opening .recipient-envelope-seal {
+    opacity: 0;
+    transform: scale(.3);
+}
+.recipient-invite.is-opening .recipient-envelope {
+    animation: recipientEnvelopeOpen .95s ease both;
+}
+.recipient-invite.is-opening .recipient-invite-card {
+    animation: recipientCardBloom .95s ease both;
+}
+body.recipient-invite-active {
+    overflow: hidden !important;
+}
+body.recipient-invite-active .lumi-helper {
+    visibility: hidden !important;
+}
+@keyframes recipientStar {
+    0%,100% {
+        opacity: .45;
+        transform: scale(.85);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.15) rotate(14deg);
+    }
+}
+@keyframes recipientEnvelopeFloat {
+    0%,100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(1deg);
+    }
+}
+@keyframes recipientEnvelopeOpen {
+    to {
+        transform: scale(1.12) translateY(-12px);
+    }
+}
+@keyframes recipientCardBloom {
+    to {
+        transform: scale(1.018);
+        opacity: .82;
+    }
+}
+@media (max-width:620px) {
+    .recipient-invite-card {
+        padding: 25px 19px;
+        border-radius: 24px;
+    }
+    .recipient-invite-kicker {
+        font-size: 8px;
+        letter-spacing: .16em;
+    }
+    .recipient-envelope {
+        width: 190px;
+        height: 128px;
+        margin: 22px 0 20px;
+    }
+    .recipient-invite-card>p {
+        font-size: 12px;
+    }
+    .recipient-open-button {
+        width: 100%;
+        padding: 14px 15px;
+        font-size: 11px;
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    .recipient-invite-stars i,.recipient-envelope {
+        animation: none !important;
+    }
+    .recipient-invite,.recipient-envelope-flap,.recipient-envelope-letter {
+        transition: none !important;
+    }
+}
+/*Uma frase de convite acompanha a escolha de envio; no PDF, ela também vai impressa.*/
+.delivery-invite-copy {
+    margin: 12px 0 14px;
+    padding: 13px 14px;
+    border: 1px solid rgba(255,231,245,.65);
+    border-radius: 13px;
+    background: linear-gradient(135deg,rgba(255,246,251,.12),rgba(225,205,245,.1));
+    color: #fff0fa;
+    font: 600 11px/1.65 var(--sans);
+    box-shadow: inset 0 1px rgba(255,255,255,.18);
+}
+.share-status-link {
+    display: inline-block;
+    margin-left: 7px;
+    color: #ffe8b8;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.print-invite-message {
+    display: none;
+}
+/*PDF: folha A4 com papel temático, ornamentos completos e acabamento de lembrança.*/
+@page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+}
+@media print {
+    html,body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #443447 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    body::before {
+        display: none !important;
+    }
+    .entry-screen,.recipient-invite,.farewell-screen,.topbar,footer,.welcome,.how-section,.little-world,.atelier-header,.atelier-return,.atelier-tabs,.step-heading,.delivery-tools,.step-actions,.lumi-helper,.toast,.ambient,.lumi-help-dialog,.exit-dialog {
+        display: none !important;
+    }
+    .view:not(#view-atelier) {
+        display: none !important;
+    }
+    #view-atelier {
+        display: block !important;
+        min-height: 0 !important;
+    }
+    #step-models,#step-editor,#step-decorate {
+        display: none !important;
+    }
+    #step-delivery {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    #step-delivery .delivery-layout {
+        display: block !important;
+        margin: 0 !important;
+    }
+    #step-delivery .letter-experience {
+        display: block !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+    .print-invite-message {
+        display: block !important;
+        margin: 0 0 7mm !important;
+        padding: 0 0 5mm !important;
+        border-bottom: 1px solid #e6cbdc !important;
+        color: #79546f !important;
+        font: 600 11pt/1.65 var(--sans) !important;
+        text-align: center !important;
+        white-space: pre-line !important;
+    }
+    .print-invite-message::before {
+        content: "letters to you  ✿";
+        display: block;
+        margin-bottom: 3mm;
+        color: #a66c98;
+        font: 600 16pt var(--serif);
+    }
+    #step-delivery .envelope-scene {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        filter: none !important;
+        perspective: none !important;
+        overflow: visible !important;
+    }
+    #step-delivery .envelope-back,#step-delivery .envelope-flap,#step-delivery .envelope-pocket,#step-delivery .envelope-seal,#step-delivery .letter-confetti,#step-delivery .envelope-theme-art {
+        display: none !important;
+    }
+    #step-delivery .full-letter {
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        bottom: auto !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 242mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background-color: var(--letter-custom,var(--theme-paper,#fffaf5)) !important;
+        background-image: none !important;
+        break-inside: auto !important;
+    }
+    #step-delivery .letter-border {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        min-height: 238mm !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 19mm 25mm !important;
+        border: 0 !important;
+        overflow: visible !important;
+        background: transparent !important;
+        isolation: isolate !important;
+    }
+    #step-delivery .letter-border::before {
+        position: absolute !important;
+        inset: 0 !important;
+        display: block !important;
+        z-index: 0 !important;
+        background-image: var(--paper-border-art,none) !important;
+        background-repeat: no-repeat !important;
+        background-position: center !important;
+        background-size: 100% 100% !important;
+        opacity: 1 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    #step-delivery .letter-border>* {
+        position: relative !important;
+        z-index: 1 !important;
+    }
+    #step-delivery .letter-ornament {
+        margin-bottom: 9mm !important;
+        font-size: 22pt !important;
+    }
+    #step-delivery .letter-recipient {
+        font-size: 10pt !important;
+    }
+    #step-delivery .full-letter h3 {
+        font-size: 25pt !important;
+        margin: 6mm 0 !important;
+    }
+    #step-delivery .letter-message {
+        max-height: none !important;
+        overflow: visible !important;
+        font-size: 13pt !important;
+        line-height: 1.7 !important;
+        white-space: pre-wrap !important;
+    }
+    #step-delivery .secret-tap {
+        display: none !important;
+    }
+    #step-delivery .letter-signature {
+        margin-top: 14mm !important;
+        font-size: 16pt !important;
+    }
+    #step-delivery .letter-signature strong {
+        font-size: 23pt !important;
+    }
+    #step-delivery .letter-caption {
+        display: none !important;
+    }
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+/*v1.22 — identidade mais viva e papéis SVG efetivamente visíveis em todas as saídas.*/
+/*A marca usa violeta e framboesa no topo e no rodapé, com o selo dourado mais luminoso.*/
+.topbar>.brand,
+footer .brand {
+    color: #63327f !important;
+    font-family: var(--serif) !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 0 rgba(255,255,255,.64),0 3px 12px rgba(105,51,126,.16) !important;
+}
+.topbar>.brand>span:last-child,
+footer .brand>span:last-child {
+    background: linear-gradient(100deg,#60307f 0%,#8b3f98 48%,#63327f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+}
+.topbar>.brand>span:last-child em,
+footer .brand>span:last-child em {
+    color: #e34f9d !important;
+    -webkit-text-fill-color: #e34f9d !important;
+    font-weight: 500 !important;
+    text-shadow: 0 1px 7px rgba(227,79,157,.18) !important;
+}
+.topbar>.brand .brand-seal,
+footer .brand .brand-seal {
+    color: #f0a52f !important;
+    text-shadow: 0 1px 0 #fff7c9,0 0 10px rgba(255,190,72,.6) !important;
+}
+/*O papel temático é um SVG real dentro da folha: fica visível na prévia,
+   na carta aberta, no link recebido e no PDF, sem depender de pseudo-elementos.*/
+.letter-experience .letter-border,
+#view-atelier .mini-paper {
+    background-image: none !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 100% 100% !important;
+}
+.letter-experience .letter-border>.paper-frame-art,
+#view-atelier .mini-paper>.paper-frame-art {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: fill !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+    user-select: none !important;
+}
+.letter-experience .letter-border::before,
+#view-atelier .mini-paper::before {
+    content: none !important;
+    display: none !important;
+}
+.letter-experience .letter-border>*:not(.paper-frame-art),
+#view-atelier .mini-paper>*:not(.paper-frame-art) {
+    position: relative;
+    z-index: 1;
+}
+@media print {
+    #step-delivery .letter-border {
+        background-image: none !important;
+    }
+    #step-delivery .letter-border>.paper-frame-art {
+        display: block !important;
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: fill !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    #step-delivery .letter-border::before {
+        content: none !important;
+        display: none !important;
+    }
+}
+/*v1.23 — enquadramento correto dos papéis: linhas junto às bordas e sem moldura escura.*/
+#view-atelier .mini-paper {
+    padding-left: clamp(26px,13%,42px) !important;
+    padding-right: clamp(26px,13%,42px) !important;
+    border: 1px solid color-mix(in srgb,var(--theme-line,#e5cfe3) 72%,#fff) !important;
+}
+.letter-experience .letter-border {
+    padding-left: clamp(48px,14%,78px) !important;
+    padding-right: clamp(48px,14%,78px) !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+.letter-experience .full-letter {
+    border: 0 !important;
+    outline: 0 !important;
+}
+@media (max-width:620px) {
+    #view-atelier .mini-paper {
+        padding-left: clamp(24px,12%,36px) !important;
+        padding-right: clamp(24px,12%,36px) !important;
+    }
+    .letter-experience .letter-border {
+        padding-left: clamp(43px,13%,62px) !important;
+        padding-right: clamp(43px,13%,62px) !important;
+    }
+}
+@media print {
+    #step-delivery .letter-border,
+  #step-delivery .full-letter {
+        border: 0 !important;
+        outline: 0 !important;
+        box-shadow: none !important;
+    }
+}
+/*v1.24 — logotipo limpo conforme a referência e linhas douradas até a borda da folha.*/
+.topbar>.brand,
+footer .brand {
+    color: #fff5f1 !important;
+    font-family: var(--serif) !important;
+    font-weight: 500 !important;
+    letter-spacing: -.5px !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+.topbar>.brand>span:last-child,
+footer .brand>span:last-child {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: #fff5f1 !important;
+    -webkit-text-fill-color: #fff5f1 !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+.topbar>.brand>span:last-child em,
+footer .brand>span:last-child em {
+    background: none !important;
+    color: #bd477f !important;
+    -webkit-text-fill-color: #bd477f !important;
+    font-style: italic !important;
+    font-weight: 500 !important;
+    text-shadow: none !important;
+}
+.topbar>.brand .brand-seal,
+footer .brand .brand-seal {
+    color: #efa52a !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+/*Na carta aberta, estende-se apenas a arte dourada para fora do recuo interno
+   da área de texto. As linhas chegam à borda da folha sem mover o conteúdo.*/
+.letter-experience .letter-border>.paper-frame-art {
+    top: -12px !important;
+    bottom: -12px !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: calc(100% + 24px) !important;
+}
+@media (max-width:620px) {
+    .letter-experience .letter-border>.paper-frame-art {
+        top: -8px !important;
+        bottom: -8px !important;
+        height: calc(100% + 16px) !important;
+    }
+}
+@media print {
+    #step-delivery .letter-border>.paper-frame-art {
+        top: 0 !important;
+        bottom: 0 !important;
+        height: 100% !important;
+    }
+}
+/*v1.34 — rolagem apenas no texto, sempre com a cor do clima escolhido.*/
+#letterMessage,
+#letterExperience .envelope-scene.open .letter-message {
+    scrollbar-width: thin;
+    scrollbar-color: var(--theme-accent,#c887ad) color-mix(in srgb,var(--theme-paper,#fffaf5) 82%,var(--theme-line,#ead5e3) 18%);
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+}
+#letterMessage::-webkit-scrollbar,
+#letterExperience .envelope-scene.open .letter-message::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+#letterMessage::-webkit-scrollbar-track,
+#letterExperience .envelope-scene.open .letter-message::-webkit-scrollbar-track {
+    background: color-mix(in srgb,var(--theme-paper,#fffaf5) 82%,var(--theme-line,#ead5e3) 18%);
+    border-radius: 20px;
+    margin: 5px 0;
+}
+#letterMessage::-webkit-scrollbar-thumb,
+#letterExperience .envelope-scene.open .letter-message::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg,color-mix(in srgb,var(--theme-accent,#c887ad) 70%,#fff 30%),var(--theme-accent,#c887ad));
+    border: 1px solid color-mix(in srgb,var(--theme-paper,#fffaf5) 76%,#fff 24%);
+    border-radius: 20px;
+    min-height: 28px;
+}
+#letterMessage::-webkit-scrollbar-thumb:hover,
+#letterExperience .envelope-scene.open .letter-message::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg,color-mix(in srgb,var(--theme-accent,#c887ad) 84%,#fff 16%),color-mix(in srgb,var(--theme-accent,#c887ad) 88%,#000 12%));
+}
+#letterMessage::-webkit-scrollbar-button,
+#letterExperience .envelope-scene.open .letter-message::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+#letterMessage {
+    resize: vertical;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
+}
+#letterExperience .envelope-scene.open .letter-message {
+    max-height: 205px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 0 9px 0 0 !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+}
+@media (max-width:620px) {
+    #letterExperience .envelope-scene.open .letter-message {
+        max-height: 180px !important;
+        padding-right: 7px !important;
+    }
+}
+@media print {
+    #letterMessage,#letterExperience .envelope-scene.open .letter-message {
+        max-height: none !important;
+        overflow: visible !important;
+        padding-right: 0 !important;
+    }
+}
+/*v1.30 — impressão A4 em uma única página, com fluxo real de layout.
+   O ajuste reduz gradualmente texto e decoração sem usar transform/zoom,
+   evitando que o motor de impressão fragmente o excedente em páginas extras.*/
+@page {
+    size: A4 portrait;
+    margin: 6mm 8mm;
+}
+body.printing-letter #view-atelier,
+body.printing-letter #step-delivery {
+    display: block !important;
+    width: 194mm !important;
+    max-width: 194mm !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+body.printing-letter #step-delivery .delivery-layout,
+body.printing-letter #step-delivery .print-invite-message,
+body.printing-letter #step-delivery .letter-experience {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+}
+body.printing-letter #step-delivery .print-invite-message {
+    margin: 0 0 2mm !important;
+    padding: 0 0 1.5mm !important;
+    border-bottom: 1px solid #ead5e3 !important;
+    color: #79546f !important;
+    font: 600 8pt/1.22 var(--sans) !important;
+    text-align: center !important;
+    white-space: pre-line !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+}
+body.printing-letter #step-delivery .print-invite-message::before {
+    content: "letters to you  ✿";
+    display: block;
+    margin-bottom: 1mm;
+    color: #8f4d85 !important;
+    font: 600 12pt/1.1 var(--serif) !important;
+}
+body.printing-letter #step-delivery .letter-experience {
+    height: 252mm !important;
+    min-height: 252mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+body.printing-letter #step-delivery .envelope-scene {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 252mm !important;
+    min-height: 252mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    filter: none !important;
+    perspective: none !important;
+}
+body.printing-letter #step-delivery .envelope-back,
+body.printing-letter #step-delivery .envelope-flap,
+body.printing-letter #step-delivery .envelope-pocket,
+body.printing-letter #step-delivery .envelope-seal,
+body.printing-letter #step-delivery .letter-confetti,
+body.printing-letter #step-delivery .envelope-theme-art {
+    display: none !important;
+}
+body.printing-letter #step-delivery #letterExperience .envelope-scene.open .full-letter {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: 252mm !important;
+    min-height: 252mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    zoom: 1 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background-color: var(--letter-custom,var(--theme-paper,#fffaf5)) !important;
+    background-image: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}
+body.printing-letter #step-delivery #letterExperience .envelope-scene.open .letter-border {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 252mm !important;
+    margin: 0 !important;
+    padding: 14mm var(--pdf-side-padding,24mm) 12mm !important;
+    overflow: visible !important;
+    transform: none !important;
+    zoom: 1 !important;
+    transform-origin: top left !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    isolation: isolate !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}
+body.printing-letter #step-delivery #letterExperience .envelope-scene.open .letter-border>.paper-frame-art {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    z-index: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: fill !important;
+}
+body.printing-letter #step-delivery #letterExperience .envelope-scene.open .letter-border>*:not(.paper-frame-art) {
+    position: relative !important;
+    z-index: 1 !important;
+    flex: 0 0 auto !important;
+}
+body.printing-letter #step-delivery #letterExperience .envelope-scene.open .letter-ornament {
+    margin: 0 0 var(--pdf-content-gap,4mm) !important;
+    font-size: var(--pdf-ornament-size,17pt) !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+}
+body.printing-letter #step-delivery #letterExperience .envelope-scene.open .letter-recipient {
+    margin: 0 0 2mm !important;
+    font-size: var(--pdf-recipient-size,9.5pt) !important;
+    line-height: 1.3 !important;
+}
+body.printing-letter #step-delivery #letterExperience .envelope-scene.open .full-letter h3 {
+    margin: 3mm 0 2.5mm !important;
+    font-size: var(--pdf-title-size,22pt) !important;
+    line-height: 1.18 !important;
+}
+body.printing-letter #step-delivery #letterExperience .envelope-scene.open .letter-message {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    max-height: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    font-size: var(--pdf-message-size,12.5pt) !important;
+    line-height: var(--pdf-message-line,1.38) !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    hyphens: none !important;
+    scrollbar-width: none !important;
+}
+body.printing-letter #step-delivery #letterExperience .envelope-scene.open .letter-border>*:not(.paper-frame-art) {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+body.printing-letter #step-delivery #letterExperience .envelope-scene.open .secret-tap {
+    display: none !important;
+}
+body.printing-letter #step-delivery #letterExperience .envelope-scene.open .letter-signature {
+    display: block !important;
+    flex: 0 0 auto !important;
+    margin: auto 0 0 auto !important;
+    padding: 0 !important;
+    font-size: var(--pdf-signature-size,15pt) !important;
+    line-height: 1.2 !important;
+    text-align: right !important;
+}
+body.printing-letter #step-delivery #letterExperience .envelope-scene.open .letter-signature strong {
+    font-size: calc(var(--pdf-signature-size,15pt) * 1.4) !important;
+}
+body.printing-letter #step-delivery #letterExperience .envelope-scene.open .letter-caption {
+    display: none !important;
+}
+body.printing-letter .delivery-tools,body.printing-letter .step-actions {
+    display: none !important;
+}
+body.printing-letter .entry-screen,body.printing-letter .recipient-invite,body.printing-letter .farewell-screen,
+body.printing-letter .topbar,body.printing-letter footer,body.printing-letter .welcome,body.printing-letter .how-section,
+body.printing-letter .little-world,body.printing-letter .atelier-header,body.printing-letter .atelier-return,
+body.printing-letter .atelier-tabs,body.printing-letter .step-heading,body.printing-letter .lumi-helper,
+body.printing-letter .toast,body.printing-letter .ambient,body.printing-letter .lumi-help-dialog,body.printing-letter .exit-dialog {
+    display: none !important;
+}
+@media print {
+    html,body {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    body.printing-letter #view-atelier,body.printing-letter #step-delivery {
+        display: block !important;
+    }
+    body.printing-letter #step-delivery .print-invite-message,
+  body.printing-letter #step-delivery .letter-experience,
+  body.printing-letter #step-delivery .envelope-scene,
+  body.printing-letter #step-delivery .full-letter,
+  body.printing-letter #step-delivery .letter-border {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+/*v1.31 — apresentação da opção Mensagem especial*/
+#view-atelier .text-share-guide {
+    margin: 14px 0 8px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,232,246,.42);
+    border-radius: 14px;
+    background: linear-gradient(135deg,rgba(255,242,249,.14),rgba(222,204,250,.11));
+    box-shadow: inset 0 1px rgba(255,255,255,.18);
+}
+#view-atelier .text-share-guide>span {
+    display: block;
+    margin-bottom: 6px;
+    color: #ffe9bd;
+    font: 700 10px/1.4 var(--sans);
+    letter-spacing: .14em;
+}
+#view-atelier .text-share-guide>p {
+    margin: 0 !important;
+    color: #fff5fb !important;
+    font: 500 12px/1.65 var(--sans) !important;
+}
+#view-atelier #makeText {
+    border-color: rgba(255,226,242,.7);
+    background: linear-gradient(110deg,rgba(255,222,239,.22),rgba(222,204,250,.22));
+}
+#view-atelier #makeText:hover {
+    background: linear-gradient(110deg,rgba(255,222,239,.34),rgba(222,204,250,.34));
+}
+/*v1.34 — entrada mais ornamentada, com a paleta viva do jardim.*/
+.entry-screen {
+    background: radial-gradient(ellipse at 50% 33%,#f9d9eb 0%,#efbfdf 34%,#d7b5e8 67%,#b6b7e5 100%),
+  linear-gradient(135deg,#f6c9e3,#cbb9ef 58%,#a8d7e7);
+}
+.entry-screen::after {
+    background: radial-gradient(ellipse at 50% 38%,#fff9fd7a 0%,transparent 58%),
+  radial-gradient(ellipse at 0% 100%,#ffd7e977 0%,transparent 43%),
+  radial-gradient(ellipse at 100% 0%,#a9e6ef66 0%,transparent 46%),
+  radial-gradient(ellipse at 100% 100%,#e6c2ff77 0%,transparent 43%);
+}
+.entry-cloud-small {
+    width: clamp(120px,18vw,235px);
+    height: clamp(46px,7vw,86px);
+    opacity: .62;
+    filter: drop-shadow(0 8px 18px #9d79b844);
+}
+.entry-cloud-small::before {
+    left: 14%;
+    bottom: 15%;
+    width: 42%;
+    height: 135%;
+}
+.entry-cloud-small::after {
+    right: 12%;
+    bottom: 12%;
+    width: 38%;
+    height: 122%;
+}
+.entry-cloud-small-left {
+    left: 15%;
+    bottom: 32%;
+    transform: rotate(-9deg);
+    background: linear-gradient(160deg,#fff8fc,#f3d7ef 55%,#d8d4f4);
+}
+.entry-cloud-small-right {
+    right: 13%;
+    bottom: 37%;
+    transform: rotate(8deg);
+    background: linear-gradient(160deg,#fff9f6,#f5d9e8 55%,#d3e2f3);
+}
+.entry-flower,.entry-sparkle,.entry-ribbon {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    user-select: none;
+}
+.entry-flower {
+    font-family: Georgia,serif;
+    color: #ffe6a0;
+    text-shadow: 0 2px 10px #b981a777,0 0 14px #fff6c9aa;
+    animation: entryBloom 5.5s ease-in-out infinite;
+}
+.entry-flower-a {
+    left: 12%;
+    top: 25%;
+    font-size: clamp(20px,3vw,34px);
+}
+.entry-flower-b {
+    right: 12%;
+    top: 28%;
+    font-size: clamp(18px,2.6vw,29px);
+    animation-delay: -2.3s;
+    color: #ffe8ef;
+}
+.entry-flower-c {
+    left: 22%;
+    bottom: 18%;
+    font-size: clamp(14px,2vw,23px);
+    animation-delay: -3.1s;
+    color: #fff0bd;
+}
+.entry-sparkle {
+    color: #fff8d7;
+    text-shadow: 0 0 12px #fff;
+    animation: entryTwinkle 3s ease-in-out infinite;
+}
+.entry-sparkle-a {
+    left: 32%;
+    top: 17%;
+    font-size: 22px;
+}
+.entry-sparkle-b {
+    right: 31%;
+    bottom: 18%;
+    font-size: 19px;
+    animation-delay: -1.5s;
+    color: #b9f2ef;
+}
+.entry-ribbon {
+    color: #fff0fa;
+    text-shadow: 0 2px 8px #9b6da977;
+    opacity: .8;
+}
+.entry-ribbon-a {
+    left: 8%;
+    bottom: 35%;
+    font-size: 28px;
+    rotate: -12deg;
+}
+.entry-ribbon-b {
+    right: 9%;
+    bottom: 30%;
+    font-size: 25px;
+    rotate: 14deg;
+}
+.entry-letter-d {
+    left: 29%;
+    bottom: 23%;
+    width: 31px;
+    height: 24px;
+    font-size: 12px;
+    animation-delay: -3s;
+}
+.entry-letter-e {
+    right: 32%;
+    top: 25%;
+    width: 27px;
+    height: 22px;
+    font-size: 12px;
+    animation-delay: -4.1s;
+}
+@keyframes entryBloom {
+    0%,100% {
+        transform: scale(.92) rotate(-5deg);
+        opacity: .72;
+    }
+    50% {
+        transform: scale(1.12) rotate(6deg);
+        opacity: 1;
+    }
+}
+@media (max-width:620px) {
+    .entry-flower-a {
+        left: 6%;
+        top: 19%;
+    }
+    .entry-flower-b {
+        right: 6%;
+        top: 22%;
+    }
+    .entry-flower-c {
+        left: 10%;
+        bottom: 18%;
+    }
+    .entry-cloud-small-left {
+        left: -12%;
+        bottom: 36%;
+    }
+    .entry-cloud-small-right {
+        right: -12%;
+        bottom: 38%;
+    }
+    .entry-letter-d {
+        left: 13%;
+        bottom: 25%;
+    }
+    .entry-letter-e {
+        right: 13%;
+        top: 23%;
+    }
+    .entry-ribbon-a {
+        left: 4%;
+        bottom: 40%;
+    }
+    .entry-ribbon-b {
+        right: 4%;
+        bottom: 35%;
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    .entry-flower,.entry-sparkle {
+        animation: none !important;
+    }
+}
+/*v1.34 — texto com respiro entre o conteúdo e os ornamentos dourados.*/
+#letterExperience .envelope-scene.open .letter-border {
+    box-sizing: border-box !important;
+    padding: 18px clamp(54px,20%,84px) 18px !important;
+    overflow: visible !important;
+}
+@media (max-width:620px) {
+    #letterExperience .envelope-scene.open .letter-border {
+        padding: 14px clamp(48px,20%,68px) !important;
+    }
+}
+/*v1.35 — mensagem secreta incluída na impressão somente quando autorizada*/
+.pdf-secret-message {
+    display: none;
+}
+body.printing-letter #step-delivery #pdfSecretMessage:not([hidden]) {
+    display: block !important;
+    margin: 3mm 0 0 !important;
+    padding: 2.5mm 3mm !important;
+    border: 1px solid var(--theme-line,#d9b66c) !important;
+    border-radius: 3mm !important;
+    color: var(--theme-ink,#6b5a54) !important;
+    background: rgba(255,255,255,.32) !important;
+    font: italic 9pt/1.35 var(--serif) !important;
+    white-space: pre-wrap !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}

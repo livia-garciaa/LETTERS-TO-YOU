@@ -6,12 +6,16 @@ Este documento reúne as convenções usadas para manter o projeto legível e si
 
 - `index.html`: estrutura das telas e dos componentes da experiência.
 - `fontes.html`: créditos e informações sobre as famílias tipográficas.
-- `css/`: folhas de estilo numeradas na ordem da cascata. `style.css` é a base. As seguintes cobrem identidade, mascote, ateliê, entrada, cartas, leitura e ajustes móveis. Não altere a ordem no HTML.
-- `js/app.js`: navegação, etapas do ateliê, dados da carta, rascunhos e compartilhamento.
-- `js/config.js`: paletas, tipografia e decoração.
-- `js/links.js`: compactação, leitura de links e composição de mensagens.
-- `js/pdf.js`: preparação da impressão.
-- `js/lumi-interacoes.js`: interações, conversas e ajuda da Lumi.
+- `css/style.css`: base do layout e dos componentes. As demais folhas CSS estão agrupadas por responsabilidade/etapa histórica. A ordem dos links no HTML preserva a cascata original; novos ajustes pontuais ficam em `css/refinamento.css`.
+- `js/app.js`: navegação, etapas do ateliê, estado da carta e rascunhos.
+- `js/carta-visual.js`: renderização de prévias, temas e tipografia.
+- `js/carta-compartilhamento.js`: integração de compartilhamento, links e mensagem.
+- `js/lumi-interacoes.js`: interações, áudio contextual e ajuda da Lumi.
+- `js/carta-config.js`: temas, caligrafias, ornamentos e recursos fixos.
+- `js/carta-links.js`: codec, limites e validação da carta recebida.
+- `js/carta-rascunho.js`: armazenamento e expiração local.
+- `js/carta-pdf.js`: preparação e limpeza do modo de impressão.
+- `js/entrada-media.js`: dependências visuais carregadas apenas no Universo.
 - `js/audio-live.js`: música de fundo e efeitos sonoros.
 - `js/lumi-voice.js`: manifesto de áudios e controle da voz da Lumi.
 - `js/lumi-live.js`: ilustração e animações da Lumi.
@@ -45,3 +49,7 @@ Este documento reúne as convenções usadas para manter o projeto legível e si
 ## Formatação no VS Code
 
 O arquivo `.editorconfig` e as configurações em `.vscode/settings.json` definem a indentação do workspace. A formatação automática ao salvar fica desativada para evitar que uma extensão ou configuração pessoal reformate o projeto de maneira inesperada.
+
+## Cache da abertura
+
+Em HTTP/HTTPS, `js/abertura-manifesto.js` carrega as imagens binárias de `assets/backgrounds/opening-cache/`. A cópia gerada `js/abertura-pronta.js` permanece exclusiva para `file://`, por causa das restrições de segurança de canvas nessa rota. Não edite manualmente os manifestos; os testes comparam os arquivos binários aos originais.

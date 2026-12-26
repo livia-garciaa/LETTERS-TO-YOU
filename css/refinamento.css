@@ -1,0 +1,99 @@
+/* Refinamentos finais: privacidade, legibilidade, foco e telas pequenas.
+   Não altera as aquarelas, a paleta temática ou a composição da Lumi. */
+.draft-privacy-control {
+    padding: 12px 14px;
+    margin: 0 0 18px;
+    border: 1px solid #9c78a65e;
+    border-radius: 12px;
+    background: #fff8fcdb;
+    color: #4e3159;
+}
+.draft-privacy-control label {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    margin: 0 !important;
+    min-height: 36px;
+    color: #4e3159 !important;
+    cursor: pointer;
+    font-weight: 700;
+}
+.draft-privacy-control input[type=checkbox] {
+    flex: 0 0 18px;
+    width: 18px !important;
+    height: 18px;
+    accent-color: #76519c;
+}
+.draft-privacy-control p, .delivery-card .share-privacy-note {
+    color: #50395a !important;
+    line-height: 1.5;
+    font-size: 13px;
+    margin: 3px 0 0;
+}
+.delivery-card .share-privacy-note {
+    background: #fff8f2eb;
+    border: 1px solid #a57d9c65;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 10px 0 14px;
+}
+#entryScreen .entry-content .invalid-letter-notice {
+    max-width: min(94vw,420px);
+    margin: 10px auto;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #fff6f5;
+    color: #633959 !important;
+    font-size: 13px !important;
+    line-height: 1.45;
+}
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible,
+select:focus-visible, summary:focus-visible {
+    outline: 3px solid #7951a6 !important;
+    outline-offset: 3px;
+}
+#entryScreen button:focus-visible, .farewell-screen button:focus-visible {
+    outline-color: #fff0bd !important;
+}
+.letter-message, #miniMessage, .delivery-card p, .share-status-link {
+    overflow-wrap: anywhere;
+}
+@media screen and (max-width: 760px) {
+    #step-editor :is(input:not([type=checkbox]), textarea, select),
+    #step-decorate select {
+        font-size: 16px !important; /* evita ampliação automática ao digitar no iOS */
+    }
+    .draft-privacy-control label { min-height: 44px; }
+    .draft-privacy-control p { font-size: 13px; }
+    .step-actions button, .delivery-buttons button, .recipient-open-button { min-height: 44px; }
+    .recipient-invite-card, .delivery-tools, .form-card, .decorate-card { min-width: 0; }
+    .recipient-letter-context .letter-message { overflow-wrap: anywhere; }
+}
+@media screen and (max-height: 520px) and (orientation: landscape) {
+    .entry-screen { overflow-y: auto; }
+    .entry-content { padding-block: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html:focus-within { scroll-behavior: auto; }
+}
+
+.manual-share-label {
+    display: block;
+    font-weight: 600;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+.manual-share-label textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 6px;
+    padding: 10px;
+    border: 1px solid #a884ae;
+    border-radius: 9px;
+    background: #fff9fc;
+    color: #50395a;
+    font: 14px/1.5 var(--sans);
+    resize: vertical;
+    overflow-wrap: anywhere;
+}

@@ -15,7 +15,7 @@
     let disposed = false;
     const lumiChewNodes = new Set();
     const chewAudio = new Audio('assets/audio/lumi/lumi-mastigacao-oficial.mp3');
-    chewAudio.preload = 'auto';
+    chewAudio.preload = 'none';
     chewAudio.volume = 0.92;
     const chewAudioDurationMs = 5040;
     let chewCueFrame = 0;

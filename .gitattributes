@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Normalize text to LF on all platforms; keep binary assets unchanged.
+* text=auto eol=lf

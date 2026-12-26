@@ -1,0 +1,224 @@
+/* Estilo restrito à entrada, à Sala e ao cabeçalho do ateliê. */
+@media screen {
+  .entry-sky .room-canvas > canvas {display:block;width:100%;height:100%}
+  #entryScreen .entry-content h1, #entryScreen .entry-content h1 span {
+    text-shadow:0 2px 4px #4f295d9c,0 0 20px #5330625e!important;
+  }
+  #entryScreen .entry-content :is(p,small,.entry-presenter) {
+    opacity:1;color:#382243!important;font-weight:650!important;text-shadow:0 1px 4px #ffeefab0!important;
+  }
+  #entryScreen .entry-content small {font-size:clamp(12px,1vw,15px)!important}
+  #entryScreen .entry-content p {font-size:clamp(16px,1.25vw,22px)!important}
+  .topbar .universe-exit .exit-label,#atelierControls .universe-exit .exit-label {
+    font:inherit;opacity:1;margin:0 0 0 -.22em;letter-spacing:inherit;
+  }
+
+  body.universe-entered:has(#view-home.active) #lumi-rooms::after {
+    background:radial-gradient(ellipse 35% 56% at 29% 41%,#4e315fa8 0%,#52346683 49%,#63426029 78%,transparent 100%);
+  }
+  body.universe-entered #view-home.active .welcome-copy :is(.kicker,h1,h1 em,p,.welcome-foot) {
+    color:#fffcfa!important;text-shadow:0 2px 5px #40213fe0,0 0 12px #4123408c!important;
+  }
+  body.universe-entered #view-home.active .welcome-copy :is(h1 em,.kicker) {color:#fff1be!important}
+  #view-home .welcome-copy>p {font-weight:550;max-width:47ch}
+  #view-home .welcome-foot {font-weight:600}
+  body.universe-entered:has(#view-home.active) :is(.topbar,footer) .brand,
+  body.universe-entered:has(#view-home.active) footer .font-credit a {
+    color:#fffbef!important;text-shadow:0 1px 3px #331a3c,0 1px 7px #42284b!important;
+  }
+  body.universe-entered:has(#view-home.active) :is(.topbar,footer) .brand em {
+    color:#ffdee7!important;text-shadow:inherit!important;
+  }
+  body.universe-entered:has(#view-home.active) footer {
+    position:relative;background:none;border:0!important;
+  }
+  body.universe-entered:has(#view-home.active) footer .font-credit a {font-size:14px;font-weight:650}
+  /* A legenda e os controles formam uma única peça com um filete dourado. */
+  #view-home .wonder-scene {min-width:0;grid-template-columns:minmax(0,1fr);isolation:isolate}
+  #view-home .scene-plaque {
+    background:linear-gradient(130deg,#674674,#805985 63%,#654878);
+    color:#fff9e9;box-shadow:0 3px 9px #542e5330,inset 0 0 0 2px #edd39848;
+    border:1px solid #ffe4ac;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    width:max-content;max-width:95%;z-index:9;margin:0 auto -25px;
+    padding:9px 20px;border-radius:100px;font:600 13px/1.2 var(--sans);
+    text-shadow:0 1px 2px #3f2654;
+  }
+  #view-home .scene-plaque span {color:#ffde9e;font:19px/1 Georgia,serif}
+  #view-home .lumi-playground {
+    --ink-lumi:#513559;
+    --violet-lumi:#6c4974;
+    width:min(522px,100%);position:relative;isolation:isolate;
+    background:linear-gradient(135deg,#fff9eeef,#f8e9f3ef 50%,#efe6faed),#f3dfdb42;
+    border:1px solid #fff7dc;border-radius:28px;
+    padding:32px 17px 17px;box-shadow:0 10px 32px #4c285128,inset 0 0 0 4px #fff8ee99,inset 0 0 0 5px #c09763af;
+    color:var(--ink-lumi);text-shadow:none!important;
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)
+  }
+  #view-home .lumi-playground :is(.lumi-action,.food-tray>span,small,.lumi-interaction-hint) {
+    text-shadow:none!important;color:var(--ink-lumi)!important;
+  }
+  #view-home .lumi-actions {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;align-items:stretch}
+  #view-home .lumi-action {
+    display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:5px;
+    border:none;padding:5px 1px;font:700 clamp(11px,.91vw,13px)/1.25 var(--sans);
+    background:transparent!important;border-radius:12px;box-shadow:none;min-width:0;text-wrap:balance;
+  }
+  #view-home .lumi-action svg {
+    width:31px;height:31px;flex:none;display:block;color:#774d70;filter:drop-shadow(0 2px 1px #ba889a32);
+  }
+  #view-home .lumi-action>* {pointer-events:none}
+  #view-home .lumi-action:is(:focus-visible,:hover){background:#fffaf1cc!important}
+  #view-home .lumi-action:focus-visible,#view-home .food-chip:focus-visible {outline:2px solid var(--violet-lumi);outline-offset:1px}
+  #view-home .lumi-playground .lumi-interaction-hint {
+    margin:5px 0 8px!important;padding:0 0 10px!important;font:550 12.5px/1.38 var(--sans)!important;opacity:1;
+    border-bottom:1px solid #a871824a;
+  }
+  #view-home .lumi-interaction-hint::before,#view-home .lumi-interaction-hint::after{content:none}
+  #view-home .food-tray{display:flex;gap:10px;align-items:center;margin:0;flex-wrap:wrap}
+  #view-home .food-tray>span {font:600 15px/1.2 Georgia,serif;margin:0 4px 0 0}
+  #view-home .food-chip {
+    background:radial-gradient(ellipse at 41% 30%,#fffdf7 32%,#ffe8d1 100%);
+    border:1px solid #dfb985;border-radius:50%;box-shadow:inset 0 0 0 2px #fff9ed,0 2px 4px #68417120;
+    color:#673655;padding:2px;line-height:1;font-size:22px;
+  }
+  #view-home .food-chip:hover {background:#fff9f4;box-shadow:0 2px 6px #68417147}
+  #view-home .lumi-playground small {display:block;margin:9px auto 0;font:550 12px/1.4 var(--sans)}
+  #view-home .lumi-dialogue {background:#fef3faed;border:1px solid #ffedbb;box-shadow:0 6px 22px #40214433}
+  #view-home .lumi-dialogue :is(b,span,.lumi-dialogue-back) {color:#513559}
+  #view-home .lumi-dialogue :is(.lumi-dialogue-choices button,.lumi-dialogue-back,.lumi-dialogue-close) {
+    background:#fffbf4;color:#59365f;border-color:#cb9f83;
+  }
+  /* As ações acompanham os módulos em todas as etapas. */
+  body:not(.recipient-reader-active,.recipient-invite-active,.printing-letter,.farewell-active):has(#view-atelier.active) {
+    & #lumi-rooms::after {background:linear-gradient(180deg,#392441c4,#48285882 15%,transparent 32%)}
+    & #view-atelier.active {
+      display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;
+      align-items:center;column-gap:clamp(15px,2.5vw,48px);
+    }
+    & #view-atelier.active :is(.atelier-return,#atelierTabs,#atelierControls) {
+      height:clamp(64px,5.4vw,92px);border:0!important;margin:0!important;min-width:0;align-self:stretch;
+    }
+    & #view-atelier.active #atelierTabs {
+      justify-content:center;gap:clamp(11px,1.65vw,34px);padding:0!important;
+    }
+    & #view-atelier.active #atelierTabs .atelier-tab {opacity:1!important;min-height:40px}
+    & #view-atelier.active #atelierTabs .atelier-tab span,
+    & #view-atelier.active #atelierTabs .atelier-tab::before {
+       text-shadow:0 1px 4px #331d43!important;color:#fffaf9!important;font-weight:600!important;
+    }
+    & #view-atelier.active #atelierTabs .atelier-tab.active span,
+    & #view-atelier.active #atelierTabs .atelier-tab.active::before {color:#ffe9af!important}
+    & #view-atelier.active #atelierControls {
+      display:flex!important;grid-column:3;grid-row:1;gap:12px;justify-content:flex-end;align-items:center;
+      flex-flow:row nowrap;padding:0!important;
+    }
+    & #view-atelier #atelierControls :is(.topbar-actions,.audio-controls){
+      display:flex!important;gap:7px!important;flex-flow:row nowrap;align-items:center;position:static;margin:0;
+    }
+    & #view-atelier #atelierControls :is(button,a){
+      display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+      padding:8px 11px!important;color:#fff9f3!important;background:#492b6061!important;
+      border:1px solid #fff1d990!important;border-radius:40px;box-shadow:none!important;
+      font:600 clamp(11.5px,.86vw,14px)/1.25 var(--sans)!important;text-shadow:0 1px 3px #27162c;
+    }
+    & #view-atelier #atelierControls button {min-height:36px;gap:5px}
+    & #view-atelier #atelierControls button span {font:inherit!important}
+    & #view-atelier #atelierControls button[aria-pressed=true] {
+       background:#fff4deee!important;color:#4d315b!important;text-shadow:none;
+    }
+    & #view-atelier #atelierControls a {
+      display:block!important;min-width:0;padding:9px 0!important;background:none!important;
+      border:none!important;color:#ffedc9!important;text-decoration:none;text-transform:none;
+    }
+    & #view-atelier #atelierControls :is(a,button):hover {text-decoration:underline;text-underline-offset:4px}
+    & #view-atelier #atelierControls :is(a,button):focus-visible {outline:2px solid #ffeaa8;outline-offset:2px}
+    & #view-atelier .step-heading :is(h2,p),& .climate-brand {
+      text-shadow:0 1px 4px #391940e6,0 0 11px #45264a9c!important;
+    }
+    & #view-atelier .step-heading p {font-weight:550!important}
+  }
+}
+@media screen and (max-width:1120px) {
+  body:not(.recipient-reader-active,.recipient-invite-active,.printing-letter,.farewell-active):has(#view-atelier.active) {
+    & #view-atelier.active {grid-template-columns:auto minmax(0,1fr);column-gap:6px}
+    & #view-atelier.active :is(.atelier-return,#atelierControls) {height:52px}
+    & #view-atelier.active #atelierControls {grid-column:2;grid-row:1;gap:10px}
+    & #view-atelier.active #atelierTabs {
+      grid-column:1/-1;grid-row:2;height:40px;justify-content:space-evenly;
+      background:linear-gradient(90deg,transparent,#3c284744,transparent)!important;
+    }
+    & #view-atelier.active #atelierTabs .atelier-tab {flex-direction:row}
+  }
+}
+@media screen and (max-width:900px) {
+  body.universe-entered:has(#view-home.active) #lumi-rooms::after {
+    background:radial-gradient(ellipse 78% 58% at 48% 34%,#432754a6 0%,#53316195 49%,#64446652 78%,transparent);
+  }
+}
+@media screen and (max-width:760px) and (orientation:portrait) {
+  #entryScreen .entry-content :is(.entry-presenter,p,small) {
+    color:#fff8ef!important;text-shadow:0 1px 4px #452957,0 0 7px #583665!important;
+  }
+  .entry-sky[data-room] .room-canvas {left:min(calc(50vw + 59dvh),88.8415dvh)}
+}
+@media screen and (max-width:630px) {
+  body:not(.recipient-reader-active,.recipient-invite-active,.printing-letter,.farewell-active):has(#view-atelier.active) {
+    & #view-atelier.active .climate-brand {font-size:clamp(14px,4.1vw,21px)}
+    & #view-atelier.active #atelierControls {gap:1.7vw}
+    & #view-atelier.active #atelierControls :is(.topbar-actions,.audio-controls){gap:1vw!important}
+    & #view-atelier.active #atelierControls :is(.exit-label,.fonts-label){display:none!important}
+    & #view-atelier.active #atelierControls button {
+      font-size:clamp(10px,2.95vw,12px)!important;gap:3px;min-height:34px;min-width:0!important;
+      padding:8px 1.65vw!important;
+    }
+    & #view-atelier.active #atelierControls button span {display:inline!important}
+    & #view-atelier.active #atelierControls a {font-size:clamp(10px,2.92vw,12px)!important}
+    & #view-atelier.active #atelierControls a::first-letter {text-transform:uppercase}
+    & #view-atelier.active #atelierTabs {justify-content:space-between;gap:2px}
+    & #view-atelier.active #atelierTabs .atelier-tab span,
+    & #view-atelier.active #atelierTabs .atelier-tab::before {font-size:clamp(10.25px,3.1vw,14px)!important}
+  }
+  #view-home .lumi-playground {padding:29px 10px 14px}
+  #view-home .scene-plaque {font-size:clamp(10px,2.86vw,13px);padding:8px 12px;gap:6px}
+  #view-home .lumi-action {font-size:clamp(10.5px,2.9vw,13px)}
+  #view-home .lumi-action svg {width:28px;height:28px}
+  #view-home .food-tray {gap:7px 12px}
+  #view-home .food-tray>span {flex-basis:100%;margin:0}
+  #view-home .lumi-playground .lumi-interaction-hint,#view-home .lumi-playground small {font-size:11.75px!important}
+}
+@media screen {
+  #exitUniverse svg {flex:none;vertical-align:middle}
+  .entry-sky[data-room] .room-canvas:empty:not(.fallback) {background:none}
+  #view-atelier #atelierControls .audio-controls button {min-width:0!important;width:auto}
+}
+@media screen {
+  body.universe-entered:has(#view-home.active) :is(.topbar,footer) .brand>span:last-child,
+  body.universe-entered:has(#view-home.active) :is(.topbar,footer) .brand>span:last-child em {
+    color:#fffbef!important;-webkit-text-fill-color:currentColor!important;
+    text-shadow:0 1px 3px #351f42,0 0 8px #351642!important;
+  }
+  body.universe-entered:has(#view-home.active) :is(.topbar,footer) .brand>span:last-child em {color:#ffdfed!important}
+  body.universe-entered:has(#view-home.active) footer :is(.brand,.font-credit) {
+    position:relative;isolation:isolate;
+  }
+  body.universe-entered:has(#view-home.active) footer :is(.brand,.font-credit)::before {
+    content:"";position:absolute;inset:-24px -32px;pointer-events:none;z-index:-1;
+    background:radial-gradient(ellipse,#3b234d6b,transparent 72%);
+  }
+}
+@media screen {
+  body:not(.recipient-reader-active,.recipient-invite-active,.printing-letter,.farewell-active):has(#view-atelier.active) {
+    & #step-editor :is(input,textarea)::placeholder {color:#544460!important;opacity:1!important}
+    & #step-editor :is(label,.form-foot) {font-weight:550;color:white!important;text-shadow:0 1px 3px #3b224a8c}
+  }
+}
+@media screen and (max-width:500px) {
+  body.universe-entered:has(#view-home.active) .topbar>.brand {font-size:clamp(15px,4.8vw,21px)!important}
+  body.universe-entered:has(#view-home.active) .topbar #exitUniverse .exit-label {display:none!important}
+  body.universe-entered:has(#view-home.active) .topbar #exitUniverse,
+  body.universe-entered:has(#view-home.active) .topbar .audio-controls .sound-btn {
+    padding:7px 1.7vw!important;font-size:clamp(10px,2.83vw,12px)!important;min-height:34px;min-width:0!important;gap:3px;
+  }
+  body.universe-entered:has(#view-home.active) .topbar .sound-btn span {display:inline!important;font-size:inherit!important}
+}

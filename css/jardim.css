@@ -1,0 +1,89 @@
+@media screen {
+  .miniatura {display:block;pointer-events:none;background:center / contain no-repeat;filter:drop-shadow(0 2px 3px #78355339)}
+  .mini-carta {background-image:var(--arte-carta);aspect-ratio:450/277}
+  .mini-coracao {background-image:url(../assets/aquarelas/coracao.webp);aspect-ratio:194/179}
+  .mini-tulipa {background-image:var(--arte-tulipa);aspect-ratio:321/475}
+  .lumi-speech-motif .miniatura {width:1.35em}
+  #lumiHome .carinho-lumi {position:absolute;inset:0;pointer-events:none;z-index:10}
+  #lumiHome .carinho-lumi i,.chuva-lumi {position:absolute;top:0;transform-origin:center}
+  #homeMagicOverlay:has(.chuva-lumi){bottom:auto;height:62%;z-index:6}
+  #farewellScreen {isolation:isolate;background:#926caf;transform:none;padding:12px}
+  #farewellScreen .adeus-ceu {position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+  #farewellScreen .adeus-ceu {z-index:-2}
+  #farewellScreen.is-ending {background:transparent}
+  #farewellScreen .entry-sky.painted .sala-pintura {visibility:visible}
+  #farewellScreen .adeus-ceu .entry-sky::after {display:none}
+  #farewellScreen::before {
+    z-index:-1;background:radial-gradient(ellipse 38% 50% at 50% 45%,#fff4da7d,transparent 76%),
+    linear-gradient(180deg,#34144a4d,#3e1b4836 50%,#44224f3b),radial-gradient(ellipse 52% 25% at 50% 76%,#57285a8a,transparent);
+  }
+  #farewellScreen::after {display:none}
+  #farewellScreen .farewell-core {min-height:0;width:min(100%,800px);gap:clamp(6px,1.35dvh,18px)}
+  #farewellScreen .farewell-kicker {
+    color:#ffefb7!important;text-shadow:0 1px 5px #45234f!important;font-size:clamp(10px,1vw,15px)!important;
+    display:flex;align-items:center;gap:14px;margin:0;
+  }
+  #farewellScreen .farewell-kicker::before,#farewellScreen .farewell-kicker::after{
+    content:"";height:1px;width:clamp(20px,6vw,94px);background:linear-gradient(90deg,transparent,#ffe5a6);box-shadow:0 4px #ffdfac57
+  }
+  #farewellScreen .farewell-kicker::after {rotate:180deg}
+  #farewellScreen .farewell-lumi-wrap {
+    width:min(38dvh,32vw,360px);height:min(40dvh,34vw,378px);animation:none;
+    filter:drop-shadow(0 8px 26px #fff3dc8f)
+  }
+  #farewellScreen h2 {font:500 clamp(30px,4.5vw,72px)/1.14 Georgia,serif!important;margin:0;color:#fffdf2!important;
+    text-shadow:0 2px 5px #512c56a8,0 1px 22px #3d144ca1!important}
+  #farewellScreen p {color:#fff8ed!important;font:600 clamp(14px,1.23vw,21px)/1.5 var(--sans)!important;
+    text-shadow:0 1px 4px #3e164d,0 1px 9px #4d2253!important;margin:0;max-width:92%}
+  .farewell-fall .miniatura {position:absolute;top:-10%;left:var(--x);width:var(--largura);translate:-50% 0;opacity:1;animation:despedida var(--tempo) linear var(--atraso) infinite paused}
+  .farewell-screen.is-active .farewell-fall .miniatura{animation-play-state:running}
+  @keyframes despedida {
+    0%{transform:translate3d(0,0,0) rotate(-16deg)}
+    25%{transform:translate3d(var(--lado),30dvh,0) rotate(19deg)}
+    50%{transform:translate3d(0,60dvh,0) rotate(-14deg)}
+    75%{transform:translate3d(var(--lado),90dvh,0) rotate(24deg)}
+    100%{transform:translate3d(0,120dvh,0) rotate(-24deg)}
+  }
+  @media (orientation:portrait) {
+    #farewellScreen .farewell-lumi-wrap {width:min(48vw,320px);height:min(52vw,336px)}
+    #farewellScreen::before {background:linear-gradient(transparent,#56325a91 24%,#623b6ca6 68%,transparent)}
+    .farewell-fall .miniatura{width:min(6.6vw,var(--largura));left:var(--borda);--lado:1.1vw!important}
+    .farewell-fall .miniatura:nth-child(even){--lado:-1.1vw!important}
+    .farewell-fall .miniatura:nth-child(4n+3),.farewell-fall .miniatura:nth-child(4n+4){display:none}
+    #farewellScreen .farewell-core{gap:24px}
+  }
+  @media (prefers-reduced-motion:reduce){#farewellScreen .farewell-fall{display:none}}
+}
+#lumi-rooms .room-canvas > canvas {display:block;width:100%;height:100%}
+
+/* O menu acompanha a revisão e a entrega de uma única carta. */
+#deliveryMenu [hidden] { display:none!important }
+#view-atelier #deliveryMenu h3, #view-atelier .delivery-card .delivery-review {
+  display:flex;align-items:center;gap:10px;margin:0 0 12px;line-height:1.28;
+}
+#deliveryMenu svg, .delivery-review svg { color:#ffe2ad;flex:none }
+#view-atelier #deliveryMenu #finishLetter {
+  display:flex;justify-content:center;width:100%;min-height:48px;white-space:normal;
+  margin:19px auto 0;padding:13px 14px;line-height:1.4;
+  background:linear-gradient(115deg,#ffe5cb,#ffd8e8 53%,#e1d4fc)!important;
+  border:1px solid #fff2dd;color:#50335f!important;text-shadow:none!important;
+  font-size:15px;font-weight:700;
+}
+#view-atelier #deliveryMenu .delivery-buttons { gap:10px;margin-top:16px }
+#view-atelier #deliveryMenu .delivery-buttons button {
+  display:flex;align-items:center;text-align:left;gap:14px;border-radius:16px;
+  border:1px solid #ffeed581;background:linear-gradient(106deg,#48265c6b,#7045836b);
+  line-height:1.35;padding:13px 16px;font-size:15px;font-weight:700;
+  transition:background-color .2s,border-color .2s;white-space:normal;
+}
+#deliveryMenu button small { display:block;font-size:13px;font-weight:500;margin-top:3px;color:#fff6fa }
+#view-atelier #deliveryMenu .delivery-buttons button:hover { border-color:#fff3c7;background-color:#64367488 }
+#deliveryMenu button:focus-visible { outline:2px solid #fff4c7;outline-offset:3px }
+#deliveryMenu .status, #deliveryMenu #finishError { margin:14px 0 0;overflow-wrap:anywhere }
+/* Ao confirmar, enquadra as opções acima da ajuda flutuante da Lumi. */
+#deliveryMenu #sharePanel { scroll-margin-block:88px 34px }
+@media screen and (max-width:760px) {
+  #deliveryMenu :is(#sharePanel,#finishLetter,.delivery-buttons button) {
+    scroll-margin-block:80px 132px;
+  }
+}

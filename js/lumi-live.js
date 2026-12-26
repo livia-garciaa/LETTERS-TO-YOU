@@ -78,7 +78,7 @@
     };
     function showSpeechMotifs(mount, key) {
         const host = mount?.closest('.lumi-wrap, .lumi-helper-character');
-        const motifs = speechMotifsByClip[key];
+        const motifs = speechMotifsByClip[key]?.filter(symbol=>symbol!=='💌' && symbol!=='✉');
         if (!host || !motifs?.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
             return;
         host.querySelector(':scope > .lumi-speech-motif-layer')?.remove();
@@ -89,7 +89,9 @@
         motifs.forEach((symbol, index) => {
             const item = document.createElement('i');
             item.className = 'lumi-speech-motif';
-            item.textContent = symbol;
+            if (['♡','❤','♥','💗','🌷'].includes(symbol)) {
+                item.append(window.AtelieLumi.figura(symbol==='🌷'?'tulipa':'coracao'));
+            } else item.textContent = symbol;
             const [x, y] = positions[index % positions.length];
             item.style.left = `${x}%`;
             item.style.top = `${y}%`;
@@ -203,6 +205,7 @@
       <ellipse cx="160" cy="246" rx="52" ry="21" fill="url(#lumiBelly3D)"/>
       <ellipse cx="160" cy="245" rx="46" ry="17" fill="#fff" opacity=".09"/>
 
+      <path class="lumi-descanso" d="M110 164Q128 181 145 166M175 166Q192 181 210 164M117 170L111 169M203 170L209 169" opacity="0" fill="none" stroke="#664577" stroke-width="3.5" stroke-linecap="round"/>
       <g class="lumi-eyes">
         <g class="lumi-eye-left">
           <ellipse cx="128" cy="166" rx="20" ry="25" fill="#fff"/>
@@ -217,7 +220,7 @@
           <circle cx="199" cy="175" r="2.9" fill="#fff" opacity=".98"/>
         </g>
       </g>
-      <ellipse cx="160" cy="201" rx="4.3" ry="3.1" fill="#e98ebc"/>
+      <ellipse cx="160" cy="197" rx="5.3" ry="3.8" fill="#e98ebc"/>
       <path class="lumi-mouth" d="M151 216 Q160 224 169 216" fill="none" stroke="#76518d" stroke-width="3.2" stroke-linecap="round"/>
       <g class="lumi-speaking-mouth" aria-hidden="true">
         <path class="lumi-mouth-lip" d="M145 216 C148 209 153.5 206.5 160 206.5 C166.5 206.5 172 209 175 216 C173 226.5 167.8 232.5 160 232.5 C152.2 232.5 147 226.5 145 216Z" fill="#806092"/>
@@ -253,6 +256,33 @@
         mount._lumiSetChewSignal = (active) => {
             mount._lumiChewSignalEnabled = Boolean(active);
         };
+        // O mesmo encerramento do gesto quando o navegador só oferece SVG.
+        if (mount.closest('#lumiHome')) {
+            let pose = null;
+            mount._lumiCancelarCarinho = () => {
+                if (!pose) return;
+                for (const a of pose) a.cancel();
+                pose = null;
+            };
+            mount._lumiCarinho = done => {
+                mount._lumiCancelarCarinho();
+                const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const duration = quiet ? 580 : 1950;
+                const olhos = mount.querySelector('.lumi-eyes');
+                const descanso = mount.querySelector('.lumi-descanso');
+                const chave = quiet ? [0,.01,.95,1] : [0,.09,.82,1];
+                const gesto = (el,op) => el.animate(chave.map((offset,i)=>({offset,opacity:op[i]})),{duration});
+                const corpo = mount.animate(quiet ? [{rotate:'0deg'},{rotate:'0deg'}] :
+                    [0,-10,-7,-10,0].map(deg=>({rotate:deg+'deg',easing:'ease-in-out'})),{duration});
+                const grupo = pose = [corpo,gesto(olhos,[1,0,0,1]),gesto(descanso,[0,1,1,0])];
+                corpo.onfinish = () => {
+                    if(pose===grupo){
+                        pose=null;
+                        requestAnimationFrame(done);
+                    }
+                };
+            };
+        }
         // O botão Girar também funciona no fallback vetorial, caso o Three.js não carregue.
         mount._lumiSpin = (duration = 1350) => {
             const host = mount.closest('.lumi-wrap');
@@ -283,16 +313,16 @@
             return;
         // Em telas pequenas, a mini Lumi usa o SVG vetorial já montado. Evita
         // criar um segundo contexto WebGL para um elemento decorativo de 62px.
-        if (window.matchMedia('(max-width: 620px)').matches
-            && (mount.dataset.size === 'small' || mount.id === 'farewellLumi'))
-            return;
+
         try {
+            const inRoom = Boolean(mount.closest('#lumiHome'));
+            let touchedAt = -Infinity;
             const width = Math.max(48, mount.clientWidth || 280);
             const height = Math.max(48, mount.clientHeight || 280);
             const scene = new THREE.Scene();
             const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 50);
             camera.position.set(0, 0, 5.8);
-            const isMobile = window.matchMedia('(max-width: 620px)').matches;
+            const isMobile = window.matchMedia('(max-width: 760px)').matches || Boolean(navigator.connection?.saveData) || (Number(navigator.hardwareConcurrency)>0 && navigator.hardwareConcurrency<=4);
             const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isMobile, powerPreference: 'low-power' });
             // Limita a resolução interna do WebGL para reduzir carga de GPU e calor
             // em celulares de alta densidade sem afetar o tamanho CSS do canvas.
@@ -300,11 +330,11 @@
             renderer.setSize(width, height, false);
             renderer.outputColorSpace = THREE.SRGBColorSpace;
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.03;
+            renderer.toneMappingExposure = inRoom ? 1.23 : 1.14;
             renderer.domElement.className = 'lumi-three-canvas';
             renderer.domElement.setAttribute('aria-label', 'Lumi, mascote 3D animada');
             mount.replaceChildren(renderer.domElement);
-            scene.add(new THREE.HemisphereLight(0xffffff, 0x76539b, 1.35));
+            scene.add(new THREE.HemisphereLight(0xfff7f4, 0xe1b8e3, 1.78));
             const key = new THREE.DirectionalLight(0xffffff, 2.15);
             key.position.set(-3, 4, 5);
             scene.add(key);
@@ -314,6 +344,12 @@
             const pinkFill = new THREE.PointLight(0xffc8ed, 4.2, 7);
             pinkFill.position.set(-2, 1, 2);
             scene.add(pinkFill);
+            // Luz refletida pelo tapete e uma borda quente vinda da janela.
+            const bounce = new THREE.DirectionalLight(0xffdbbd, .64);
+            bounce.position.set(.65,-2,2.3);
+            const windowLight = new THREE.DirectionalLight(0xffecd3, 1.12);
+            windowLight.position.set(3,2,-1.9);
+            scene.add(bounce,windowLight);
             const mascot = new THREE.Group();
             scene.add(mascot);
             // Cores calibradas para reproduzir o acabamento lilás e o contorno da referência.
@@ -599,8 +635,17 @@
             shadow.scale.set(1.2, .25, 1);
             scene.add(shadow);
             const resize = () => {
-                const w = Math.max(48, mount.clientWidth || width);
-                const h = Math.max(48, mount.clientHeight || height);
+                // A área de desenho inclui as pontas das asas durante o giro.
+                const base = mount.clientHeight;
+                if (!base) return;
+                const sceneBox = mount.closest('.wonder-scene');
+                const available = sceneBox ? sceneBox.clientWidth : window.innerWidth;
+                const size = Math.min(base * 1.10, available / 1.34);
+                const w = Math.ceil(size * 1.55);
+                const h = Math.ceil(size * 1.28);
+                renderer.domElement.style.setProperty('width', w + 'px', 'important');
+                renderer.domElement.style.setProperty('height', h + 'px', 'important');
+                camera.zoom = size / h;
                 camera.aspect = w / h;
                 camera.updateProjectionMatrix();
                 renderer.setSize(w, h, false);
@@ -610,6 +655,8 @@
                 scheduleFrame();
             });
             resizeObserver.observe(mount);
+            const sceneBox = mount.closest('.wonder-scene');
+            if (sceneBox) resizeObserver.observe(sceneBox);
             // Detecta a aproximação pela posição projetada da boca no ecrã.
             // Em vez de depender de um raycast exato (que pode falhar por causa das
             // outras camadas do rosto), calcula uma área tátil generosa e acompanha
@@ -654,6 +701,7 @@
             let spinStartedAt = 0;
             let spinDuration = 1350;
             mount._lumiSpin = (duration = 1350) => {
+                scheduleFrame();
                 spinStartedAt = performance.now();
                 spinDuration = Math.max(450, Number(duration) || 1350);
                 return true;
@@ -671,6 +719,7 @@
             dragSurface.addEventListener('pointerdown', (event) => {
                 if (event.pointerType === 'mouse' && event.button !== 0)
                     return;
+                if (inRoom) touchedAt = performance.now();
                 dragState = {
                     id: event.pointerId,
                     x: event.clientX,
@@ -694,6 +743,7 @@
                 const dy = event.clientY - dragState.y;
                 if (Math.abs(dx) + Math.abs(dy) > 4)
                     dragState.moved = true;
+                scheduleFrame();
                 userRotationY = dragState.rotationY + dx * .010;
                 userRotationX = clamp(dragState.rotationX + dy * .009, -1.48, 1.48);
                 event.preventDefault();
@@ -727,9 +777,14 @@
             let pageVisible = !document.hidden;
             let isOnScreen = true;
             let lastRenderedAt = 0;
-            const frameInterval = isMobile ? 1000 / 30 : 1000 / 50;
+            let totalFrameTime=0, measuredFrames=0;
+            const frameInterval = isMobile ? 1000 / 30 - 1.5 : inRoom ? 1000 / 60 - 1.5 : 1000 / 50 - 1.5;
+            const stageVisible = () => inRoom
+                ? document.body.matches('.universe-entered:not(.farewell-active,.recipient-reader-active,.recipient-invite-active,.printing-letter)') && document.getElementById('view-home').classList.contains('active')
+                : mount.closest('#farewellScreen') ? document.body.classList.contains('farewell-active')
+                : document.getElementById('view-atelier').classList.contains('active');
             const scheduleFrame = () => {
-                if (!frame && pageVisible && isOnScreen)
+                if (!frame && pageVisible && isOnScreen && stageVisible())
                     frame = requestAnimationFrame(animate);
             };
             const pauseFrame = () => {
@@ -744,9 +799,13 @@
                         scheduleFrame();
                     else
                         pauseFrame();
-                }, { rootMargin: '80px' })
+                }, { rootMargin: '0px' })
                 : null;
             visibilityObserver?.observe(mount);
+            const stageObserver = new MutationObserver(() => stageVisible() ? scheduleFrame() : pauseFrame());
+            for (const el of [document.body, document.getElementById('view-atelier'), document.getElementById('view-home')]) {
+                stageObserver.observe(el, {attributes:true,attributeFilter:['class']});
+            }
             const onDocumentVisibility = () => {
                 pageVisible = !document.hidden;
                 if (pageVisible)
@@ -765,6 +824,7 @@
             // Risada curta depois da piada: movimento corporal e boca próprios.
             mount._lumiLaugh = (duration = 1650) => {
                 const host = mount.closest('.lumi-wrap');
+                scheduleFrame();
                 laughingUntil = performance.now() + Math.max(700, Number(duration) || 1650);
                 host?.classList.remove('laughing');
                 if (host) {
@@ -777,6 +837,7 @@
             };
             // Canal independente para diálogo falado pela Lumi da página inicial.
             mount._lumiSetSpeaking = (active, key = '') => {
+                scheduleFrame();
                 if (active)
                     speakingStartedAt = performance.now();
                 return setMountSpeaking(mount, active, key);
@@ -788,27 +849,99 @@
             };
             // API direta para o ateliê iniciar a animação sem depender apenas de classes CSS.
             mount._lumiSetMouthHover = (active) => {
+                scheduleFrame();
                 mount._lumiMouthHovered = Boolean(active);
                 mount.closest('.lumi-wrap')?.classList.toggle('feeding-hover', Boolean(active));
             };
             mount._lumiFeed = (duration = 1650) => {
                 const now = performance.now();
-                feedingStartedAt = now;
-                wasFeeding = false;
+                scheduleFrame();
+                eatingStartedAt = now;
+                wasEating = false;
                 feedUntil = Math.max(feedUntil, now + duration);
                 mount._lumiFeedUntil = feedUntil;
                 return true;
             };
-            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+            motionPreference.addEventListener('change', scheduleFrame, interactionOptions);
+            // Troca só a aparência: o grupo "mascot" continua recebendo pulos, giro, risada e arrasto.
+            // Mede a Lumi original para a nova ter a mesma altura e o mesmo centro.
+            const medir = (obj) => {
+                obj.updateWorldMatrix(true, true);
+                const c = new THREE.Box3();
+                obj.traverse((o) => { if (o.isMesh && o.visible) c.expandByObject(o); });
+                return c;
+            };
+            const antiga = medir(mascot);
+            mascot.children.forEach((c) => { c.visible = false; });
+            const nova = window.criarLumi(THREE,inRoom);
+            const caixa = medir(nova.root);
+            const escala = antiga.getSize(new THREE.Vector3()).y / caixa.getSize(new THREE.Vector3()).y;
+            nova.root.scale.multiplyScalar(escala);
+            nova.root.position.multiplyScalar(escala);
+            nova.root.position.add(antiga.getCenter(new THREE.Vector3())
+                .sub(caixa.getCenter(new THREE.Vector3()).multiplyScalar(escala)));
+            mascot.add(nova.root);
+            nova.mouth.visible = false;
+            // Reutiliza a geometria e os estados originais da boca no novo rosto.
+            const bocaY = -.20;
+            const fatorBoca = 1.45;
+            const bocaZ = (x,y) => .78 * Math.sqrt(Math.max(.01,1-(x/1.04)**2-(y/1.13)**2));
+            function adaptarBoca(obj, deslocamentoY) {
+                obj.traverse(o => {
+                    if (!o.isMesh) return;
+                    const g = o.geometry.clone(), v = g.attributes.position;
+                    for (let i=0;i<v.count;i++) {
+                        const x=v.getX(i), y=v.getY(i)+deslocamentoY;
+                        const nx=x*fatorBoca, ny=bocaY+(y-mouthCenterY)*fatorBoca;
+                        v.setXYZ(i,nx,ny-bocaY,bocaZ(nx,ny)-bocaZ(0,bocaY)+(v.getZ(i)-faceSurfaceZ(x,y))*fatorBoca+.025);
+                    }
+                    g.computeVertexNormals(); g.computeBoundingSphere(); o.geometry=g;
+                });
+                nova.root.add(obj); obj.position.set(0,bocaY,bocaZ(0,bocaY));
+            }
+            adaptarBoca(closedSmile,0);
+            adaptarBoca(mouthRig,mouthCenterY);
+            if(inRoom) {
+                // A malha anterior já foi medida. O rig ativo conserva olhos,
+                // boca e controles, sem percorrer a antiga geometria invisível.
+                for (const child of [...mascot.children]) if (child!==nova.root) mascot.remove(child);
+                nova.root.add(mouthHitArea);
+                mouthHitArea.position.set(0,bocaY,bocaZ(0,bocaY));
+            }
+            // Um gesto curto, com acomodação e retorno. A confirmação de
+            // término sai do quadro que já desenhou os olhos reabertos.
+            let pet=null;
+            if(inRoom){
+                mount._lumiCarinho = (done) => {
+                    feedUntil=laughingUntil=spinStartedAt=0;
+                    mount._lumiFeedUntil=0;
+                    pet={start:performance.now(),done};
+                    scheduleFrame();
+                };
+                mount._lumiCancelarCarinho=()=>{pet=null;scheduleFrame();};
+            }
+            const olhos = nova.eyes.map((e) => e.position.clone());
             function animate(now) {
                 frame = 0;
-                if (!pageVisible || !isOnScreen)
+                if (!pageVisible || !isOnScreen || !stageVisible())
                     return;
                 if (now - lastRenderedAt < frameInterval) {
                     scheduleFrame();
                     return;
                 }
+                // Reduz a resolução interna só se a GPU não sustenta a cadência.
+                // Ignora os primeiros quadros, rotação da tela e retomadas.
+                const stepMs=now-lastRenderedAt;
+                if(inRoom && isMobile && stepMs>4 && stepMs<125 && measuredFrames<80) {
+                    measuredFrames++;
+                    if(measuredFrames>20) totalFrameTime+=stepMs;
+                    if(measuredFrames===80 && totalFrameTime/60>42 && renderer.getPixelRatio()>1) {
+                        renderer.setPixelRatio(1);
+                    }
+                }
                 lastRenderedAt = now;
+                const reduced = motionPreference.matches;
                 const t = now / 1000;
                 const parent = mount.closest('.lumi-wrap,.lumi-helper');
                 const homeParent = mount.closest('.lumi-wrap');
@@ -830,7 +963,7 @@
                 const speechBob = speaking && !reduced ? Math.sin(gesturePhase * 2.0) * gesture.bob * gestureWeight : 0;
                 const speechTilt = speaking && !reduced ? Math.sin(gesturePhase * .92) * gesture.tilt + Math.max(0, speechLevel - .68) * gesture.tilt * .22 : 0;
                 mascot.position.y = reduced ? 0 : Math.sin(t * 1.55) * .035 + (happy ? Math.abs(Math.sin(t * 9)) * .10 : 0) + (laughing ? Math.abs(Math.sin(t * 15)) * .075 : 0) + speechBob;
-                mascot.rotation.z = (laughing ? Math.sin(t * 14) * .045 : (curious ? Math.sin(t * 3) * .08 : Math.sin(t * .8) * .012)) + speechTilt;
+                mascot.rotation.z = reduced ? 0 : (laughing ? Math.sin(t * 14) * .045 : (curious ? Math.sin(t * 3) * .08 : Math.sin(t * .8) * .012)) + speechTilt;
                 mascot.rotation.x = userRotationX + (reduced ? 0 : Math.sin(t * .55) * .008);
                 let spinOffset = 0;
                 if (spinStartedAt) {
@@ -891,6 +1024,11 @@
                     || (mouthApproach && opening > .52);
                 tongue.visible = showTongue;
                 tongueHighlight.visible = showTongue;
+                if (reduced) {
+                    blinkUntil = 0;
+                    shadow.scale.x=1.20;
+                    antennaPivots.forEach(({pivot})=>pivot.rotation.set(0,0,0));
+                }
                 if (!reduced && now > nextBlink) {
                     blinkUntil = now + 145;
                     nextBlink = now + 2600 + Math.random() * 2400;
@@ -904,8 +1042,48 @@
                     eye.position.x = eye.userData.lumiBaseX + gazeX;
                     eye.position.y = eye.userData.lumiBaseY + gazeY;
                 });
+                // Aparência nova: copia para ela os movimentos calculados pela Lumi original.
+                const elapsed = (now-touchedAt)/1000;
+                const touch = elapsed<1.05 ? Math.sin(9*elapsed)*Math.exp(-3.6*elapsed)*1.8 : 0;
+                nova.tick(t, reduced, touch);
+                nova.eyes.forEach((e, i) => {
+                    const o = eyes[i];
+                    e.scale.y = .86 * (o.scale.y / .194);
+                    e.position.x = olhos[i].x + (o.position.x - o.userData.lumiBaseX);
+                    e.position.y = olhos[i].y + (o.position.y - o.userData.lumiBaseY);
+                });
+                nova.antennae.forEach((a, i) => { a.rotation.z = antennaPivots[i].pivot.rotation.z; a.rotation.x = antennaPivots[i].pivot.rotation.x; });
+                if (inRoom && !reduced) {
+                    shadow.scale.x = 1.20 - .45*(nova.root.position.y + mascot.position.y);
+                    nova.antennae.forEach((a,i)=>{ a.rotation.z += (i?1:-1)*touch*.08; });
+                }
+
+                const age=pet?Math.max(0,(now-pet.start)*.001):0;
+                const progress=(a,b)=>{const k=Math.min(1,Math.max(0,(age-a)/(b-a)));return k*k*(3-2*k);};
+                const end=reduced ? .58 : 1.95;
+                const settle=!pet?0:reduced?Number(age<end):progress(0,.27)*(1-progress(1.44,end));
+                const closed=!pet?0:reduced?settle:progress(.025,.19)*(1-progress(1.51,1.81));
+                if(pet){
+                    if(age>1.45){blinkUntil=0;nextBlink=now+2200;for(const eye of nova.eyes)eye.scale.y=.86;}
+                    if(!reduced){
+                        const wave=Math.sin(age*3.6-.82);
+                        mascot.rotation.x+=settle*(.11+.043*wave);
+                        mascot.rotation.y+=settle*.115;
+                        mascot.rotation.z-=settle*(.159+.056*wave);
+                        mascot.position.y-=settle*.069;
+                        nova.antennae.forEach((a,i)=>{a.rotation.z+=settle*((i?-.056:.081)+.034*wave);});
+                    }
+                }
+                nova.carinho(settle,closed);
+                nova.updateWingFaces(camera);
                 renderer.render(scene, camera);
-                scheduleFrame();
+                if(pet&&age>=end){
+                    const done=pet.done;
+                    pet=null;
+                    requestAnimationFrame(done);
+                }
+                // Em movimento reduzido, só redesenha para uma ação solicitada.
+                if (pet || !inRoom || !reduced || speaking || eating || spinStartedAt || laughing) scheduleFrame();
             }
             mount.dataset.threeReady = '1';
             scheduleFrame();
@@ -913,6 +1091,7 @@
                 pauseFrame();
                 resizeObserver.disconnect();
                 visibilityObserver?.disconnect();
+                stageObserver.disconnect();
                 document.removeEventListener('visibilitychange', onDocumentVisibility);
                 renderer.dispose();
                 interactionController.abort();
@@ -922,17 +1101,26 @@
             console.warn('Lumi 3D indisponível; mantendo a versão vetorial.', error);
         }
     }
-    // Em celulares, mantém a Lumi vetorial animada e não baixa/inicializa Three.js.
-    // Isso evita criar contexto WebGL, geometrias e texturas em aparelhos com GPU limitada.
-    // A versão vetorial já oferece fala, reações, giro e movimentos de personalidade.
-    const lowPowerMode = window.matchMedia('(max-width: 760px)').matches
-        || Boolean(navigator.connection?.saveData)
-        || (Number(navigator.hardwareConcurrency) > 0 && Number(navigator.hardwareConcurrency) <= 4)
-        || (Number(navigator.deviceMemory) > 0 && Number(navigator.deviceMemory) <= 4);
-    if (!lowPowerMode) {
-        import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')
-            .then((THREE) => document.querySelectorAll('[data-lumi-3d]').forEach((mount) => startThreeMascot(THREE, mount)))
-            .catch((error) => console.warn('Three.js não carregou; Lumi permanece na versão vetorial animada.', error));
+    // Mantém a alternativa vetorial se o dispositivo não oferecer WebGL.
+    if (window.criarLumi) {
+        // Só reserva um contexto WebGL quando a respectiva tela é usada.
+        const pendentes=new Set(document.querySelectorAll('[data-lumi-3d]'));
+        const atelier=document.getElementById('view-atelier');
+        const observer=new MutationObserver(prepararVisiveis);
+        function prepararVisiveis(){
+            if(!document.body.classList.contains('universe-entered') || document.documentElement.matches('.shared-letter-route-pending,.shared-letter-route'))return;
+            const saindo=document.body.classList.contains('farewell-active');
+            for(const mount of pendentes){
+                const visivel=mount.closest('#farewellScreen')?saindo:
+                    !saindo && atelier.classList.contains('active')===!!mount.closest('#lumiHelper');
+                if(!visivel)continue;
+                pendentes.delete(mount);
+                startThreeMascot(window.THREE,mount);
+            }
+            if(!pendentes.size)observer.disconnect();
+        }
+        for(const el of [document.body,atelier])observer.observe(el,{attributes:true,attributeFilter:['class']});
+        prepararVisiveis();
     }
     // A conversa da Lumi principal é gerida pelo painel próprio em app.js.
     // A mini Lumi do ateliê permanece exclusivamente como assistente de ajuda.

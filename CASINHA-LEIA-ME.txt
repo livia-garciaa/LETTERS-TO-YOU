@@ -1,0 +1,7 @@
+LETTERS TO YOU — A CASINHA DA LUMI
+
+Extraia o ZIP inteiro antes de abrir index.html. Mantenha as pastas e os arquivos juntos.
+
+A entrada, a Sala da Lumi e os quatro espaços do ateliê têm animações próprias. A opção de reduzir movimento do sistema mantém as pinturas estáticas.
+
+Consulte CENARIOS.md para conhecer os detalhes de cada cena e os arquivos usados.

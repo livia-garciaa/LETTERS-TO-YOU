@@ -10,7 +10,8 @@ A página de recebimento agora cria uma cópia isolada da folha para a animaçã
 
 - O texto e as personalizações são salvos automaticamente apenas no armazenamento local do navegador em uso.
 - Ao voltar ao ateliê, a pessoa escolhe entre continuar o rascunho ou descartá-lo. O aviso não mostra nomes nem trechos da carta.
-- Sair do ateliê ou fechar a página mantém o rascunho privado para uma possível retomada no mesmo navegador.
+- Sair do ateliê ou fechar a página mantém o rascunho privado para uma possível retomada no mesmo navegador, exceto quando o modo sem rascunho está ativo.
+- A opção “Não salvar esta carta no dispositivo” limpa o rascunho atual e impede novas gravações até ser desmarcada ou a página ser recarregada.
 - O rascunho expira após 30 dias sem atualização.
 - “Finalizar e limpar rascunho” apaga o rascunho armazenado, mas mantém a carta aberta na etapa atual para compartilhar ou gerar o PDF. Se a pessoa editar depois, um novo rascunho será criado.
 - Uma carta nova começa com os campos vazios.
@@ -27,7 +28,7 @@ Na primeira abertura desta versão, a chave antiga `lettersToYouDraftV4` é apag
 
 - `js/app.js` — isolamento da página de recebimento, armazenamento privado, retomada, descarte, expiração e finalização.
 - `index.html` — diálogos de retomada/finalização e botão de limpeza.
-- `css/style.css` — estilo responsivo dos diálogos e botão de finalização.
+- `css/responsividade-privacidade.css` e demais folhas do ateliê — estilos dos diálogos e controles de privacidade.
 - `README.md` — documentação atualizada.
 
 ## Atualizar pelo GitHub Desktop
@@ -35,7 +36,7 @@ Na primeira abertura desta versão, a chave antiga `lettersToYouDraftV4` é apag
 1. Faça uma cópia de segurança da pasta local do repositório.
 2. No GitHub Desktop, use **Repository → Show in Explorer** para abrir a pasta local correta.
 3. Extraia este pacote em uma pasta temporária.
-4. Abra a pasta `Letters-to-You` extraída e copie o conteúdo dela para a raiz do repositório local, aceitando substituir os arquivos com o mesmo nome.
+4. Abra a pasta `Letters-to-You` extraída e aplique a atualização em uma cópia limpa do repositório, incluindo as remoções dos módulos substituídos. Use uma cópia do repositório atualizada e sem merge em andamento; se houver divergências no histórico Git, não tente mesclar os arquivos automaticamente.
 5. O pacote não contém a pasta oculta `.git`; não a apague nem a substitua.
 6. Volte ao GitHub Desktop, confira os arquivos alterados e faça o commit/push depois de revisar a comparação.
 

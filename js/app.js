@@ -22,9 +22,10 @@
         decorManuallyChosen: false
     };
     // Rascunhos são locais a este navegador. O conteúdo de links recebidos nunca é salvo como rascunho.
-    const DRAFT_STORAGE_KEY = "lettersToYouPrivateDraftV5";
-    const LEGACY_DRAFT_STORAGE_KEY = "lettersToYouDraftV4";
-    const DRAFT_EXPIRY_MS = 30 * 24 * 60 * 60 * 1000;
+    const draftStore = window.LTYDraftStorage;
+    let privateSession = false;
+    let draftSaveTimer = 0;
+    let draftStorageError = false;
     let pendingDraftRecord = null;
     let recipientRouteActive = false;
     let composerSessionActive = false;
@@ -33,9 +34,7 @@
     let activeDraftId = null;
     let recipientLetterData = null;
     const defaultLetterKind = $("letterKind")?.value || "romantic";
-    const { modelThemes, themeMotifs, themePatterns, themeDefaultDecor, envelopeArtMarkup, fontConfig, normalizeFont, decorItems } = window.LettersToYouModules.config;
-    const { decodeShare, makeShareUrl, shareInvitation, buildSpecialMessage } = window.LettersToYouModules.links;
-
+    const { modelThemes, themeDefaultDecor, fontConfig, normalizeFont, decorItems } = window.LTYLetterConfig;
     // ------------------------------------------------------------
     // Mensagens, estados e reações da Lumi
     // ------------------------------------------------------------
@@ -55,7 +54,7 @@
         models: "Escolha o modelo que mais combina com a mensagem. Cada um tem uma atmosfera diferente. Quando escolher, libero o próximo passo!",
         editor: "Agora me conte: para quem é a carta, quem está enviando e quais palavras você quer guardar. Não precisa escrever tudo de uma vez!",
         decorate: "Vamos deixar a carta com a sua cara! Experimente os papéis, escolha uma caligrafia e selecione os enfeites.",
-        delivery: "Chegamos à parte mais bonita! Abra o envelope para conferir sua carta inteira. Depois escolha como compartilhar."
+        delivery: "Chegamos à parte mais bonita! Abra o envelope para conferir sua carta inteira. Depois finalize a carta para escolher como compartilhar."
     };
     function companion(message) {
         const status = $("lumiSpokenStatus");
@@ -63,7 +62,6 @@
             status.textContent = String(message || "");
         // As falas são reproduzidas em áudio; nenhuma caixa de diálogo é exibida.
     }
-    let lastInteraction = Date.now();
     function playLumiMood(mood) {
         const classes = ["bounce-mood", "curious-mood", "wiggle-mood", "dance-mood", "sleepy-mood", "sparkle-mood"];
         [$("lumiHome"), $("lumiHelper")].forEach(el => {
@@ -86,7 +84,6 @@
         if (kind === "success")
             h.classList.add("sparkle");
         setTimeout(() => h.classList.remove("happy", "sparkle"), 1800);
-        lastInteraction = Date.now();
     }
     function moveLumi() {
         const h = $("lumiHelper");
@@ -104,6 +101,8 @@
         // Interrompe imediatamente a apresentação da página inicial ao entrar em outra área.
         // Também cancela a fala de boas-vindas caso o temporizador ainda esteja pendente.
         if (name !== "home" && state.view === "home") {
+            closeHomeDialogue();
+            clearHomeOverlay();
             window.clearTimeout(welcomeVoiceTimer);
             welcomeVoiceTimer = 0;
             window.LumiVoice?.stop();
@@ -115,7 +114,7 @@
             composerSessionActive = false;
             resetComposerFields();
             update({ persist: false });
-            pendingDraftRecord = wasFinalized ? null : readPrivateDraft();
+            pendingDraftRecord = wasFinalized || privateSession ? null : readPrivateDraft();
             draftFinalized = wasFinalized;
         }
         if (name === "home")
@@ -124,9 +123,16 @@
             stopLumiFeeding();
         document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${name}`));
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+        // Mantém os mesmos controles de som, música e saída em todas as telas.
+        const universeControls = document.querySelector(".topbar-actions");
+        const controlsHost = name === "atelier" ? $("atelierControls") : document.querySelector(".topbar");
+        if (universeControls && controlsHost && universeControls.parentElement !== controlsHost) {
+            if (name === "atelier") controlsHost.prepend(universeControls);
+            else controlsHost.append(universeControls);
+        }
         state.view = name;
         moveLumi();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }
     function step(name, options = {}) {
         const idx = order.indexOf(name), currentIdx = order.indexOf(state.step);
@@ -159,7 +165,7 @@
             if (clip)
                 window.LumiVoice?.play(clip, { target: "helper" });
         }
-        window.scrollTo({ top: document.querySelector(".atelier-header").offsetTop - 10, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "instant" });
     }
     // ------------------------------------------------------------
     // Dados da carta e rascunhos locais
@@ -191,7 +197,8 @@
             x.type !== defaultLetterKind || x.title !== "Um carinho para você" || x.useThemeColor === false);
     }
     function savePrivateDraft(x = readLetter()) {
-        if (recipientRouteActive || draftFinalized || !composerSessionActive)
+        clearTimeout(draftSaveTimer);
+        if (recipientRouteActive || draftFinalized || !composerSessionActive || privateSession)
             return false;
         if (!hasMeaningfulDraft(x)) {
             removePrivateDraft();
@@ -204,54 +211,80 @@
             version: 5,
             id: activeDraftId,
             updatedAt: now,
-            expiresAt: now + DRAFT_EXPIRY_MS,
+            expiresAt: now + draftStore.expiryMs,
             step: state.step,
             unlocked: state.unlocked,
             decorTouched: state.decorTouched,
             data: { ...x, font: normalizeFont(x.font) }
         };
         try {
-            localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(record));
+            if (!draftStore.write(record)) throw new Error("Armazenamento indisponível.");
+            draftStorageError = false;
             pendingDraftRecord = record;
+            syncDraftPrivacyStatus();
             return true;
         }
         catch (error) {
+            draftStorageError = true;
+            syncDraftPrivacyStatus();
             console.warn("Não foi possível salvar o rascunho neste navegador.", error);
             return false;
         }
     }
     function readPrivateDraft() {
         try {
-            const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
-            if (!raw)
-                return null;
-            const record = JSON.parse(raw);
-            if (!record || record.version !== 5 || typeof record.id !== "string" || !record.data || typeof record.data !== "object" ||
-                !Number.isFinite(record.updatedAt) || !Number.isFinite(record.expiresAt) || record.expiresAt <= Date.now()) {
-                    localStorage.removeItem(DRAFT_STORAGE_KEY);
-                    return null;
-                }
-            activeDraftId = record.id;
+            const record = draftStore.read();
+            if (draftStore.hasError()) throw new Error("Leitura indisponível.");
+            if (record) activeDraftId = record.id;
             return record;
-        }
-        catch (error) {
-            try {
-                localStorage.removeItem(DRAFT_STORAGE_KEY);
-            }
-            catch (_) { }
+        } catch (error) {
+            draftStorageError = true;
+            syncDraftPrivacyStatus();
             return null;
         }
     }
     function removePrivateDraft() {
+        clearTimeout(draftSaveTimer);
         try {
-            localStorage.removeItem(DRAFT_STORAGE_KEY);
-            localStorage.removeItem(LEGACY_DRAFT_STORAGE_KEY);
-        }
-        catch (error) {
-            console.warn("Não foi possível remover o rascunho local.", error);
+            if (!draftStore.remove()) throw new Error("Limpeza indisponível.");
+            draftStorageError = false;
+        } catch (error) {
+            draftStorageError = true;
+            syncDraftPrivacyStatus();
+            console.warn("Não foi possível remover o rascunho deste navegador.", error);
+            return false;
         }
         pendingDraftRecord = null;
         activeDraftId = null;
+        syncDraftPrivacyStatus();
+        return true;
+    }
+    function syncDraftPrivacyStatus() {
+        const toggle = $("privateSession");
+        const status = $("draftPrivacyStatus");
+        if (!toggle || !status) return;
+        toggle.checked = privateSession;
+        const message = draftStorageError
+            ? "O navegador não permitiu acessar ou limpar o rascunho. Não é possível confirmar o armazenamento."
+            : privateSession
+                ? "Modo sem rascunho ativo até desmarcar ou recarregar. O texto será perdido ao sair ou recarregar."
+                : "O rascunho é salvo automaticamente neste navegador. Pode ser acessado por quem usa o mesmo perfil.";
+        if (status.textContent !== message) status.textContent = message;
+    }
+    $("privateSession")?.addEventListener("change", e => {
+        if (recipientRouteActive || !composerSessionActive) return;
+        privateSession = e.target.checked;
+        if (privateSession) {
+            if (!removePrivateDraft()) toast("O armazenamento não pôde ser limpo. Confira as configurações do navegador.");
+        } else {
+            savePrivateDraft();
+        }
+        syncDraftPrivacyStatus();
+    });
+    function queueDraftSave() {
+        clearTimeout(draftSaveTimer);
+        if (!privateSession && !draftFinalized && !recipientRouteActive && composerSessionActive)
+            draftSaveTimer = setTimeout(() => savePrivateDraft(), 250);
     }
     function resetComposerFields() {
         $("recipient").value = "";
@@ -298,14 +331,15 @@
             invite.textContent = "Uma cartinha especial está esperando por você.";
     }
     function applySavedPreferences(x) {
-        state.model = x.model || null;
+        state.model = typeof x.model === "string" && Object.prototype.hasOwnProperty.call(modelThemes,x.model) ? x.model : null;
         state.useThemeColor = x.useThemeColor !== undefined ? Boolean(x.useThemeColor) : x.paper !== "custom";
         state.paper = state.useThemeColor ? "theme" : "custom";
-        state.customColor = x.customColor || "#fff0d9";
+        state.customColor = typeof x.customColor === "string" && /^#[0-9a-f]{6}$/i.test(x.customColor) ? x.customColor : "#fff0d9";
         state.decorManuallyChosen = x.useThemeDecor !== undefined ? !Boolean(x.useThemeDecor) : Boolean(x.decorManuallyChosen);
-        state.decor = state.decorManuallyChosen ? (x.decor || "flowers") : (themeDefaultDecor[state.model] || x.decor || "flowers");
+        const savedDecor = decorItems.some(item => item[0] === x.decor) ? x.decor : "flowers";
+        state.decor = state.decorManuallyChosen ? savedDecor : (themeDefaultDecor[state.model] || savedDecor);
         state.font = normalizeFont(x.font || "dancingScript");
-        state.animation = x.animation ?? "petals";
+        state.animation = ["petals","stardust","butterflies","hearts","glow","confetti","letters","tulips","ribbons","moonlight","none"].includes(x.animation) ? x.animation : "petals";
         $("customPaperColor").value = state.useThemeColor ? (modelThemes[state.model]?.paper || "#fff3f8") : state.customColor;
         $("animationChoice").value = state.animation;
         $("fontChoice").value = state.font;
@@ -346,7 +380,7 @@
         applySavedPreferences(x);
         state.decorTouched = Boolean(record.decorTouched || x.model || x.decorManuallyChosen);
         state.unlocked = Math.max(1, Math.min(4, Number(record.unlocked) || 1));
-        const targetStep = order.includes(record.step) ? record.step : "models";
+        const targetStep = state.model && order.includes(record.step) ? record.step : "models";
         composerSessionActive = true;
         draftFinalized = false;
         activeDraftId = record.id;
@@ -424,142 +458,22 @@
     // ------------------------------------------------------------
     // Atualização da prévia e da personalização da carta
     // ------------------------------------------------------------
+    const letterView = window.LTYCreateLetterView($);
+    const { updateLetterText } = letterView;
+    function updateTextInput() {
+        if (draftFinalized) {
+            draftFinalized = false;
+            syncDeliveryMenu();
+        }
+        updateLetterText(readLetter());
+        queueDraftSave();
+    }
     function update(options = {}) {
         const x = readLetter();
         if (draftFinalized && JSON.stringify(x) !== finalizedDraftSnapshot)
             draftFinalized = false;
-        updateTextShareGuide();
-        const font = fontConfig[normalizeFont(x.font)] || fontConfig.dancingScript;
-        const fontStack = `'${font.family}', ${font.fallback || 'serif'}`;
-        const themeKey = modelThemes[x.model] ? x.model : "garden";
-        const theme = modelThemes[themeKey];
-        const selectedPaper = state.useThemeColor ? theme.paper : (x.customColor || theme.paper);
-        $("fontChoice").value = normalizeFont(x.font);
-        $("useThemeColor").checked = state.useThemeColor;
-        $("useThemeDecor").checked = !state.decorManuallyChosen;
-        $("customPaperColor").value = state.useThemeColor ? theme.paper : state.customColor;
-        $("previewRecipient").textContent = x.to ? `Para ${x.to},` : "Para alguém especial,";
-        $("previewSender").textContent = x.from || "alguém especial";
-        $("previewTitle").textContent = x.title;
-        $("previewMessage").textContent = x.message || "Sua mensagem aparecerá aqui, inteira e com espaço para cada palavra.";
-        $("secretTap").style.display = x.secret && x.showSecret ? "inline-block" : "none";
-        const pdfSecret = $("pdfSecretMessage");
-        if (pdfSecret) {
-            pdfSecret.textContent = x.secret && x.showSecret ? `✦ Uma surpresa só para você: ${x.secret}` : "";
-            pdfSecret.hidden = !(x.secret && x.showSecret);
-        }
-        const deco = decorItems.find(v => v[0] === x.decor) || decorItems[0];
-        $("letterOrnament").textContent = `${deco[2]}  ·  ${deco[2]}  ·  ${deco[2]}`;
-        const experience = $("letterExperience");
-        experience.className = `letter-experience paper-${x.paper} font-${normalizeFont(x.font)} decor-${x.decor} animation-${x.animation} theme-${themeKey}`;
-        experience.style.setProperty("--letter-custom", selectedPaper);
-        experience.style.setProperty("--theme-paper", theme.paper);
-        experience.style.setProperty("--theme-ink", theme.ink);
-        experience.style.setProperty("--theme-accent", theme.accent);
-        experience.style.setProperty("--theme-line", theme.line);
-        // A rolagem acompanha a paleta do clima selecionado, inclusive no campo de escrita.
-        const editorMessage = $("letterMessage");
-        if (editorMessage) {
-            editorMessage.style.setProperty("--theme-accent", theme.accent);
-            editorMessage.style.setProperty("--theme-line", theme.line);
-            editorMessage.style.setProperty("--theme-paper", theme.paper);
-        }
-        experience.style.setProperty("--theme-stage", theme.stage);
-        experience.style.setProperty("--theme-glow", theme.glow);
-        experience.style.setProperty("--theme-envelope-a", theme.envA);
-        experience.style.setProperty("--theme-envelope-b", theme.envB);
-        experience.style.setProperty("--theme-flap-a", theme.flapA);
-        experience.style.setProperty("--theme-seal-a", theme.sealA);
-        experience.style.setProperty("--theme-pattern", themePatterns[themeKey] || "none");
-        experience.style.setProperty("--paper-surface-pattern", "none");
-        // A apresentação de quem recebe acompanha o mesmo clima escolhido para a carta.
-        const invite = $("recipientInvite");
-        if (invite) {
-            invite.dataset.theme = themeKey;
-            invite.dataset.model = themeKey;
-            invite.style.setProperty("--invite-stage", theme.stage);
-            invite.style.setProperty("--invite-glow", theme.glow);
-            invite.style.setProperty("--invite-paper", selectedPaper);
-            invite.style.setProperty("--invite-ink", theme.ink);
-            invite.style.setProperty("--invite-accent", theme.accent);
-            invite.style.setProperty("--invite-line", theme.line);
-            invite.style.setProperty("--invite-envelope-a", theme.envA);
-            invite.style.setProperty("--invite-envelope-b", theme.envB);
-            invite.style.setProperty("--invite-flap-a", theme.flapA);
-            invite.style.setProperty("--invite-seal-a", theme.sealA);
-            invite.style.setProperty("--invite-pattern", themePatterns[themeKey] || "none");
-            const motifs = $("recipientThemeMotifs");
-            if (motifs) {
-                motifs.replaceChildren();
-                (themeMotifs[themeKey] || themeMotifs.garden).slice(0, 4).forEach((symbol, index) => {
-                    const item = document.createElement("span");
-                    item.textContent = symbol;
-                    item.dataset.position = String(index);
-                    motifs.append(item);
-                });
-            }
-            const inviteArt = $("recipientEnvelopeThemeArt");
-            if (inviteArt)
-                inviteArt.innerHTML = envelopeArtMarkup(themeKey);
-        }
-        // Usa o arquivo SVG como imagem real, em vez de depender apenas de um fundo CSS.
-        // Assim o papel aparece também nos links compartilhados e na impressão/PDF.
-        const paperAsset = new URL(`assets/papers/${themeKey}-paper.svg`, document.baseURI).href;
-        experience.style.setProperty("--paper-border-art", `url("${paperAsset}")`);
-        const letterPaperFrame = $("letterPaperFrame");
-        const miniPaperFrame = $("miniPaperFrame");
-        [letterPaperFrame, miniPaperFrame].forEach(frame => {
-            if (frame && frame.src !== paperAsset)
-                frame.src = paperAsset;
-        });
-        const motifs = themeMotifs[themeKey] || themeMotifs.garden;
-        const motifNode = $("letterThemeMotif");
-        if (motifNode)
-            motifNode.textContent = motifs.join("   ");
-        const envelopeArt = $("envelopeThemeArt");
-        if (envelopeArt) {
-            envelopeArt.innerHTML = envelopeArtMarkup(themeKey);
-            envelopeArt.dataset.theme = themeKey;
-        }
-        experience.dataset.theme = themeKey;
-        experience.style.setProperty("--letter-font", fontStack);
-        experience.style.setProperty("--letter-weight", font.weight);
-        experience.style.setProperty("--letter-size", font.size);
-        $("miniTitle").textContent = x.title;
-        const miniMessage = x.message.trim();
-        $("miniMessage").textContent = miniMessage ? (miniMessage.length > 150 ? `${miniMessage.slice(0, 147).trimEnd()}…` : miniMessage) : "Sua mensagem aparecerá aqui na caligrafia escolhida.";
-        $("miniDecor").textContent = `${deco[2]}  ${deco[2]}  ${deco[2]}`;
-        const miniPaper = $("miniPaper");
-        miniPaper.style.backgroundColor = selectedPaper;
-        miniPaper.style.backgroundImage = "none";
-        miniPaper.style.setProperty("--paper-border-art", `url("${paperAsset}")`);
-        miniPaper.style.backgroundSize = "100% 100%";
-        miniPaper.style.color = theme.ink;
-        miniPaper.style.borderColor = theme.line;
-        $("miniMessage").style.color = theme.ink;
-        miniPaper.style.setProperty("--preview-font", fontStack);
-        // O seletor de fonte deve afetar o texto visível, não apenas o contêiner da folha.
-        [$("miniTitle"), $("miniMessage"), miniPaper.querySelector("small")].forEach((node, index) => {
-            if (!node)
-                return;
-            node.style.fontFamily = fontStack;
-            node.style.fontWeight = font.weight;
-        });
-        $("miniTitle").style.fontSize = font.size;
-        $("miniMessage").style.fontSize = `${Math.max(13, parseFloat(font.size) - 2)}px`;
-        miniPaper.querySelector("small").style.fontSize = "12px";
-        // Solicita ao navegador a fonte selecionada assim que o arquivo local estiver instalado.
-        if (document.fonts && document.fonts.load) {
-            document.fonts.load(`${font.weight} 18px '${font.family}'`).catch(() => { });
-        }
-        document.querySelectorAll(".model-card").forEach(card => {
-            const selected = card.dataset.model === x.model;
-            card.classList.toggle("selected", selected);
-            card.setAttribute("aria-pressed", String(selected));
-        });
-        document.querySelectorAll(".decor-chip").forEach(button => button.classList.toggle("active", button.dataset.decor === x.decor));
-        document.querySelectorAll(".swatch").forEach(button => button.classList.toggle("active", !state.useThemeColor && button.dataset.color?.toLowerCase() === (state.customColor || "").toLowerCase()));
-        $("charCount").textContent = x.message.length;
+        syncDeliveryMenu();
+        letterView.render(x);
         if (options.persist !== false)
             savePrivateDraft(x);
     }
@@ -574,7 +488,7 @@
         if (!box)
             return;
         box.replaceChildren();
-        const mode = String(state.animation || "petals");
+        const mode = String((recipientRouteActive ? recipientLetterData?.animation : state.animation) || "petals");
         const effects = {
             petals: { symbols: ["🌸", "✿", "❀", "🌷", "❀"], name: "ltyPetalBurst", count: 28 },
             stardust: { symbols: ["✧", "★", "✦", "⋆", "✧"], name: "ltyStardustBurst", count: 34 },
@@ -591,7 +505,7 @@
         const effect = effects[mode];
         if (!effect || !effect.symbols.length)
             return;
-        const theme = modelThemes[state.model] || modelThemes.garden;
+        const theme = modelThemes[recipientRouteActive ? recipientLetterData?.model : state.model] || modelThemes.garden;
         const colors = [theme.accent, theme.envA, theme.envB, theme.sealA, theme.ink];
         const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
         const run = `${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -672,6 +586,7 @@
     // ------------------------------------------------------------
     // Codificação, criação e leitura de links mágicos
     // ------------------------------------------------------------
+    const { decodeShare, validateSharedLetter } = window.LTYLetterLinks;
     function prepareRecipientLetter() {
         const source = $("letterExperience");
         const letter = $("fullLetter");
@@ -744,7 +659,7 @@
         state.decorTouched = true;
         update();
         lumiReact("happy");
-        toast("Clima escolhido! Clique em Continuar para avançar.");
+
     }));
     renderPalette();
     renderDecorOptions();
@@ -788,7 +703,9 @@
         state.decorTouched = true;
         update();
     });
-    ["recipient", "sender", "letterTitle", "letterMessage", "secretMessage", "letterKind", "fontChoice", "animationChoice", "showSecret"].forEach(id => $(id).addEventListener("input", () => {
+    ["recipient", "sender", "letterTitle", "letterMessage", "secretMessage", "letterKind", "showSecret"].forEach(id =>
+        $(id).addEventListener("input", updateTextInput));
+    ["fontChoice", "animationChoice"].forEach(id => $(id).addEventListener("input", () => {
         if (draftFinalized)
             draftFinalized = false;
         if (id === "fontChoice") {
@@ -828,116 +745,28 @@
     // ------------------------------------------------------------
     // Compartilhamento e mensagens especiais
     // ------------------------------------------------------------
-    function setShareStatus(message, link = "") {
-        const status = $("shareStatus");
-        if (!status)
-            return;
-        status.hidden = false;
-        status.textContent = message;
-        if (link) {
-            const anchor = document.createElement("a");
-            anchor.href = link;
-            anchor.target = "_blank";
-            anchor.rel = "noopener noreferrer";
-            anchor.className = "share-status-link";
-            anchor.textContent = "Abrir prévia do link";
-            status.append(document.createTextNode(" "), anchor);
+    function readyToShare(data = readLetter()) {
+        return !recipientRouteActive && composerSessionActive && draftFinalized &&
+            JSON.stringify(data) === finalizedDraftSnapshot;
+    }
+    function syncDeliveryMenu() {
+        const ready = readyToShare();
+        $("finishPanel").hidden = ready;
+        $("sharePanel").hidden = !ready;
+        $("finishError").hidden = true;
+        if (!ready) {
+            $("shareStatus").hidden = true;
+            $("shareStatus").replaceChildren();
+            if (!draftFinalized)
+                finalizedDraftSnapshot = "";
         }
     }
-    $("makeLink").onclick = async () => {
-        const x = readLetter();
-        if (!x.message.trim()) {
-            toast("Escreva sua mensagem antes de compartilhar.");
-            return;
-        }
-        if (location.protocol === "file:") {
-            setShareStatus("O compartilhamento por link funciona quando o Universo das Cartas é acessado por um endereço HTTPS.");
-            toast("O link mágico fica disponível em um endereço HTTPS.");
-            return;
-        }
-        let url;
-        try {
-            url = await makeShareUrl(x);
-        }
-        catch (error) {
-            console.error("Falha ao preparar link mágico", error);
-            toast("Não foi possível preparar o link agora. Tente novamente.");
-            return;
-        }
-        if (url.length > 7000) {
-            setShareStatus("Esta carta ficou grande demais para um link mágico. Use “Mensagem especial” para compartilhar o texto completo ou encurte a mensagem.");
-            toast("O link ficou grande demais. Use Mensagem especial ou encurte a carta.");
-            return;
-        }
-        const payload = `${shareInvitation(x.to)}\n\n${url}`;
-        try {
-            await navigator.clipboard.writeText(payload);
-            window.LumiVoice?.play("happiness", { target: "helper" });
-            setShareStatus("Convite e link copiados! Quem receber verá uma tela especial e poderá tocar para abrir o envelope.", url);
-            toast("Convite com link mágico copiado! 💌");
-        }
-        catch (error) {
-            setShareStatus("Copie o link de prévia abaixo e envie junto com a mensagem de carinho:", url);
-        }
-    };
-    function updateTextShareGuide() {
-        const node = $("textShareGuideText");
-        if (node)
-            node.textContent = "Uma cartinha em palavras, com convite, destinatário, título, mensagem e assinatura. A surpresa secreta só acompanha o envio quando você escolhe incluí-la.";
-    }
-    $("makeText").onclick = async () => {
-        const x = readLetter();
-        if (!x.message.trim()) {
-            toast("Escreva sua mensagem antes de compartilhar.");
-            return;
-        }
-        let candidateUrl = "";
-        if (location.protocol !== "file:") {
-            try {
-                candidateUrl = await makeShareUrl(x);
-            }
-            catch (error) {
-                console.warn("Não foi possível gerar o link mágico; a mensagem em texto continuará disponível.", error);
-            }
-        }
-        const url = candidateUrl && candidateUrl.length <= 7000 ? candidateUrl : "";
-        const fullText = buildSpecialMessage(x, { url, linkUnavailable: !url && location.protocol !== "file:" });
-        const shareTitle = `Uma cartinha especial para ${x.to || "alguém especial"}`;
-        if (typeof navigator.share === "function") {
-            try {
-                await navigator.share({ title: shareTitle, text: fullText });
-                toast("Mensagem especial compartilhada! 💌");
-                setShareStatus("Sua mensagem especial foi enviada ao menu de compartilhamento.", url);
-            }
-            catch (error) {
-                if (error?.name === "AbortError")
-                    return;
-                try {
-                    await navigator.clipboard.writeText(fullText);
-                    toast("Mensagem especial copiada! 💌");
-                    setShareStatus("Mensagem especial copiada, pronta para colar no aplicativo que preferir.", url);
-                }
-                catch (copyError) {
-                    setShareStatus("A mensagem está preparada, mas o navegador não permitiu compartilhá-la ou copiá-la. Tente novamente.", url);
-                }
-            }
-        }
-        else {
-            try {
-                await navigator.clipboard.writeText(fullText);
-                toast("Mensagem especial copiada! 💌");
-                setShareStatus("Mensagem especial copiada, pronta para colar no aplicativo que preferir.", url);
-            }
-            catch (error) {
-                setShareStatus("A mensagem está pronta, mas o navegador não permitiu copiá-la automaticamente.", url);
-            }
-        }
-    };
+    const { shareInvitation } = window.LTYSharing;
+    window.LTYSharing.install({ $, d: readLetter, readyToShare, toast });
     // ------------------------------------------------------------
     // Geração e preparação do PDF
     // ------------------------------------------------------------
-    window.LettersToYouModules.initPdf({ $, valid, readLetter, toast, shareInvitation });
-
+    window.LTYInstallPdf({ $, readyToShare, valid, d: readLetter, shareInvitation, toast });
     // ------------------------------------------------------------
     // Paletas, enfeites e opções de decoração
     // ------------------------------------------------------------
@@ -1008,13 +837,12 @@
             root.appendChild(b);
         });
     }
-    // ------------------------------------------------------------
-    // Conversas e interações da Lumi na página inicial
-    // ------------------------------------------------------------
-    const { stopLumiFeeding } = window.LettersToYouModules.initLumiInteractions({
-        $, toast, registerInteraction: () => { lastInteraction = Date.now(); }
-    });
-
+    const { stopLumiFeeding, pararCarinho, closeHomeDialogue, clearHomeOverlay } =
+        window.LTYInstallLumiInteractions({
+            $, toast,
+            cancelWelcome: () => { clearTimeout(welcomeVoiceTimer); welcomeVoiceTimer = 0; },
+            isHome: () => state.view === "home"
+        });
     // ------------------------------------------------------------
     // Inicialização e leitura de links recebidos
     // ------------------------------------------------------------
@@ -1022,7 +850,7 @@
         // O formato antigo não distinguia uma carta recebida de um rascunho do autor.
         // Por segurança, dados antigos ambíguos não são migrados para o novo rascunho privado.
         try {
-            localStorage.removeItem(LEGACY_DRAFT_STORAGE_KEY);
+            if (!draftStore.removeLegacy()) draftStorageError = true;
         }
         catch (error) { }
         const h = new URLSearchParams(location.hash.slice(1));
@@ -1031,22 +859,7 @@
                 const encodedLetter = h.get("letter") || "";
                 if (encodedLetter.length > 7000)
                     throw new Error("Link da cartinha excede o limite aceito.");
-                const x = await decodeShare(encodedLetter);
-                if (!x || typeof x !== "object" || Array.isArray(x) || typeof x.message !== "string")
-                    throw new Error("Conteúdo da cartinha inválido.");
-                if (x.message.length > 5000 || String(x.to || "").length > 60 || String(x.from || "").length > 60 || String(x.title || "").length > 90 || String(x.secret || "").length > 240)
-                    throw new Error("Esta cartinha contém campos acima dos limites permitidos.");
-                if (!modelThemes[x.model])
-                    throw new Error("O clima desta cartinha não é válido.");
-                if (!fontConfig[normalizeFont(x.font)])
-                    throw new Error("A fonte desta cartinha não é válida.");
-                if (!decorItems.some(item => item[0] === x.decor))
-                    throw new Error("A decoração desta cartinha não é válida.");
-                const allowedAnimations = ["petals", "stardust", "butterflies", "hearts", "glow", "confetti", "letters", "tulips", "ribbons", "moonlight", "none"];
-                if (!allowedAnimations.includes(x.animation))
-                    throw new Error("A animação desta cartinha não é válida.");
-                if (x.useThemeColor === false && !/^#[0-9a-f]{6}$/i.test(String(x.customColor || "")))
-                    throw new Error("A cor personalizada desta cartinha não é válida.");
+                const x = validateSharedLetter(await decodeShare(encodedLetter));
                 recipientRouteActive = true;
                 recipientLetterData = { ...x };
                 activeDraftId = null;
@@ -1088,10 +901,16 @@
                 document.body.classList.remove("recipient-invite-active");
                 $("recipientInvite")?.classList.remove("is-visible");
                 resetComposerFields();
+                const notice = $("invalidLetterNotice");
+                if (notice) {
+                    notice.hidden = false;
+                    notice.textContent = "Não foi possível abrir esta carta. Confira se o link foi copiado por inteiro ou peça um novo endereço.";
+                }
                 console.warn("Link de carta inválido", e);
             }
         }
         pendingDraftRecord = readPrivateDraft();
+        syncDraftPrivacyStatus();
         update({ persist: false });
         moveLumi();
         document.querySelectorAll(".atelier-tab").forEach(t => {
@@ -1105,14 +924,10 @@
         const target = e.target.closest("button, .model-card, .swatch, .decor-chip");
         if (!target || target.id === "lumiHelperButton" || target.closest("#lumiHelperReplies"))
             return;
-        lastInteraction = Date.now();
         if (target.matches(".swatch") || target.matches(".decor-chip"))
             lumiReact("happy");
         else if (target.id === "makeLink")
             lumiReact("success", "Seu carinho está pronto para viajar pelo mundo! 💌");
-    });
-    document.addEventListener("input", () => {
-        lastInteraction = Date.now();
     });
     window.addEventListener("pagehide", () => {
         if (!recipientRouteActive && !draftFinalized && composerSessionActive)
@@ -1135,7 +950,7 @@
         clearTimeout(lumiMoodTimer);
         const delay = lowPowerDevice ? 15000 + Math.random() * 9000 : 6500 + Math.random() * 6500;
         lumiMoodTimer = setTimeout(() => {
-            if (!document.hidden && (!lowPowerDevice || document.visibilityState === "visible")) {
+            if (!document.hidden && !recipientRouteActive && document.body.classList.contains("universe-entered") && (!lowPowerDevice || document.visibilityState === "visible")) {
                 const mobileMoods = ["curious-mood", "wiggle-mood", "sleepy-mood"];
                 const choices = lowPowerDevice ? mobileMoods : idleMoods;
                 playLumiMood(choices[Math.floor(Math.random() * choices.length)]);
@@ -1207,17 +1022,22 @@
         paper.style.setProperty("--recipient-sheet-final-top", `${fittedTop}px`);
         paper.style.setProperty("z-index", "24", "important");
         paper.setAttribute("aria-label", "Carta recebida");
+        paper.setAttribute("tabindex", "-1");
         await wait(reduceMotion ? 0 : 560);
         // Usa exatamente o efeito escolhido no momento da criação da carta.
-        if (recipientInvite?.classList.contains("is-letter-front"))
+        if (recipientInvite?.classList.contains("is-letter-front")) {
+            paper.focus({preventScroll:true});
             burst();
+        }
     });
     enterButton?.addEventListener("click", () => {
         document.body.classList.add("universe-entered");
+        $("invalidLetterNotice").hidden = true;
         document.body.classList.remove("universe-leaving", "farewell-active");
         farewellScreen?.classList.remove("is-active", "is-ending");
         farewellScreen?.setAttribute("aria-hidden", "true");
         entryScreen?.setAttribute("aria-hidden", "true");
+        document.querySelector("#view-home h1")?.focus({preventScroll:true});
         // Aguarda a transição terminar e a página inicial se apresentar antes da Lumi falar.
         window.clearTimeout(welcomeVoiceTimer);
         window.LumiVoice?.stop();
@@ -1232,6 +1052,7 @@
             return;
         window.clearTimeout(welcomeVoiceTimer);
         window.LumiVoice?.stop();
+        pararCarinho();
         exitDialog.showModal();
     });
     $("stayInUniverse")?.addEventListener("click", () => exitDialog?.close());
@@ -1299,7 +1120,11 @@
     });
     $("discardDraftButton")?.addEventListener("click", () => {
         $("draftResumeDialog")?.close();
-        removePrivateDraft();
+        if (!removePrivateDraft()) {
+            toast("Não foi possível descartar o rascunho. Confira as configurações do navegador.");
+            openDraftResumeDialog();
+            return;
+        }
         startFreshLetter();
     });
     $("finishLetter")?.addEventListener("click", () => {
@@ -1312,11 +1137,19 @@
     $("cancelFinalizeDraft")?.addEventListener("click", () => $("finalizeDraftDialog")?.close());
     $("confirmFinalizeDraft")?.addEventListener("click", () => {
         $("finalizeDraftDialog")?.close();
-        removePrivateDraft();
+        if (recipientRouteActive || !composerSessionActive || state.step !== "delivery" || !valid("editor"))
+            return;
+        if (!removePrivateDraft()) {
+            $("finishError").textContent = "Não foi possível limpar o rascunho deste navegador. Tente novamente.";
+            $("finishError").hidden = false;
+            return;
+        }
         finalizedDraftSnapshot = JSON.stringify(readLetter());
         draftFinalized = true;
-        composerSessionActive = true;
-        toast("Rascunho privado removido. Sua carta continua disponível para compartilhar nesta etapa. 💜");
+        syncDeliveryMenu();
+        $("shareTitle").focus({ preventScroll: true });
+        $("sharePanel").scrollIntoView({ block: "nearest", behavior: "instant" });
+        toast("Rascunho removido. Sua carta está pronta para compartilhar.");
     });
     load();
 })();

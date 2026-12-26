@@ -26,14 +26,13 @@ O projeto é estático e não exige instalação de pacotes nem possui backend.
 ## ✧ Estrutura e recursos
 
 - `index.html`: entrada, universo, ateliê, ajuda, convite compartilhado e despedida.
-- `css/`: nove folhas de estilo em ordem de carregamento; base, identidade, Lumi, ateliê, entrada, cartas, leitura e ajustes móveis.
-- `js/app.js`: navegação, estado, edição, rascunhos e fluxo de compartilhamento.
-- `js/config.js`: paletas, papéis, tipografia e enfeites.
-- `js/links.js`: codificação de links mágicos e composição da mensagem compartilhada.
-- `js/pdf.js`: preparação e impressão da carta.
-- `js/lumi-interacoes.js`: carinho, alimentação, conversas, magia e ajuda da Lumi.
-- `js/recipient-route.js`: fluxo de abertura de cartas recebidas.
-- `js/pippa-live.js`: composição vetorial e animações da Lumi.
+- `css/`: folhas complementares para identidade, mascotes, ateliê, entrada, impressão, leitura e responsividade, em ordem definida no HTML.
+- `js/app.js`: coordena estado da carta, navegação, rascunhos e finalização.
+- `js/carta-visual.js`: renderiza o papel, o envelope e as prévias.
+- `js/carta-compartilhamento.js`: link mágico, texto e cópia.
+- `js/lumi-interacoes.js`: diálogo, carinho, alimentação, magia e ajuda.
+- `js/carta-config.js`, `js/carta-links.js`, `js/carta-rascunho.js` e `js/carta-pdf.js`: configuração, links, armazenamento e impressão.
+- `js/entrada-media.js`: carregamento sob demanda do vídeo, cache e cenas interativas.
 - `js/audio-live.js`, `js/lumi-voice.js`, `js/lumi-mouth-cues.js` e `js/lumi-live.js`: trilha, efeitos, voz e animações da Lumi.
 - `assets/papers/`: 12 papéis SVG, um para cada clima.
 - `assets/envelopes/`: 12 envelopes correspondentes.
@@ -54,7 +53,7 @@ Por padrão, as fontes são carregadas pelo Google Fonts CSS API quando o site e
 - **Carta apenas em texto:** nesta versão não há envio de fotos, vídeos ou áudios. O editor aceita destinatário, remetente, título, mensagem e uma surpresa secreta opcional.
 - **Mensagem especial:** prepara o convite e o conteúdo formatado para a API nativa de compartilhamento ou para copiar e colar.
 - **PDF:** gera uma composição A4 de uma página, preservando papel temático, mensagem e assinatura. O ajuste de tipografia é gradual conforme o volume de texto.
-- **Rascunho privado:** durante a criação, o texto e as personalizações são salvos apenas no `localStorage` do navegador atual. O rascunho não é enviado a um servidor nem sincronizado pelo projeto com outros dispositivos. Ao retornar ao ateliê, a pessoa precisa escolher explicitamente entre continuar o rascunho ou descartá-lo; o diálogo não revela o conteúdo. Os rascunhos expiram após 30 dias sem atualização. A primeira abertura desta versão também remove a chave antiga `lettersToYouDraftV4`, pois nela não era possível distinguir com segurança um rascunho do remetente de uma carta recebida; por isso, dados antigos ambíguos não são migrados.
+- **Rascunho privado:** durante a criação, o texto e as personalizações são salvos apenas no `localStorage` do navegador atual. O rascunho não é enviado a um servidor nem sincronizado pelo projeto com outros dispositivos. Ao retornar ao ateliê, a pessoa precisa escolher explicitamente entre continuar o rascunho ou descartá-lo; o diálogo não revela o conteúdo. Os rascunhos expiram após 30 dias sem atualização. No editor, “Não salvar esta carta no dispositivo” limpa o rascunho existente e impede novas gravações até desmarcar ou recarregar; sair do ateliê nesse modo descarta a carta da tela. A primeira abertura desta versão também remove a chave antiga `lettersToYouDraftV4`, pois nela não era possível distinguir com segurança um rascunho do remetente de uma carta recebida; por isso, dados antigos ambíguos não são migrados.
 - **Links recebidos:** o conteúdo de uma carta compartilhada é renderizado em uma cópia isolada para leitura. Ele não preenche o formulário do destinatário e não é salvo como rascunho. O texto da carta continua presente no próprio link compartilhado, que não é criptografado.
 - **Finalização:** o botão “Finalizar e limpar rascunho” apaga o rascunho local, mas mantém a carta na etapa atual para compartilhamento e PDF. Se a pessoa alterar a carta depois, um novo rascunho pode ser criado.
 
@@ -62,7 +61,7 @@ Para copiar e compartilhar com os recursos do navegador, use HTTPS. Em `file://`
 
 ## Serviços externos
 
-O projeto usa Google Fonts para as fontes de interface e, por padrão, para as 13 fontes de carta. A renderização 3D da Lumi tenta carregar Three.js 0.160.0 via jsDelivr; se esse recurso externo ou WebGL não estiver disponível, a mascote mantém a versão vetorial animada. Em hospedagem com CSP, permita `fonts.googleapis.com`, `fonts.gstatic.com` e `cdn.jsdelivr.net` nas diretivas apropriadas. Depois de executar o instalador das 13 fontes, o conjunto tipográfico das cartas é carregado localmente.
+O projeto usa Google Fonts para as fontes de interface e, por padrão, para as 13 fontes de carta. A renderização 3D utiliza a cópia de Three.js incluída em `js/vendor/`; se WebGL não estiver disponível, a mascote mantém a versão de segurança. As cenas não são carregadas na rota de leitura compartilhada. Em hospedagem com CSP, permita `fonts.googleapis.com`, `fonts.gstatic.com` nas diretivas apropriadas. Depois de executar o instalador das 13 fontes, o conjunto tipográfico das cartas é carregado localmente.
 
 ## Verificação antes da publicação
 
@@ -72,7 +71,7 @@ O projeto usa Google Fonts para as fontes de interface e, por padrão, para as 1
 - Teste Mensagem especial e PDF.
 - Teste uma carta curta, média e longa, incluindo o limite de 5.000 caracteres.
 - Confirme que o host usa HTTPS e que `index.html` está na raiz publicada com todas as pastas `assets`, `css` e `js`.
-- Confirme que Google Fonts e jsDelivr estão permitidos pela CSP ou execute o instalador local.
+- Confirme que Google Fonts está permitido pela CSP ou execute o instalador local.
 
 Consulte `FONTES-E-LICENCAS.md` e `fontes.html` para conhecer as famílias tipográficas, seus créditos e as respectivas licenças.
 
@@ -95,12 +94,14 @@ O projeto inclui `.editorconfig` e configurações de workspace em `.vscode/` pa
 
 Consulte `PADRAO-DE-CODIGO.md` antes de fazer alterações. O arquivo `js/lumi-mouth-cues.js` é gerado a partir dos áudios e, por isso, não deve ser editado manualmente.
 
+
+## Revisão de otimização
+Consulte [MELHORIAS-E-TESTES.md](MELHORIAS-E-TESTES.md) para os ajustes e limites de validação desta versão.
+
 ## Licença
 
 O código e os materiais originais seguem a [licença de uso pessoal e estudo](LICENSE). Os componentes de terceiros continuam sujeitos às respectivas licenças, incluindo as fontes e a biblioteca Three.js. Consulte [FONTES-E-LICENCAS.md](FONTES-E-LICENCAS.md).
 
-## Testes
+## Verificação automatizada
 
-Execute `node --test testes/modulos.cjs` na raiz para conferir os dados dos climas e fontes, a compatibilidade dos links mágicos, a inclusão opcional da surpresa e a ordem de carregamento dos módulos.
-
-Os testes também são executados automaticamente pelo [GitHub Actions](https://github.com/livia-garciaa/LETTERS-TO-YOU/actions/workflows/testes.yml) a cada atualização da branch principal.
+Execute `node tests/verificar.cjs` e `node --test tests/*.test.cjs` na raiz. O [GitHub Actions](https://github.com/livia-garciaa/LETTERS-TO-YOU/actions/workflows/testes.yml) usa esses mesmos comandos e verifica a sintaxe do JavaScript.

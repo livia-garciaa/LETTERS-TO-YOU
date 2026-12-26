@@ -19,3 +19,11 @@ A versão atual reúne os ajustes de privacidade, as correções nas falas da Lu
 - Conferir console, áudio e animações no navegador.
 
 **Limite da revisão:** não há, neste pacote de organização, um novo teste completo de ponta a ponta no navegador.
+
+## Nova revisão de otimização
+
+Consulte MELHORIAS-E-TESTES.md. A versão atual recebeu módulos separados, carregamento de cenas sob demanda, refinamentos móveis, modo local sem rascunho e validação ampliada de links. Os testes de lógica foram aprovados; o fluxo completo no navegador permanece pendente.
+
+## Revisão consolidada
+
+Consulte `REVISAO-CONSOLIDADA.md` para consultar a base escolhida, a refatoração e os limites da validação.
