@@ -82,7 +82,9 @@
     if (!art || !T){if(entry)estatico();return;}
 
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
-    const lowPower = matchMedia('(max-width:760px)').matches || Boolean(navigator.connection?.saveData) || (Number(navigator.hardwareConcurrency)>0 && navigator.hardwareConcurrency<=4);
+    const quality=window.LTYVisualQuality;
+    const mobile=quality.mobile(), lowPower=quality.lowPower();
+    const adaptation=quality.adaptive(30);
     const frameInterval = lowPower ? 1000/30 : 1000/60;
     const W=1672, H=941;
     const sin=Math.sin, cos=Math.cos;
@@ -148,14 +150,16 @@
         camera.position.z=10;
         const time={value:0}, air={value:0};
         const moving=[], lights=[], parts=[];
-        function texture(source) {
+        function texture(source,opaque=false) {
             const tex=new T.CanvasTexture(source);
             tex.flipY=false;
-            tex.generateMipmaps=false;
-            tex.minFilter=T.LinearFilter;
+            // Apenas a pintura opaca usa mipmaps: evita cintilação na redução
+            // sem criar halos nas bordas transparentes das camadas.
+            tex.generateMipmaps=mobile&&opaque;
+            tex.minFilter=tex.generateMipmaps?T.LinearMipmapLinearFilter:T.LinearFilter;
             return tex;
         }
-        const painting=texture(base);
+        const painting=texture(base,true);
         // A transformação de fundo só muda quando o enquadramento CSS muda.
         let pixel=1;
         const vertex=`
@@ -689,7 +693,9 @@
             camera.top=H+box.y*H/box.height;
             camera.bottom=camera.top-h*H/box.height;
             camera.updateProjectionMatrix();
-            const scale=Math.min(devicePixelRatio,lowPower?1.1:1.65,Math.max(1,H/box.height),Math.sqrt((lowPower?1000000:2100000)/(w*h)));
+            const scale=mobile
+                ? quality.roomRatio(w,h,devicePixelRatio||1,key,adaptation.factor,Boolean(navigator.connection?.saveData))
+                : Math.min(devicePixelRatio,lowPower?1.1:1.65,Math.max(1,H/box.height),Math.sqrt((lowPower?1000000:2100000)/(w*h)));
             const pw=Math.round(w*scale),ph=Math.round(h*scale);
             if(canvas.width!==pw || canvas.height!==ph)renderer.setSize(pw,ph,false);
             for(const {mesh,box:[x,y,bw,bh]} of parts) {
@@ -723,6 +729,7 @@
         // Keep the clock based on elapsed time, rendering fewer frames on weaker devices.
         if(last && now-last<frameInterval-1.5){frame=requestAnimationFrame(render);return;}
         const dt=last?Math.min(.125,(now-last)/1000):0;
+        if(mobile&&last&&adaptation.sample(now-last))engine.resize();
         last=now; t+=dt;
         if(entry&&inicio?.readyState>=2)t=inicio.currentTime;
         const ease=1-Math.exp(-dt*5.5);
@@ -746,7 +753,7 @@
         if(!active()||contextLost){
             clearTimeout(retryTimer); retryTimer=0; failures=0; retryAfter=0;
             if(document.body.classList.contains('universe-entered')&&(isHome||key==='editor')&&room.classList.contains('is-current')&&!pronta) ilustracao().catch(console.warn);
-            cancelAnimationFrame(frame); frame=last=0;
+            cancelAnimationFrame(frame); frame=last=0; adaptation.reset();
             if(room.classList.contains('painted')) room.classList.remove('painted');
             return;
         }

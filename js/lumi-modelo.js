@@ -1,8 +1,16 @@
-function criarLumi(T, sala=false) {
+function criarLumi(T, sala=false, mobile=false) {
   const root = new T.Group(), V=(x,y,z)=>new T.Vector3(x,y,z);
   const materiais = {};
   function mat(nome,cor,extra={}) {
-    const m=new T.MeshPhysicalMaterial({color:cor,roughness:.34,metalness:0,...extra});
+    // Reflexos largos e suaves reduzem o cintilar de detalhes subpixel no
+    // celular. A versão de computador mantém exatamente os materiais originais.
+    const options={color:cor,roughness:.34,metalness:0,...extra};
+    if(mobile){
+      options.roughness=Math.max(.32,options.roughness);
+      if(options.clearcoat)options.clearcoatRoughness=Math.max(.25,options.clearcoatRoughness||0);
+      if(options.iridescence)options.iridescence*=.8;
+    }
+    const m=new T.MeshPhysicalMaterial(options);
     m.name=nome; materiais[nome]=m; return m;
   }
   const gold=mat('Ouro rosado','#e9b56b',{metalness:.58,roughness:.26,clearcoat:.5});
@@ -23,19 +31,19 @@ function criarLumi(T, sala=false) {
   const mouth=mat('Boca','#5b224e',{roughness:.6});
   const tongue=mat('Língua','#f5a3b7',{roughness:.4});
   const glow=mat('Luz das antenas','#f7b8ec',{emissive:0xff9bd4,emissiveIntensity:1.12,roughness:.18,clearcoat:1});
-  const sphere=new T.SphereGeometry(1,32,24);
+  const sphere=new T.SphereGeometry(1,mobile?24:32,mobile?18:24);
   function mesh(parent,geo,material,pos=[0,0,0]) {
     const o=new T.Mesh(geo,material); o.position.set(...pos); o.castShadow=true; o.receiveShadow=true; parent.add(o); return o;
   }
-  const pequena=sala?new T.SphereGeometry(1,12,9):sphere;
-  const media=sala?new T.SphereGeometry(1,22,16):sphere;
+  const pequena=sala||mobile?new T.SphereGeometry(1,mobile?10:12,mobile?8:9):sphere;
+  const media=sala||mobile?new T.SphereGeometry(1,mobile?18:22,mobile?13:16):sphere;
   function ball(parent,material,pos,scale,rotation) {
     const size=Math.max(...scale);
     const o=mesh(parent,size<.065?pequena:size<.25?media:sphere,material,pos);o.scale.set(...scale);if(rotation)o.rotation.set(...rotation); return o;
   }
   function curve(points){return new T.CatmullRomCurve3(points.map(p=>V(...p)));}
   function tube(parent,pts,r,m,steps=32) {
-    return mesh(parent,new T.TubeGeometry(curve(pts),steps,r,8,false),m);
+    return mesh(parent,new T.TubeGeometry(curve(pts),mobile?Math.max(8,Math.ceil(steps*.72)):steps,r,mobile?6:8,false),m);
   }
   function taperedTube(parent,pts,radii,m,steps=55) {
     const c=curve(pts), frames=c.computeFrenetFrames(steps,false), a=[], indices=[], segments=12;
@@ -56,7 +64,7 @@ function criarLumi(T, sala=false) {
     geo.setAttribute('color',new T.Float32BufferAttribute(a,3));return geo;
   }
   const C=c=>new T.Color(c), mix=(a,b,t)=>C(a).lerp(C(b),T.MathUtils.clamp(t,0,1));
-  const bodyGeo=colored(new T.SphereGeometry(1,64,48),(x,y,z)=>{
+  const bodyGeo=colored(new T.SphereGeometry(1,mobile?48:64,mobile?36:48),(x,y,z)=>{
     let c=mix('#9b73cc','#e2c7fb',(y+1)/2);c.lerp(C('#f5c6e5'),Math.max(0,z)*.17);c.lerp(C('#a9b6f3'),Math.max(0,-x)*.09);return c;
   });
   const bodyMat=mat('Pele perolada','#ffffff',{vertexColors:true,roughness:.44,clearcoat:.22,iridescence:.13,iridescenceIOR:1.3});
@@ -117,7 +125,7 @@ function criarLumi(T, sala=false) {
       function flush(){if(run.length>1)tube(lower?lowerRear:rear,run,r,paleGold,Math.max(8,run.length*2));run=[];}
       for(const p of points){const z=rearZ(p.x,p.y,lower);if(clearBack(p.x,p.y,z,r+.012))run.push([p.x,p.y,z]);else flush();}flush();
     }
-    lines.forEach((l,i)=>rearStroke(curve(l).getPoints(160),i>=4,.011));
+    lines.forEach((l,i)=>rearStroke(curve(l).getPoints(mobile?104:160),i>=4,.011));
     [[.82,.35,.09,false],[1.46,.55,.07,false],[1.15,-.48,.055,true],[1.74,.67,.04,false]].forEach(([x,y,r,lower])=>{
       const z=rearZ(x,y,lower);if(clearBack(x,y,z,r)){
         const o=star(lower?lowerRear:rear,x,y,z,r,paleGold);o.rotation.y=Math.PI;
@@ -150,9 +158,9 @@ function criarLumi(T, sala=false) {
     eye.rotation.y=side*.12;
     ball(eye,eyeEdge,[0,0,0],[.307,.365,.105]);
     ball(eye,white,[0,-.015,.051],[.293,.35,.105]);
-    const irisGeo=colored(new T.SphereGeometry(1,48,36),(x,y,z)=>{
+    const irisGeo=colored(new T.SphereGeometry(1,mobile?32:48,mobile?24:36),(x,y,z)=>{
       let c=mix('#a68bf4','#482078',(y+1)/2);c.lerp(C('#77c8ff'),Math.exp(-((y+.69)**2)*22)*.38);c.lerp(C('#c18dff'),Math.exp(-((y+.32)**2)*18)*.25);
-      const a=Math.atan2(y,x),edge=Math.sqrt(x*x+y*y);c.lerp(C('#8c61e4'),Math.max(0,Math.sin(a*31))*edge*.23);return c;
+      const a=Math.atan2(y,x),edge=Math.sqrt(x*x+y*y);c.lerp(C('#8c61e4'),Math.max(0,Math.sin(a*(mobile?21:31)))*edge*(mobile ? .13 : .23));return c;
     });
     const irisM=mat('Íris '+side,'#ffffff',{vertexColors:true,roughness:.18,clearcoat:1,clearcoatRoughness:.07});
     const ir=mesh(eye,irisGeo,irisM,[.013,.006,.123]);ir.scale.set(.254,.315,.12);
@@ -294,7 +302,7 @@ function criarLumi(T, sala=false) {
   star(root,.05,-.85,surface(.05,-.85)+.018,.046);star(root,.26,-.77,surface(.26,-.77)+.017,.027);
   // Agrupa peças fixas que compartilham pai e material numa só chamada.
   // As articulações, olhos, boca e patinhas continuam independentes.
-  if (sala) {
+  if (sala || mobile) {
     function combinar(parent) {
       const groups=new Map();
       for(const obj of parent.children) {

@@ -311,8 +311,8 @@
     async function startThreeMascot(THREE, mount) {
         if (!mount || mount.dataset.threeReady === '1')
             return;
-        // Em telas pequenas, a mini Lumi usa o SVG vetorial já montado. Evita
-        // criar um segundo contexto WebGL para um elemento decorativo de 62px.
+        // O modelo 3D permanece interativo no celular, com resolução própria
+        // e um nível de detalhe apropriado ao tamanho de cada mascote.
 
         try {
             const inRoom = Boolean(mount.closest('#lumiHome'));
@@ -320,20 +320,26 @@
             const width = Math.max(48, mount.clientWidth || 280);
             const height = Math.max(48, mount.clientHeight || 280);
             const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 50);
+            const quality=window.LTYVisualQuality;
+            const mobile=quality.mobile(), isMobile=quality.lowPower();
+            const small=Boolean(mount.closest('#lumiHelper'));
+            const adaptation=quality.adaptive(30);
+            const camera = new THREE.PerspectiveCamera(34, width / height, mobile ? .25 : .1, mobile ? 20 : 50);
             camera.position.set(0, 0, 5.8);
-            const isMobile = window.matchMedia('(max-width: 760px)').matches || Boolean(navigator.connection?.saveData) || (Number(navigator.hardwareConcurrency)>0 && navigator.hardwareConcurrency<=4);
-            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isMobile, powerPreference: 'low-power' });
-            // Limita a resolução interna do WebGL para reduzir carga de GPU e calor
-            // em celulares de alta densidade sem afetar o tamanho CSS do canvas.
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.2 : 1.6));
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: mobile || !isMobile, powerPreference: 'low-power' });
+            // A mini Lumi tem poucos pixels CSS: pode ser renderizada em maior
+            // densidade com pouco custo. A Lumi grande respeita um teto de pixels.
+            const pixelRatio=(w,h)=>mobile
+                ? quality.mascotRatio(w,h,window.devicePixelRatio||1,small,adaptation.factor,Boolean(navigator.connection?.saveData))
+                : Math.min(window.devicePixelRatio || 1, isMobile ? Math.max(1,1.2*adaptation.factor) : 1.6);
+            renderer.setPixelRatio(pixelRatio(width,height));
             renderer.setSize(width, height, false);
             renderer.outputColorSpace = THREE.SRGBColorSpace;
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
             renderer.toneMappingExposure = inRoom ? 1.23 : 1.14;
             renderer.domElement.className = 'lumi-three-canvas';
             renderer.domElement.setAttribute('aria-label', 'Lumi, mascote 3D animada');
-            mount.replaceChildren(renderer.domElement);
+            // A alternativa vetorial permanece até o modelo estar preparado.
             scene.add(new THREE.HemisphereLight(0xfff7f4, 0xe1b8e3, 1.78));
             const key = new THREE.DirectionalLight(0xffffff, 2.15);
             key.position.set(-3, 4, 5);
@@ -648,6 +654,8 @@
                 camera.zoom = size / h;
                 camera.aspect = w / h;
                 camera.updateProjectionMatrix();
+                const ratio=pixelRatio(w,h);
+                if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);
                 renderer.setSize(w, h, false);
             };
             const resizeObserver = new ResizeObserver(() => {
@@ -777,7 +785,7 @@
             let pageVisible = !document.hidden;
             let isOnScreen = true;
             let lastRenderedAt = 0;
-            let totalFrameTime=0, measuredFrames=0;
+
             const frameInterval = isMobile ? 1000 / 30 - 1.5 : inRoom ? 1000 / 60 - 1.5 : 1000 / 50 - 1.5;
             const stageVisible = () => inRoom
                 ? document.body.matches('.universe-entered:not(.farewell-active,.recipient-reader-active,.recipient-invite-active,.printing-letter)') && document.getElementById('view-home').classList.contains('active')
@@ -791,6 +799,8 @@
                 if (frame)
                     cancelAnimationFrame(frame);
                 frame = 0;
+                lastRenderedAt=0;
+                adaptation.reset();
             };
             const visibilityObserver = 'IntersectionObserver' in window
                 ? new IntersectionObserver((entries) => {
@@ -874,7 +884,7 @@
             };
             const antiga = medir(mascot);
             mascot.children.forEach((c) => { c.visible = false; });
-            const nova = window.criarLumi(THREE,inRoom);
+            const nova = window.criarLumi(THREE,inRoom,mobile);
             const caixa = medir(nova.root);
             const escala = antiga.getSize(new THREE.Vector3()).y / caixa.getSize(new THREE.Vector3()).y;
             nova.root.scale.multiplyScalar(escala);
@@ -902,7 +912,7 @@
             }
             adaptarBoca(closedSmile,0);
             adaptarBoca(mouthRig,mouthCenterY);
-            if(inRoom) {
+            if(inRoom || mobile) {
                 // A malha anterior já foi medida. O rig ativo conserva olhos,
                 // boca e controles, sem percorrer a antiga geometria invisível.
                 for (const child of [...mascot.children]) if (child!==nova.root) mascot.remove(child);
@@ -930,16 +940,9 @@
                     scheduleFrame();
                     return;
                 }
-                // Reduz a resolução interna só se a GPU não sustenta a cadência.
-                // Ignora os primeiros quadros, rotação da tela e retomadas.
-                const stepMs=now-lastRenderedAt;
-                if(inRoom && isMobile && stepMs>4 && stepMs<125 && measuredFrames<80) {
-                    measuredFrames++;
-                    if(measuredFrames>20) totalFrameTime+=stepMs;
-                    if(measuredFrames===80 && totalFrameTime/60>42 && renderer.getPixelRatio()>1) {
-                        renderer.setPixelRatio(1);
-                    }
-                }
+                // Reduz gradualmente a resolução apenas quando a cadência
+                // permanece baixa. O tamanho e o modelo não são alterados.
+                if((mobile || (inRoom&&isMobile)) && lastRenderedAt && adaptation.sample(now-lastRenderedAt))resize();
                 lastRenderedAt = now;
                 const reduced = motionPreference.matches;
                 const t = now / 1000;
@@ -1085,6 +1088,8 @@
                 // Em movimento reduzido, só redesenha para uma ação solicitada.
                 if (pet || !inRoom || !reduced || speaking || eating || spinStartedAt || laughing) scheduleFrame();
             }
+            mount.replaceChildren(renderer.domElement);
+            resize();
             mount.dataset.threeReady = '1';
             scheduleFrame();
             mount._lumiThreeCleanup = () => {

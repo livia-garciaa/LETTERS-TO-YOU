@@ -98,7 +98,7 @@
         document.head.append(script);
     });
     const visualScripts = [
-        'vendor/three.min.js','lumi-modelo.js','lumi-live.js','universo.js',
+        'qualidade-visual.js','vendor/three.min.js','lumi-modelo.js','lumi-live.js','universo.js',
         'casinha-lumi.js','sala-camadas.js','cenarios.js','movimento-local.js',
         'redomas.js','orbitas.js','ceu.js','jardim.js','floracao.js','sala-lumi.js'
     ];

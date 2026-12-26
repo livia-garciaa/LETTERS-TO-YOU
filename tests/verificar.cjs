@@ -107,10 +107,10 @@ async function main() {
     return {inserted,video,leave(){currentShared=false;rootObserver()}};
   }
   const recipient=fakeLoader(true); assert.equal(recipient.inserted.length,0); assert.equal(recipient.video.played,undefined);
-  recipient.leave(); assert.equal(recipient.inserted.length,15); assert.equal(recipient.video.played,true);
-  const creator=fakeLoader(false); assert.equal(creator.inserted.length,15); assert.equal(creator.video.played,true);
+  recipient.leave(); assert.equal(recipient.inserted.length,16); assert.equal(recipient.video.played,true);
+  const creator=fakeLoader(false); assert.equal(creator.inserted.length,16); assert.equal(creator.video.played,true);
   for(const file of creator.inserted) assert(fs.existsSync(path.join(root,file)),file);
-  ok('destinatário não carrega vídeo, cache ou 14 scripts de cenário; entrada normal carrega tudo em ordem');
+  ok('destinatário não carrega vídeo, cache ou 15 scripts de cenário; entrada normal carrega tudo em ordem');
   console.log('\n'+tests+' verificações concluídas.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

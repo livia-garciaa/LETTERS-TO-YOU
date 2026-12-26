@@ -97,3 +97,32 @@ select:focus-visible, summary:focus-visible {
     resize: vertical;
     overflow-wrap: anywhere;
 }
+
+/* Refinamento móvel: preserva a aquarela, com contraste apenas onde é necessário. */
+@media screen and (max-width:760px), screen and (hover:none) and (pointer:coarse) and (max-width:1024px) {
+    #entryScreen .entry-sky[data-room]::after {
+        background:radial-gradient(ellipse 76% 35% at 50% 49%,
+            #4c305d38 0%,#55397024 53%,transparent 100%);
+    }
+    #entryScreen .entry-content h1,
+    #entryScreen .entry-content h1 span {
+        text-shadow:0 1px 2px #50315f85,0 0 5px #50315f36!important;
+    }
+    #entryScreen .entry-content :is(.entry-presenter,p,small):not(.invalid-letter-notice) {
+        color:#fffaf4!important;
+        text-shadow:0 1px 2px #412754d9,0 0 4px #41275480!important;
+    }
+    #entryScreen .entry-content .invalid-letter-notice {
+        text-shadow:none!important;
+    }
+    .entry-sky[data-room] :is(.room-canvas,.sala-pintura,video),
+    #lumi-rooms :is(.room-canvas,.sala-pintura),
+    .lumi-three-canvas { image-rendering:auto; }
+
+    /* Estes avisos têm fundo claro: não devem herdar o texto branco dos cartões. */
+    body:not(.printing-letter,.recipient-reader-active,.recipient-invite-active)
+    #view-atelier :is(#step-delivery,#step-editor) :is(.share-privacy-note,.draft-privacy-control p) {
+        color:#50395a!important;
+        text-shadow:none!important;
+    }
+}
